@@ -235,6 +235,30 @@ body{display:block;}
 .card{width:auto;overflow:visible;scroll-snap-align:none;scroll-snap-stop:normal;padding:36px 18px 40px 18px;}
 .card + .card{border-top:10px solid #E9EDF4;}
 .nav{display:none !important;}
+/* 학습 카드 주변 장식: 본문과 조작 영역을 가리지 않도록 배치 */
+.ambient-stickers{position:fixed;inset:48px 0 0;z-index:0;pointer-events:none;overflow:hidden;}
+.ambient-stickers i,.card-inner::before,.card-inner::after{background-image:url('assets/review-stickers.png');background-repeat:no-repeat;background-size:200% 200%;pointer-events:none;}
+.ambient-stickers i{position:absolute;width:clamp(82px,10vw,135px);aspect-ratio:1;filter:drop-shadow(0 10px 12px rgba(78,82,110,.10));}
+.ambient-stickers .laptop{left:2%;top:8%;background-position:0 0;}
+.ambient-stickers .book{right:2%;top:12%;background-position:100% 0;}
+.ambient-stickers .list{left:3%;bottom:9%;background-position:0 100%;}
+.ambient-stickers .star{right:3%;bottom:8%;background-position:100% 100%;}
+.deck{position:relative;z-index:1;}
+@media(max-width:900px){
+  .ambient-stickers{display:none;}
+  .card-inner{position:relative;padding-top:72px;}
+  .card-inner::before,.card-inner::after{content:"";position:absolute;top:0;width:68px;height:68px;}
+  .card-inner::before{right:73px;background-position:0 0;}
+  .card-inner::after{right:0;background-position:100% 0;}
+  .card:nth-of-type(4n+2) .card-inner::before,.card:nth-of-type(4n+3) .card-inner::before{background-position:0 100%;}
+  .card:nth-of-type(4n+2) .card-inner::after,.card:nth-of-type(4n+3) .card-inner::after{background-position:100% 100%;}
+}
+body{background:
+    radial-gradient(ellipse at 12% 58%, #d7f4e7 0%, transparent 60%),
+    radial-gradient(ellipse at 88% 12%, #e5d8f7 0%, transparent 62%),
+    linear-gradient(150deg, #f8faf9 0%, #edf7f5 70%, #f5f7fb 100%);
+  background-attachment:fixed;}
+.card + .card{border-top:1px solid rgba(37,99,235,.14);}
 </style>
 </head>
 <body>
@@ -243,6 +267,8 @@ body{display:block;}
   <span class="d">2026.12.10 (목)</span>
 </div>
 <div class="progress"><i id="bar"></i></div>
+
+<div class="ambient-stickers" aria-hidden="true"><i class="laptop"></i><i class="book"></i><i class="list"></i><i class="star"></i></div>
 
 <div class="deck" id="deck">
 
@@ -266,7 +292,7 @@ body{display:block;}
   <p>단축키는 필기 시험에도 나오고, 실기에서도 계속 씁니다. <b>Win</b> 키는 키보드 왼쪽 아래 Ctrl과 Alt 사이에 있는 윈도우 모양 키입니다.</p>
   <table class="wrapfirst">
     <tr><th>단축키</th><th>하는 일</th></tr>
-    <tr><td><kbd>Win</kbd>+<kbd>R</kbd></td><td><b>실행</b> 창을 엽니다. <code>excel</code> 을 입력하고 <kbd>Enter</kbd> 를 누르면 엑셀이 열립니다</td></tr>
+    <tr><td><span class="keyseq" style="margin:0"><kbd style="--i:0">Win</kbd><span>+</span><kbd style="--i:1">R</kbd></span></td><td><b>실행</b> 창을 엽니다. <code>excel</code> 을 입력하고 <kbd>Enter</kbd> 를 누르면 엑셀이 열립니다</td></tr>
     <tr><td><kbd>Alt</kbd>+<kbd>F4</kbd></td><td>지금 활성 창인 <b>프로그램을 닫습니다</b>. 닫을 창이 하나도 없는 바탕 화면에서 누르면 <b>Windows 종료</b> 창이 나타납니다</td></tr>
     <tr><td><kbd>Ctrl</kbd>+<kbd>F4</kbd></td><td>프로그램은 그대로 두고 <b>지금 열린 문서(창)만</b> 닫습니다</td></tr>
     <tr><td><kbd>Ctrl</kbd>+<kbd>N</kbd></td><td><b>새</b> 통합 문서를 엽니다 (N = New)</td></tr>
@@ -416,12 +442,12 @@ body{display:block;}
       <text x="252" y="32" font-size="12" fill="#92400E" font-weight="700" text-anchor="middle">XFD1</text>
       <rect x="14" y="166" width="86" height="26" fill="#FEF3C7" stroke="#B45309"/>
       <text x="57" y="184" font-size="12" fill="#92400E" font-weight="700" text-anchor="middle">A1048576</text>
-      <line x1="74" y1="27" x2="212" y2="27" stroke="#2563EB" stroke-width="2" marker-end="url(#jmpA)"/>
-      <text x="143" y="56" font-size="12" fill="#1D4ED8" font-weight="700" text-anchor="middle">Ctrl + →  (열 끝)</text>
-      <line x1="42" y1="44" x2="42" y2="160" stroke="#2563EB" stroke-width="2" marker-end="url(#jmpA)"/>
-      <text x="54" y="106" font-size="12" fill="#1D4ED8" font-weight="700">Ctrl + ↓  (행 끝)</text>
-      <path d="M200 150 Q170 90 82 40" fill="none" stroke="#B45309" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#jmpB)"/>
-      <text x="196" y="170" font-size="12" fill="#B45309" font-weight="700" text-anchor="middle">Ctrl + Home → A1</text>
+      <line class="draw" style="--len:140;--d:.5s" x1="74" y1="27" x2="212" y2="27" stroke="#2563EB" stroke-width="2" marker-end="url(#jmpA)"/>
+      <text class="a-in" style="--d:1.2s" x="143" y="56" font-size="12" fill="#1D4ED8" font-weight="700" text-anchor="middle">Ctrl + →  (열 끝)</text>
+      <line class="draw" style="--len:120;--d:1.8s" x1="42" y1="44" x2="42" y2="160" stroke="#2563EB" stroke-width="2" marker-end="url(#jmpA)"/>
+      <text class="a-in" style="--d:2.5s" x="54" y="106" font-size="12" fill="#1D4ED8" font-weight="700">Ctrl + ↓  (행 끝)</text>
+      <path class="a-in" style="--d:3.1s" d="M200 150 Q170 90 82 40" fill="none" stroke="#B45309" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#jmpB)"/>
+      <text class="a-in" style="--d:3.5s" x="196" y="170" font-size="12" fill="#B45309" font-weight="700" text-anchor="middle">Ctrl + Home → A1</text>
       <text x="14" y="212" font-size="12" fill="#374151">열은 16,384개(XFD열), 행은 1,048,576개까지 있습니다.</text>
       <text x="14" y="228" font-size="12" fill="#374151">데이터가 있으면 데이터 영역의 가장자리로 이동합니다.</text>
     </svg>
@@ -677,11 +703,11 @@ body{display:block;}
       <line x1="56" y1="92" x2="216" y2="92" stroke="#93C5FD"/><line x1="56" y1="128" x2="216" y2="128" stroke="#93C5FD"/>
       <rect x="58" y="58" width="76" height="32" fill="none" stroke="#16A34A" stroke-width="3"/>
       <text x="96" y="79" font-size="13" fill="#111827" text-anchor="middle">시작</text>
-      <text x="96" y="115" font-size="14" fill="#1D4ED8" font-weight="700" text-anchor="middle">1</text>
-      <text x="96" y="151" font-size="14" fill="#1D4ED8" font-weight="700" text-anchor="middle">2</text>
-      <text x="176" y="79" font-size="14" fill="#B45309" font-weight="700" text-anchor="middle">3</text>
-      <text x="176" y="115" font-size="14" fill="#1D4ED8" font-weight="700" text-anchor="middle">4</text>
-      <text x="176" y="151" font-size="14" fill="#1D4ED8" font-weight="700" text-anchor="middle">5</text>
+      <text class="a-pop" style="--d:.6s" x="96" y="115" font-size="14" fill="#1D4ED8" font-weight="700" text-anchor="middle">1</text>
+      <text class="a-pop" style="--d:1.2s" x="96" y="151" font-size="14" fill="#1D4ED8" font-weight="700" text-anchor="middle">2</text>
+      <text class="a-pop" style="--d:1.8s" x="176" y="79" font-size="14" fill="#B45309" font-weight="700" text-anchor="middle">3</text>
+      <text class="a-pop" style="--d:2.4s" x="176" y="115" font-size="14" fill="#1D4ED8" font-weight="700" text-anchor="middle">4</text>
+      <text class="a-pop" style="--d:3s" x="176" y="151" font-size="14" fill="#1D4ED8" font-weight="700" text-anchor="middle">5</text>
       <text x="14" y="186" font-size="12" fill="#374151">아래로 내려가다 범위 끝에서 다음 열 맨 위로.</text>
       <text x="14" y="204" font-size="12" fill="#B45309" font-weight="700">Enter 3번 → C2 / 6번 → 다시 B2</text>
     </svg>
