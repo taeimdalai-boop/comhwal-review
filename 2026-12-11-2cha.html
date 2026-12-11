@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>컴활2급 엑셀 2차시 복습카드 (2026.12)</title>
+<style>
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css');
+:root{
+  --blue:#2563EB; --blue-d:#1D4ED8; --blue-l:#EFF4FF;
+  --red:#DC2626; --red-l:#FEF2F2;
+  --amber:#B45309; --amber-l:#FFFBEB;
+  --green:#047857; --green-l:#ECFDF5;
+  --ink:#111827; --mute:#6B7280; --line:#E5E7EB; --bg:#F3F6FB;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;height:100%;overflow:hidden;}
+body{
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,sans-serif;
+  color:var(--ink); background:var(--bg); line-height:1.6;
+  display:flex; flex-direction:column;
+}
+code,.mono{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;}
+
+/* ── 상단 바 ── */
+.topbar{
+  flex:0 0 auto; background:#fff; border-bottom:1px solid var(--line);
+  padding:10px 16px calc(10px + env(safe-area-inset-top)) 16px;
+  padding-top:calc(10px + env(safe-area-inset-top));
+  display:flex; align-items:center; gap:10px;
+}
+.topbar .t{font-size:14px; font-weight:700; letter-spacing:-0.3px;}
+.topbar .d{font-size:12px; color:var(--mute); margin-left:auto;}
+.progress{flex:0 0 auto; height:3px; background:var(--line);}
+.progress>i{display:block; height:100%; width:0; background:var(--blue); transition:width .25s;}
+
+/* ── 카드 덱 ── */
+.deck{
+  flex:1 1 auto; display:flex; overflow-x:auto; overflow-y:hidden;
+  scroll-snap-type:x mandatory; scroll-behavior:smooth;
+  -webkit-overflow-scrolling:touch; scrollbar-width:none;
+}
+.deck::-webkit-scrollbar{display:none;}
+.card{
+  flex:0 0 100%; width:100%; scroll-snap-align:center; scroll-snap-stop:always;
+  overflow-y:auto; -webkit-overflow-scrolling:touch;
+  padding:22px 18px calc(28px + env(safe-area-inset-bottom)) 18px;
+}
+.card-inner{max-width:620px; margin:0 auto;}
+
+.kicker{
+  display:inline-block; font-size:11px; font-weight:800; letter-spacing:0.08em;
+  color:var(--blue); background:var(--blue-l); border-radius:999px; padding:5px 11px; margin-bottom:12px;
+}
+.kicker.silgi{color:var(--green); background:var(--green-l);}
+.kicker.pilgi{color:var(--amber); background:var(--amber-l);}
+h1{font-size:30px; line-height:1.3; margin:0 0 12px; letter-spacing:-0.8px;}
+h2{font-size:23px; line-height:1.34; margin:0 0 14px; letter-spacing:-0.5px;}
+p{margin:0 0 12px; font-size:16px;}
+.lead{font-size:17px; color:#374151;}
+.mute{color:var(--mute); font-size:14px;}
+.trap-x{color:#8A93A3; font-size:14px; font-weight:400;}
+.trap-o{display:block; margin-top:5px; color:var(--blue-d); font-size:17px; font-weight:700; line-height:1.45;}
+.trap-o code{font-size:15px;}
+
+.panel{background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 16px 4px; margin:0 0 14px;}
+.panel.flat{padding-bottom:16px;}
+.row{display:flex; gap:11px; padding:10px 0; border-bottom:1px solid #F1F3F7;}
+.row:last-child{border-bottom:none;}
+.row .n{flex:0 0 auto; width:22px; height:22px; border-radius:7px; background:var(--blue); color:#fff;
+  font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center; margin-top:2px;}
+.row .b{flex:1 1 auto; font-size:15px;}
+.row .b b{color:var(--blue-d);}
+
+kbd{display:inline-block; font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:600;
+  background:#fff; border:1px solid #CBD5E1; border-bottom-width:2px; border-radius:6px; padding:2px 7px; color:#0F172A;}
+code{background:var(--blue-l); color:var(--blue-d); padding:2px 6px; border-radius:5px; font-size:14px; font-weight:600;}
+
+.callout{border-radius:12px; padding:14px 15px; margin:0 0 14px; font-size:15px;}
+.callout>b:first-child{display:block; margin-bottom:5px; font-size:14px;}  /* 제목용. 본문 속 <b>까지 블록이 되면 문장이 토막난다 */
+.callout.warn{background:var(--red-l); border:1px solid #FCA5A5;} .callout.warn b{color:var(--red);}
+.callout.tip{background:var(--green-l); border:1px solid #A7F3D0;} .callout.tip b{color:var(--green);}
+.callout.note{background:var(--amber-l); border:1px solid #FDE68A;} .callout.note b{color:var(--amber);}
+
+table{width:100%; border-collapse:collapse; font-size:14px; margin:0 0 14px; background:#fff;
+  border:1px solid var(--line); border-radius:12px; overflow:hidden;}
+th,td{border-bottom:1px solid var(--line); padding:10px 11px; text-align:left; vertical-align:middle;}
+tr:last-child th,tr:last-child td{border-bottom:none;}
+th{background:#F8FAFF; font-weight:700; font-size:13px; color:#334155;}
+td:first-child{font-weight:600; white-space:nowrap;}
+.wrapfirst td:first-child{white-space:normal; width:40%;}
+
+/* 비교 블록 */
+.vs{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0 0 14px;}
+.vs>div{background:#fff; border:1px solid var(--line); border-radius:12px; padding:13px;}
+.vs h4{margin:0 0 7px; font-size:14px;}
+.vs .l h4{color:var(--blue);} .vs .r h4{color:var(--amber);}
+.vs p{font-size:14px; margin:0;}
+
+/* 도해 */
+.fig{background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 10px 10px; margin:0 0 14px;}
+.svg-wrap{overflow-x:auto; -webkit-overflow-scrolling:touch;}
+.svg-wrap svg{display:block;}
+.fig figcaption{font-size:13px; color:var(--mute); text-align:center; margin-top:9px; padding:0 6px;}
+
+/* ── 퀴즈 ── */
+.gate{background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px 16px; text-align:center;}
+.gate input{width:100%; max-width:260px; font-size:17px; padding:12px 14px; margin:12px 0;
+  border:1px solid #CBD5E1; border-radius:10px; font-family:inherit; text-align:center;}
+.btn{font-family:inherit; font-size:16px; font-weight:700; border:none; border-radius:10px;
+  padding:13px 24px; cursor:pointer; background:var(--blue); color:#fff;}
+.btn:active{background:var(--blue-d);}
+.btn.ghost{background:#fff; color:var(--blue); border:1.5px solid var(--blue);}
+.quiz-item .q{font-size:17px; font-weight:700; line-height:1.45; margin:0 0 14px;}
+.quiz-opt{display:block; width:100%; text-align:left; font-family:inherit; font-size:15.5px; line-height:1.45;
+  background:#fff; border:1.5px solid var(--line); border-radius:11px; padding:13px 14px; margin-bottom:9px; cursor:pointer; color:var(--ink);}
+.quiz-opt.selected{border-color:var(--blue); background:var(--blue-l);}
+.quiz-opt.correct{border-color:var(--green); background:var(--green-l); font-weight:700;}
+.quiz-opt.wrong{border-color:var(--red); background:var(--red-l);}
+.quiz-opt:disabled{cursor:default;}
+.quiz-feedback{display:none; font-size:14.5px; font-weight:600; padding:11px 13px; border-radius:10px; margin-top:4px;}
+.quiz-feedback.show{display:block;}
+.quiz-feedback.ok{background:var(--green-l); color:var(--green);}
+.quiz-feedback.no{background:var(--red-l); color:var(--red);}
+#submitStatus{font-size:16px; font-weight:700; color:var(--blue-d); margin:14px 0 0; min-height:24px;}
+
+/* ── 하단 내비 ── */
+.nav{
+  flex:0 0 auto; background:#fff; border-top:1px solid var(--line);
+  padding:9px 14px calc(9px + env(safe-area-inset-bottom)) 14px;
+  display:flex; align-items:center; gap:12px;
+}
+.nav button{white-space:nowrap;font-family:inherit; font-size:14px; font-weight:700; border:1px solid var(--line);
+  background:#fff; color:var(--ink); border-radius:9px; padding:9px 15px; cursor:pointer;}
+.nav button:disabled{opacity:.35; cursor:default;}
+.dots{flex:1 1 auto; display:flex; gap:5px; justify-content:center; flex-wrap:wrap;}
+.dots i{width:6px; height:6px; border-radius:50%; background:#D1D5DB; cursor:pointer;}
+.dots i.on{background:var(--blue); transform:scale(1.4);}
+.counter{font-size:12px; color:var(--mute); font-variant-numeric:tabular-nums; min-width:42px; text-align:center;}
+
+.foot{text-align:center; font-size:13px; color:var(--mute); margin-top:22px; padding-top:16px; border-top:1px solid var(--line);}
+
+/* ── 모션 ──
+   원칙(CEO 지시 2026-10-13): «무슨 일이 일어나는지» 보여 줄 때만 움직인다.
+   글자만 나타나거나 깜박이는 효과는 쓰지 않는다. 움직이는 것은 글자가 아니라 «설명하는 대상»이다.
+   기본 상태 = 최종 상태. 애니메이션은 시작 상태(from)만 정의하고 both로 지연 구간에도 시작 상태를 유지한다.
+   보고 있는 카드(.active)에서만 재생된다. */
+/* 키보드 키가 차례로 눌리는 모습 */
+.keyseq{display:flex; gap:7px; align-items:center; flex-wrap:wrap; margin:0 0 14px;}
+.keyseq kbd{opacity:1;}
+.card.active .keyseq kbd{animation:press .5s ease-out both; animation-delay:calc(var(--i,0)*.45s + .5s);}
+@keyframes press{
+  0%{opacity:.35; transform:translateY(0) scale(1);}
+  35%{opacity:1; transform:translateY(3px) scale(.94); background:var(--blue); color:#fff; border-color:var(--blue-d);}
+  100%{opacity:1; transform:translateY(0) scale(1); background:var(--blue-l); color:var(--blue-d); border-color:#93B4F7;}
+}
+.keyseq .arw{color:var(--mute); font-size:13px;}
+.keyseq .res{font-size:14px; font-weight:700; color:var(--green);}
+.card.active .keyseq .res{animation:rise .4s ease-out both; animation-delay:2.4s;}
+
+/* 테두리가 그려지는 모습 */
+.card.active .draw{stroke-dasharray:var(--len,300); stroke-dashoffset:var(--len,300);
+  animation:drawline .9s ease-out forwards; animation-delay:var(--d,2.6s);}
+@keyframes drawline{to{stroke-dashoffset:0;}}
+
+
+/* 도해 안의 단계 모션 */
+.card.active .a-in{animation:a-in .45s ease-out both; animation-delay:var(--d,0s);}
+@keyframes a-in{from{opacity:0;}}
+.card.active .a-pop{transform-box:fill-box; transform-origin:center; animation:a-pop .45s cubic-bezier(.3,1.6,.5,1) both; animation-delay:var(--d,0s);}
+@keyframes a-pop{from{opacity:0; transform:scale(.4);}}
+.card.active .a-growx{transform-box:fill-box; transform-origin:left center; animation:a-growx .6s ease-out both; animation-delay:var(--d,0s);}
+@keyframes a-growx{from{transform:scaleX(0);}}
+.card.active .a-growy{transform-box:fill-box; transform-origin:center top; animation:a-growy .6s ease-out both; animation-delay:var(--d,0s);}
+@keyframes a-growy{from{transform:scaleY(0);}}
+/* 설명하는 대상(행·열)이 깜박이며 강조된다 — 끝나면 강조된 채로 남는다 */
+.card.active .a-flash{animation:a-flash 1.6s ease-in-out both; animation-delay:var(--d,0s);}
+@keyframes a-flash{0%{opacity:0;}12%{opacity:1;}30%{opacity:.2;}48%{opacity:1;}66%{opacity:.2;}84%{opacity:1;}100%{opacity:1;}}
+/* 입력한 값이 자기 자리(왼쪽·오른쪽)로 붙는다 */
+.card.active .a-fromr{animation:a-fromr .6s ease-out both; animation-delay:var(--d,0s);}
+@keyframes a-fromr{from{transform:translateX(100px); opacity:0;}}
+.card.active .a-froml{animation:a-froml .6s ease-out both; animation-delay:var(--d,0s);}
+@keyframes a-froml{from{transform:translateX(-100px); opacity:0;}}
+/* 열 너비를 좁히면 보이는 모습이 데이터마다 달라진다 */
+.card.active .a-shrinkb{transform-box:fill-box; transform-origin:left center; animation:a-shrinkb 1.1s ease-in-out both; animation-delay:var(--d,.9s);}
+@keyframes a-shrinkb{from{transform:scaleX(1.75);}}
+.card.active .a-shrinkn{transform-box:fill-box; transform-origin:left center; animation:a-shrinkn 1.1s ease-in-out both; animation-delay:var(--d,.9s);}
+@keyframes a-shrinkn{from{transform:scaleX(1.5);}}
+.card.active .a-slide60{animation:a-slide60 1.1s ease-in-out both; animation-delay:var(--d,.9s);}
+@keyframes a-slide60{from{transform:translateX(60px);}}
+.a-wideout{opacity:0;}
+.card.active .a-wideout{animation:a-wideout 1.1s ease-in-out both; animation-delay:var(--d,.9s);}
+@keyframes a-wideout{0%{opacity:1; transform:none;}60%{opacity:0;}100%{opacity:0; transform:translateX(-50px);}}
+.card.active .a-narrowin{animation:a-narrowin 1.1s ease-in-out both; animation-delay:var(--d,.9s);}
+@keyframes a-narrowin{0%{opacity:0; transform:translateX(50px);}55%{opacity:0;}100%{opacity:1; transform:none;}}
+
+/* 값이 다른 값으로 바뀌는 모습 (A가 사라지고 B가 나타난다) */
+.a-swapout{opacity:0;}
+.card.active .a-swapout{animation:a-swapout .5s ease-in-out both; animation-delay:var(--d,0s);}
+@keyframes a-swapout{0%{opacity:1;}100%{opacity:0;}}
+.card.active .a-swapin{animation:a-swapin .5s ease-in-out both; animation-delay:var(--d,0s);}
+@keyframes a-swapin{from{opacity:0;}}
+/* 셀 포인터가 움직인다 (--fx/--fy = 출발 위치와의 차이) */
+.card.active .a-move{animation:a-move .9s ease-in-out both; animation-delay:var(--d,0s);}
+@keyframes a-move{from{transform:translate(var(--fx,0px),var(--fy,0px));}}
+
+@media (prefers-reduced-motion: reduce){
+  .card.active .keyseq kbd,.card.active .keyseq .res,.card.active .draw,
+  .card.active [class*="a-"]{animation:none;}
+  .card.active .draw{stroke-dashoffset:0;}
+}
+
+/* 실제 Windows 엑셀 캡처 — 파일이 없으면 onerror로 자리째 사라진다 */
+.fig.shot{display:none;}  /* 사진이 실제로 뜬 뒤에만 보인다 — 없으면 학생 화면에 빈 자리가 생기지 않는다 */
+.shot .svg-wrap{overflow-x:auto;}
+.shot a{display:block;}
+.shot img{display:block; width:100%; height:auto; border-radius:8px; border:1px solid var(--line);}
+
+.quiz-item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 14px 8px;margin:0 0 14px;}
+.quiz-item .q{display:flex;gap:9px;align-items:flex-start;}
+.qt{flex:1 1 auto;min-width:0;}
+.qn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:var(--blue);color:#fff;font-size:13px;font-weight:800;margin-top:-1px;}
+#wrongList{margin:12px 0 0;}
+#wrongList .msg{font-size:14px;font-weight:700;color:var(--ink);margin:0 0 8px;}
+#wrongList .chips-w{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;}
+#wrongList button{font-family:inherit;font-size:14px;font-weight:800;border:1.5px solid var(--red);background:var(--red-l);color:var(--red);border-radius:999px;padding:7px 15px;cursor:pointer;}
+@media (min-width:700px){
+  h1{font-size:36px;} h2{font-size:26px;}
+  .card{padding:34px 24px;}
+}
+
+/* ── 마지막 장: 영상 + 음성 복습 ── */
+.video-review{margin:0 0 14px;background:#111827;border-radius:16px;overflow:hidden;box-shadow:0 12px 30px rgba(17,24,39,.18)}
+.review-video{display:block;width:100%;aspect-ratio:16/9;background:#111827}
+.video-copy{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 13px;color:#E5E7EB;font-size:12px;font-weight:750}
+.video-copy b{color:#FCD34D}.audio-review{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 10px 30px rgba(37,99,235,.08)}
+.player-controls{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center}.player-controls button{min-height:42px;border:1px solid #CBD5E1;border-radius:10px;background:#fff;color:var(--ink);padding:8px 11px;font:750 13px inherit;cursor:pointer}.player-controls .main-play{background:var(--blue);border-color:var(--blue);color:#fff}.speed-wrap{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:40px;border:1px solid #CBD5E1;border-radius:10px;font-size:13px;font-weight:750}.speed-wrap select{border:0;background:transparent;color:var(--blue-d);font:inherit;outline:none}.timeline{position:relative;margin-top:15px;padding-top:8px}.seek-bar{display:block;width:100%;margin:0;accent-color:var(--blue);cursor:pointer}.chapter-marks{position:absolute;left:7px;right:7px;top:13px;height:8px;pointer-events:none}.chapter-marks i{position:absolute;width:3px;height:11px;border-radius:3px;background:#F59E0B;transform:translateX(-1px)}.time-row{display:flex;justify-content:space-between;margin-top:3px;color:var(--mute);font-size:12px;font-variant-numeric:tabular-nums}.chapter-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:14px}.chapter-btn{display:flex;align-items:center;gap:8px;border:1px solid #CBD5E1;border-radius:9px;background:#fff;color:var(--ink);padding:9px 10px;text-align:left;font:750 12px/1.25 inherit;cursor:pointer}.chapter-btn time{flex:0 0 auto;color:var(--blue-d);font-family:'JetBrains Mono',monospace}.chapter-btn.active{border-color:#93C5FD;background:#EFF6FF;color:var(--blue-d)}.audio-note{margin:12px 0 0;color:var(--mute);font-size:12px;text-align:center}@media(max-width:560px){.chapter-grid{grid-template-columns:1fr}}
+
+/* 세로 스크롤 */
+html,body{height:auto;overflow:visible;}
+body{display:block;}
+.topbar{position:sticky;top:0;z-index:30;}
+.progress{position:fixed;top:0;left:0;right:0;z-index:40;height:3px;}
+.deck{display:block;overflow:visible;scroll-snap-type:none;scroll-behavior:auto;}
+.card{width:auto;overflow:visible;scroll-snap-align:none;scroll-snap-stop:normal;padding:36px 18px 40px 18px;}
+.card + .card{border-top:10px solid #E9EDF4;}
+.nav{display:none !important;}
+/* 학습 카드 주변 장식: 본문과 조작 영역을 가리지 않도록 배치 */
+.ambient-stickers{position:fixed;inset:48px 0 0;z-index:0;pointer-events:none;overflow:hidden;}
+.ambient-stickers i,.card-inner::before,.card-inner::after{background-image:url('assets/review-stickers.png');background-repeat:no-repeat;background-size:200% 200%;pointer-events:none;}
+.ambient-stickers i{position:absolute;width:clamp(82px,10vw,135px);aspect-ratio:1;filter:drop-shadow(0 10px 12px rgba(78,82,110,.10));}
+.ambient-stickers .laptop{left:2%;top:8%;background-position:0 0;}
+.ambient-stickers .book{right:2%;top:12%;background-position:100% 0;}
+.ambient-stickers .list{left:3%;bottom:9%;background-position:0 100%;}
+.ambient-stickers .star{right:3%;bottom:8%;background-position:100% 100%;}
+.deck{position:relative;z-index:1;}
+@media(max-width:900px){
+  .ambient-stickers{display:none;}
+  .card-inner{position:relative;padding-top:72px;}
+  .card-inner::before,.card-inner::after{content:"";position:absolute;top:0;width:68px;height:68px;}
+  .card-inner::before{right:73px;background-position:0 0;}
+  .card-inner::after{right:0;background-position:100% 0;}
+  .card:nth-of-type(4n+2) .card-inner::before,.card:nth-of-type(4n+3) .card-inner::before{background-position:0 100%;}
+  .card:nth-of-type(4n+2) .card-inner::after,.card:nth-of-type(4n+3) .card-inner::after{background-position:100% 100%;}
+}
+body{background:
+    radial-gradient(ellipse at 12% 58%, #d7f4e7 0%, transparent 60%),
+    radial-gradient(ellipse at 88% 12%, #e5d8f7 0%, transparent 62%),
+    linear-gradient(150deg, #f8faf9 0%, #edf7f5 70%, #f5f7fb 100%);
+  background-attachment:fixed;}
+.card + .card{border-top:1px solid rgba(37,99,235,.14);}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="t">컴활2급 엑셀 · 2차시</span>
+  <span class="d">2026.12.11 (금)</span>
+</div>
+<div class="progress"><i id="bar"></i></div>
+
+<div class="ambient-stickers" aria-hidden="true"><i class="laptop"></i><i class="book"></i><i class="list"></i><i class="star"></i></div>
+
+<div class="deck" id="deck">
+
+<section class="card"><div class="card-inner">
+  <span class="kicker">2차시 복습자료</span>
+  <h1>이름 붙이고, 채우고,<br>막고, 옮기는 날</h1>
+  <p class="lead">이름 정의와 상태 표시줄부터 날짜 입력, 메모와 윗주, 채우기 핸들, 데이터 유효성 검사, 찾기·바꾸기, 복사·붙여넣기, 행·열과 워크시트 관리까지 다뤘습니다.</p>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>이름 상자</b> · 이름 정의 · 상태 표시줄</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>날짜 입력</b>과 두 자리 연도</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>메모</b>와 <b>윗주</b></span></div>
+    <div class="row"><span class="n">4</span><span class="b"><b>채우기 핸들</b> · 사용자 지정 목록 · 계열</span></div>
+    <div class="row"><span class="n">5</span><span class="b"><b>데이터 유효성 검사</b> · 자동 완성</span></div>
+    <div class="row"><span class="n">6</span><span class="b">지우기 · <b>찾기·바꾸기</b> · 자동 고침</span></div>
+    <div class="row"><span class="n">7</span><span class="b"><b>복사</b> · 선택하여 붙여넣기 · 그림 붙여넣기</span></div>
+    <div class="row"><span class="n">8</span><span class="b"><b>행·열</b> 크기와 숨기기 · <b>워크시트</b> 관리</span></div>
+  </div>
+  <p class="mute">위에서 아래로 내려가며 보세요. 맨 아래에 미니 퀴즈 10문제가 있습니다.</p>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">실기 · 이름 상자</span>
+  <h2>이름 상자와<br>상태 표시줄</h2>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>이름 상자</b>는 선택한 셀의 주소를 보여 줍니다. <code>A100</code> 을 입력하고 <kbd>Enter</kbd> 를 누르면 그 셀로 <b>이동</b>합니다</span></div>
+    <div class="row"><span class="n">2</span><span class="b">범위를 선택하고 이름 상자에 <code>국어</code> 를 입력한 뒤 <kbd>Enter</kbd> 를 누르면 그 범위에 <b>이름</b>이 붙습니다. 이름 상자 목록에서 <code>국어</code> 를 고르면 범위가 선택되고, 수식에서는 <code>=SUM(국어)</code> 처럼 씁니다</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>수식 입력줄</b>은 셀에 실제로 들어 있는 내용을 보여 줍니다. 셀에는 계산 결과(예: 437)가, 수식 입력줄에는 수식이 보입니다</span></div>
+    <div class="row"><span class="n">4</span><span class="b"><b>상태 표시줄</b>은 숫자 범위를 선택하면 평균·개수·합계 같은 요약을 보여 줍니다. <b>분산과 표준편차는 표시 항목에 없습니다</b></span></div>
+    <div class="row"><span class="n">5</span><span class="b"><kbd>Ctrl</kbd>+방향키는 해당 방향의 연속 데이터 경계로 점프합니다. 빈 구간에서는 다음 데이터 셀이나 시트 끝으로 가며, <kbd>Ctrl</kbd>+<kbd>Home</kbd> 은 A1로 돌아옵니다</span></div>
+    <div class="row"><span class="n">6</span><span class="b">대화 상자 안에서는 <kbd>Tab</kbd> 이 다음 칸, <kbd>Shift</kbd>+<kbd>Tab</kbd> 이 이전 칸입니다</span></div>
+  </div>
+  <div class="callout tip"><b>작업할 시트부터 확인</b>셀 주소보다 먼저 지금 어느 시트를 보고 있는지 시트 탭을 확인합니다. 다른 시트에서 작업하는 실수가 자주 납니다.</div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker pilgi">필기 · 데이터 입력</span>
+  <h2>데이터 종류에 따라<br>보이는 모양이 다릅니다</h2>
+  <table class="wrapfirst">
+    <tr><th>항목</th><th>내용</th></tr>
+    <tr><td>기본 맞춤</td><td>문자는 <b>왼쪽</b>, 숫자·날짜·시간은 <b>오른쪽</b></td></tr>
+    <tr><td>숫자 앞 작은따옴표</td><td><code>'604</code> 처럼 앞에 <b>'</b> 를 붙이면 문자로 입력되어 왼쪽에 붙습니다</td></tr>
+    <tr><td>날짜와 시간</td><td>계산에 쓰는 숫자 데이터입니다. 날짜는 <b>일련번호</b>, 시간은 하루를 1로 본 <b>소수</b>입니다</td></tr>
+    <tr><td>열 너비가 부족할 때</td><td>문자는 오른쪽 셀이 비어 있으면 이어서 보이고 아니면 잘립니다. 숫자·날짜는 <b>####</b> 이나 지수 표기로 보일 수 있습니다</td></tr>
+    <tr><td><kbd>Enter</kbd> · <kbd>Tab</kbd></td><td>입력 후 <b>아래</b> / <b>오른쪽</b>으로 이동합니다(기본 설정). <kbd>Shift</kbd> 를 함께 누르면 반대 방향</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Enter</kbd></td><td>선택한 여러 셀에 같은 내용을 한 번에 넣습니다. 떨어진 셀은 <kbd>Ctrl</kbd>+클릭으로 선택</td></tr>
+  </table>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker pilgi">필기 · 날짜 입력</span>
+  <h2>이렇게 줄여 써도<br>날짜로 들어갑니다</h2>
+  <p>날짜·시간은 겉보기에 하이픈(-)·콜론(:)이 있어도 <b>숫자 데이터</b>입니다. 그래서 셀 서식을 바꾸지 않았다면 셀 <b>오른쪽</b>에 붙습니다.</p>
+  <table class="wrapfirst">
+    <tr><th>입력</th><th>들어가는 날짜</th></tr>
+    <tr><td><code>2026-12</code></td><td>2026년 12월 <b>1일</b> — 일을 빼면 그 달 첫날</td></tr>
+    <tr><td><code>12-11</code></td><td><b>올해</b> 12월 11일 — 연도를 빼면 현재 연도</td></tr>
+    <tr><td><code>4/9</code></td><td>올해 4월 9일 — 슬래시(/)도 하이픈처럼 날짜로 인식</td></tr>
+  </table>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b">표시 형식을 <b>일반</b>으로 바꾸면 날짜는 <b>1900-01-01을 1로 센 일련번호</b>, 시간은 <b>0~1 사이 소수</b>로 보입니다</span></div>
+    <div class="row"><span class="n">2</span><span class="b">분수는 <code>0 1/2</code> 처럼 <b>0, 공백, 분수</b> 순서로 입력하면 숫자(0.5)로 들어갑니다. 그냥 <code>1/2</code> 를 치면 날짜(1월 2일)가 됩니다</span></div>
+  </div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker pilgi">필기 · 날짜 입력</span>
+  <h2>연도를 두 자리로 쓰면<br>세기가 갈립니다</h2>
+  <p><code>26-12-11</code> 처럼 연도를 두 자리로 입력하면 엑셀이 몇 년대인지 정해서 넣습니다.</p>
+  <table class="wrapfirst">
+    <tr><th>기준</th><th>2000년대</th><th>1900년대</th></tr>
+    <tr><td>교재 설명</td><td>00 ~ 29</td><td>30 ~ 99</td></tr>
+    <tr><td>수업 PC에서 확인한 결과</td><td>00 ~ 49</td><td>50 ~ 99</td></tr>
+  </table>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b">수업 PC에서 <code>30-12-11</code> 은 2030년, <code>49-12-11</code> 은 2049년, <code>50-12-11</code> 은 <b>1950년</b>으로 들어갔습니다</span></div>
+  </div>
+  <div class="callout warn"><b>PC마다 다를 수 있습니다</b>결과는 Windows 지역 설정과 실행 환경에 따라 달라질 수 있습니다. 교재 문제는 교재 기준(29와 30)으로 풀고, 수업 PC에서 직접 입력한 결과와 구분해서 기억합니다. 연도를 확실히 지정하려면 네 자리로 입력합니다.</div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">실기 · 입력</span>
+  <h2>셀 안에 길게 넣기와<br>한꺼번에 입력</h2>
+  <table class="wrapfirst">
+    <tr><th>방법</th><th>하는 일</th></tr>
+    <tr><td><kbd>Alt</kbd>+<kbd>Enter</kbd></td><td>내가 원하는 <b>정확한 위치</b>에서 셀 안 줄 바꿈</td></tr>
+    <tr><td>텍스트 줄 바꿈<br>(셀 서식: 자동 줄 바꿈)</td><td>홈 탭 맞춤 그룹. <b>열 너비에 맞춰</b> 알아서 줄이 바뀝니다</td></tr>
+    <tr><td>셀에 맞춤</td><td>셀 서식 → 맞춤 탭. 줄을 바꾸지 않고 <b>글자 크기를 줄여</b> 셀에 맞춥니다. 주소처럼 길이가 제각각인 항목에 씁니다</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Enter</kbd></td><td>여러 셀을 선택하고 값을 입력한 뒤 누르면 선택한 셀에 <b>같은 값이 한 번에</b> 들어갑니다. 떨어진 셀은 <kbd>Ctrl</kbd>+클릭으로 선택</td></tr>
+    <tr><td>행을 선택하고 <kbd>Enter</kbd></td><td>선택한 범위 안에서 <b>오른쪽으로</b> 이동하며 입력 (<kbd>Shift</kbd>+<kbd>Enter</kbd> 는 반대 방향)</td></tr>
+    <tr><td><kbd>Esc</kbd></td><td>입력 중인 내용을 <b>취소</b></td></tr>
+  </table>
+  <figure class="fig shot">
+    <div class="svg-wrap"><a href="shots/3-17-alignment-tab.png" target="_blank" rel="noopener"><img src="shots/3-17-alignment-tab.png" alt="셀 서식 맞춤 탭" onload="this.closest('figure').style.display='block'" onerror="this.closest('figure').remove()"></a></div>
+    <figcaption>셀 서식 → 맞춤 탭의 자동 줄 바꿈 · 셀에 맞춤 · 눌러서 크게 보기</figcaption>
+  </figure>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">실기 · 이동과 선택</span>
+  <h2>Ctrl은 점프,<br>Shift는 선택</h2>
+  <figure class="fig">
+    <div class="svg-wrap">
+    <svg width="300" height="268" viewBox="0 0 300 268" style="margin:0 auto" xmlns="http://www.w3.org/2000/svg" font-family="Pretendard, sans-serif">
+      <rect x="1" y="1" width="298" height="266" rx="10" fill="#fff" stroke="#E5E7EB"/>
+      <text x="14" y="24" font-size="13" font-weight="700" fill="#B45309">Ctrl + ↓</text>
+      <text x="166" y="24" font-size="13" font-weight="700" fill="#1D4ED8">Ctrl + Shift + ↓</text>
+      <rect x="14" y="34" width="110" height="28" fill="#fff" stroke="#CBD5E1"/><rect x="14" y="62" width="110" height="28" fill="#fff" stroke="#CBD5E1"/><rect x="14" y="90" width="110" height="28" fill="#fff" stroke="#CBD5E1"/><rect x="14" y="118" width="110" height="28" fill="#fff" stroke="#CBD5E1"/><rect x="14" y="146" width="110" height="28" fill="#F8FAFF" stroke="#E5E7EB"/>
+      <rect x="166" y="34" width="110" height="28" fill="#fff" stroke="#CBD5E1"/><rect x="166" y="62" width="110" height="28" fill="#fff" stroke="#CBD5E1"/><rect x="166" y="90" width="110" height="28" fill="#fff" stroke="#CBD5E1"/><rect x="166" y="118" width="110" height="28" fill="#fff" stroke="#CBD5E1"/><rect x="166" y="146" width="110" height="28" fill="#F8FAFF" stroke="#E5E7EB"/>
+      <text x="24" y="53" font-size="13" fill="#111827">서울</text><text x="24" y="81" font-size="13" fill="#111827">부산</text><text x="24" y="109" font-size="13" fill="#111827">대구</text><text x="24" y="137" font-size="13" fill="#111827">광주</text>
+      <text x="176" y="53" font-size="13" fill="#111827">서울</text><text x="176" y="81" font-size="13" fill="#111827">부산</text><text x="176" y="109" font-size="13" fill="#111827">대구</text><text x="176" y="137" font-size="13" fill="#111827">광주</text>
+      <rect class="a-move" style="--d:.6s;--fy:-84px" x="14" y="118" width="110" height="28" fill="#FDE68A" fill-opacity=".45" stroke="#B45309" stroke-width="3"/>
+      <rect class="a-growy" style="--d:.6s" x="166" y="34" width="110" height="112" fill="#BFDBFE" fill-opacity=".45" stroke="#2563EB" stroke-width="2.5"/>
+      <text class="a-in" style="--d:1.6s" x="14" y="198" font-size="12" font-weight="700" fill="#B45309">데이터 끝으로</text>
+      <text class="a-in" style="--d:1.6s" x="14" y="214" font-size="12" fill="#374151">이동만 합니다</text>
+      <text class="a-in" style="--d:1.6s" x="166" y="198" font-size="12" font-weight="700" fill="#1D4ED8">데이터 끝까지</text>
+      <text class="a-in" style="--d:1.6s" x="166" y="214" font-size="12" fill="#374151">한 번에 선택</text>
+      <rect class="a-in" style="--d:2s" x="14" y="228" width="272" height="30" rx="8" fill="#F8FAFF" stroke="#DBEAFE"/>
+      <text class="a-in" style="--d:2s" x="150" y="248" font-size="12" font-weight="700" fill="#111827" text-anchor="middle">Ctrl = 점프 · Shift = 선택</text>
+    </svg>
+    </div>
+    <figcaption>점프해서 선택 = Ctrl + Shift + 방향키</figcaption>
+  </figure>
+  <table class="wrapfirst">
+    <tr><th>키</th><th>하는 일</th></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+방향키</td><td>데이터가 이어져 있으면 연속 데이터의 끝까지 <b>한 번에 선택</b>. 바로 다음 셀이 비어 있으면 빈 구간을 지나 다음 데이터 셀까지 선택 (행이 많을 때 드래그보다 빠름)</td></tr>
+    <tr><td><kbd>Shift</kbd>+클릭</td><td>처음 위치부터 마지막 위치까지 <b>연속</b> 선택</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+클릭</td><td>떨어진 셀을 <b>따로따로</b> 선택</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>A</kbd></td><td>일반 데이터 범위 안에서 누르면 <b>이어진 데이터 범위</b>, 한 번 더 누르면 <b>시트 전체</b>. 주변이 빈 셀에서 누르면 바로 시트 전체</td></tr>
+    <tr><td><kbd>F2</kbd> · 더블 클릭 · 수식 입력줄 클릭</td><td>편집 상태로 만들어 <b>부분 수정</b> (수식 입력줄을 클릭하면 커서는 수식 입력줄에 놓임)</td></tr>
+  </table>
+  <div class="callout warn"><b>다음 데이터가 없으면</b>Ctrl+Shift+방향키가 워크시트 끝까지 선택됩니다. 그럴 때는 첫 셀을 누르고 마지막 셀을 <kbd>Shift</kbd>+클릭하세요.</div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker pilgi">필기 · 메모</span>
+  <h2>메모는 셀과 함께<br>움직입니다</h2>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>삽입</b> (최신 Microsoft 365에서는 «노트»라고 부르는 기존 메모) — <kbd>Shift</kbd>+<kbd>F2</kbd> 또는 검토 탭 → 메모 그룹 → 새 메모</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>표시</b> — 검토 탭의 메모 표시/숨기기, 모든 메모 표시. 표시를 켜 두면 셀 포인터가 다른 곳에 있어도 메모가 계속 보입니다</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>크기</b> — 메모 테두리를 클릭해 선택하고(마우스 포인터가 네 방향 화살표일 때) 우클릭 → <b>메모 서식 → 맞춤 탭 → 자동 크기</b>. 메모 상자가 글자 양에 맞게 조정됩니다</span></div>
+    <div class="row"><span class="n">4</span><span class="b"><b>이동</b> — 메모가 있는 셀을 옮기거나 <b>정렬</b>하면 메모도 <b>함께</b> 이동합니다</span></div>
+    <div class="row"><span class="n">5</span><span class="b"><b>인쇄</b> — 기본은 인쇄되지 않습니다. 페이지 설정 → 시트 탭 → 메모에서 <b>시트에 표시된 대로</b>(먼저 메모를 표시해 둔 경우) 또는 <b>시트 끝</b>을 고릅니다</span></div>
+    <div class="row"><span class="n">6</span><span class="b">메모 기본 이름은 <b>옵션의 사용자 이름</b>이 자동으로 들어갑니다. 실기에서는 지우고 문제의 글자만 넣습니다</span></div>
+  </div>
+  <div class="callout warn"><b>실기에서는 Enter를 치지 마세요</b>메모 글자 끝에서 <kbd>Enter</kbd> 를 치면 빈 줄이 생겨 자동 크기가 딱 맞지 않습니다.</div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker pilgi">필기 · 지우기</span>
+  <h2>지우기는 무엇을<br>지우느냐가 다릅니다</h2>
+  <figure class="fig shot">
+    <div class="svg-wrap"><a href="shots/2-09-clear-menu.png" target="_blank" rel="noopener"><img src="shots/2-09-clear-menu.png" alt="지우기 메뉴" onload="this.closest('figure').style.display='block'" onerror="this.closest('figure').remove()"></a></div>
+    <figcaption>홈 탭의 지우기 메뉴 · 눌러서 크게 보기</figcaption>
+  </figure>
+  <table class="wrapfirst">
+    <tr><th>방법</th><th>지워지는 것</th></tr>
+    <tr><td><kbd>Delete</kbd> · 내용 지우기</td><td><b>내용만</b> — 서식(채우기 색·글자 색)과 메모는 남음</td></tr>
+    <tr><td>서식 지우기</td><td><b>서식만</b></td></tr>
+    <tr><td>모두 지우기</td><td>내용 · 서식 · <b>메모까지</b> 전부</td></tr>
+    <tr><td>메모 지우기</td><td><b>메모만</b></td></tr>
+    <tr><td>범위 선택 후 <kbd>Backspace</kbd></td><td>선택한 <b>첫 셀(활성 셀)</b>만 지워지고 편집 상태가 됩니다</td></tr>
+  </table>
+  <div class="callout warn"><b>숨기기는 삭제가 아닙니다</b>메모 표시/숨기기는 보이느냐 마느냐일 뿐, 메모는 그대로 있습니다. 서식 지우기로도 메모는 지워지지 않습니다.</div>
+  <div class="callout note"><b>메모를 지우는 길</b>홈 탭 → 편집 그룹 → 지우기 → <b>메모 지우기</b>, 또는 셀을 우클릭해 <b>메모 삭제</b>를 씁니다.</div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker pilgi">필기 · 비교</span>
+  <h2>메모와 윗주는<br>다릅니다</h2>
+  <table class="wrapfirst">
+    <tr><th>항목</th><th>메모</th><th>윗주</th></tr>
+    <tr><td>하는 일</td><td>셀에 설명 상자를 붙임</td><td>셀 문자 위에 작은 설명 글자를 표시</td></tr>
+    <tr><td>넣는 법</td><td><kbd>Shift</kbd>+<kbd>F2</kbd></td><td>홈 → 글꼴 → <b>윗주 편집</b> 후 <b>윗주 필드 표시</b></td></tr>
+    <tr><td>셀 내용을 지우면</td><td>메모는 <b>남음</b></td><td>윗주도 <b>사라짐</b></td></tr>
+    <tr><td>숫자 셀</td><td>넣을 수 있음</td><td>숫자에는 <b>표시되지 않음</b></td></tr>
+    <tr><td>일부 글자 서식</td><td>글자만 골라 <b>가능</b></td><td><b>불가</b> (윗주 설정에서 전체)</td></tr>
+  </table>
+  <div class="callout note"><b>윗주는 편집 후 표시까지</b>윗주를 입력해도 윗주 필드 표시를 켜지 않으면 화면에 보이지 않습니다. 교재에는 없지만 출제 제보가 있어 수업에서 다룬 내용입니다.</div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker pilgi">필기 · 채우기 핸들</span>
+  <h2>채우기 핸들 +<br>Ctrl은 반대로 움직입니다</h2>
+  <figure class="fig shot">
+    <div class="svg-wrap"><a href="shots/2-01-fillhandle.png" target="_blank" rel="noopener"><img src="shots/2-01-fillhandle.png" alt="채우기 핸들" onload="this.closest('figure').style.display='block'" onerror="this.closest('figure').remove()"></a></div>
+    <figcaption>셀 오른쪽 아래의 작은 네모 = 채우기 핸들 · 눌러서 크게 보기</figcaption>
+  </figure>
+  <figure class="fig shot">
+    <div class="svg-wrap"><a href="shots/2-02-fill-options-num.png" target="_blank" rel="noopener"><img style="width:290px" src="shots/2-02-fill-options-num.png" alt="자동 채우기 옵션" onload="this.closest('figure').style.display='block'" onerror="this.closest('figure').remove()"></a></div>
+    <figcaption>끌고 난 뒤 나타나는 자동 채우기 옵션 · 눌러서 크게 보기</figcaption>
+  </figure>
+  <figure class="fig">
+    <div class="svg-wrap">
+    <svg width="300" height="282" viewBox="0 0 300 282" style="margin:0 auto" xmlns="http://www.w3.org/2000/svg" font-family="Pretendard, sans-serif">
+      <rect x="1" y="1" width="298" height="280" rx="10" fill="#fff" stroke="#E5E7EB"/>
+      <text x="14" y="24" font-size="13" font-weight="700" fill="#B45309">그냥 드래그</text>
+      <text x="166" y="24" font-size="13" font-weight="700" fill="#1D4ED8">Ctrl + 드래그</text>
+      <rect x="14" y="34" width="120" height="28" fill="#fff" stroke="#CBD5E1"/><rect x="14" y="62" width="120" height="28" fill="#fff" stroke="#CBD5E1"/><rect x="14" y="90" width="120" height="28" fill="#fff" stroke="#CBD5E1"/><rect x="14" y="118" width="120" height="28" fill="#fff" stroke="#CBD5E1"/><rect x="14" y="146" width="120" height="28" fill="#fff" stroke="#CBD5E1"/>
+      <rect x="166" y="34" width="120" height="28" fill="#fff" stroke="#CBD5E1"/><rect x="166" y="62" width="120" height="28" fill="#fff" stroke="#CBD5E1"/><rect x="166" y="90" width="120" height="28" fill="#fff" stroke="#CBD5E1"/><rect x="166" y="118" width="120" height="28" fill="#fff" stroke="#CBD5E1"/><rect x="166" y="146" width="120" height="28" fill="#fff" stroke="#CBD5E1"/>
+      <rect class="a-growy" style="--d:.6s" x="14" y="62" width="120" height="112" fill="#FDE68A" fill-opacity=".35" stroke="#B45309"/>
+      <rect class="a-growy" style="--d:.6s" x="166" y="62" width="120" height="112" fill="#BFDBFE" fill-opacity=".4" stroke="#2563EB"/>
+      <text x="124" y="53" font-size="13" fill="#111827" text-anchor="end">1</text><text x="276" y="53" font-size="13" fill="#111827" text-anchor="end">1</text>
+      <rect x="128" y="58" width="7" height="7" fill="#111827" stroke="#fff"/><rect x="280" y="58" width="7" height="7" fill="#111827" stroke="#fff"/>
+      <text class="a-in" style="--d:.9s" x="124" y="81" font-size="13" fill="#111827" text-anchor="end">1</text><text class="a-in" style="--d:1.1s" x="124" y="109" font-size="13" fill="#111827" text-anchor="end">1</text><text class="a-in" style="--d:1.3s" x="124" y="137" font-size="13" fill="#111827" text-anchor="end">1</text><text class="a-in" style="--d:1.5s" x="124" y="165" font-size="13" fill="#111827" text-anchor="end">1</text>
+      <text class="a-in" style="--d:.9s" x="276" y="81" font-size="13" fill="#1D4ED8" font-weight="700" text-anchor="end">2</text><text class="a-in" style="--d:1.1s" x="276" y="109" font-size="13" fill="#1D4ED8" font-weight="700" text-anchor="end">3</text><text class="a-in" style="--d:1.3s" x="276" y="137" font-size="13" fill="#1D4ED8" font-weight="700" text-anchor="end">4</text><text class="a-in" style="--d:1.5s" x="276" y="165" font-size="13" fill="#1D4ED8" font-weight="700" text-anchor="end">5</text>
+      <text class="a-in" style="--d:1.9s" x="14" y="198" font-size="12" font-weight="700" fill="#B45309">그냥 = 복사</text>
+      <text class="a-in" style="--d:1.9s" x="166" y="198" font-size="12" font-weight="700" fill="#1D4ED8">Ctrl = 1씩 증가</text>
+      <rect class="a-in" style="--d:2.2s" x="14" y="218" width="272" height="44" rx="8" fill="#F8FAFF" stroke="#DBEAFE"/>
+      <text class="a-in" style="--d:2.2s" x="150" y="245" font-size="13" font-weight="700" fill="#111827" text-anchor="middle">숫자에서는 Ctrl이 복사↔증가를 바꿉니다</text>
+    </svg>
+    </div>
+    <figcaption>숫자 1 하나를 아래로 끌었을 때</figcaption>
+  </figure>
+  <table class="wrapfirst">
+    <tr><th>입력</th><th>그냥 드래그</th><th>Ctrl + 드래그</th></tr>
+    <tr><td>숫자 1개</td><td>복사<br>1, 1, 1</td><td>1씩 증가<br>1, 2, 3</td></tr>
+    <tr><td>숫자 2개<br>(1, 3)</td><td>차이만큼 증가<br>1, 3, 5, 7</td><td>반복 복사<br>1, 3, 1, 3</td></tr>
+    <tr><td>문자+숫자<br>(서울1)</td><td>숫자가 증가<br>서울2, 서울3</td><td>복사</td></tr>
+    <tr><td>날짜 · 시간</td><td>1일 · 1시간씩 증가</td><td>복사</td></tr>
+    <tr><td>목록 (월)</td><td>화, 수, 목</td><td>복사<br>월, 월, 월</td></tr>
+  </table>
+  <div class="callout warn"><b>소수점이 있어도</b>숫자 하나를 <kbd>Ctrl</kbd>+드래그하면 값이 <b>1씩 증가</b>합니다. <code>10.1</code> → <code>11.1</code>, <code>12.1</code>, <b><code>13.1</code></b></div>
+  <div class="callout tip"><b>채우기 핸들 쓰는 법</b>셀 오른쪽 아래 작은 네모에 마우스를 올려 <b>까만 +</b> 모양이 되면 끌거나 <b>더블 클릭</b>합니다.</div>
+  <div class="callout note"><b>더블 클릭은 옆을 봅니다</b>채우기 핸들을 더블 클릭하면 <b>인접한 열의 데이터</b>가 이어지는 곳까지 채웁니다. 「내 패턴이 끝날 때까지」가 아닙니다.</div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker pilgi">필기 · 채우기 핸들</span>
+  <h2>끌었을 때 무엇이<br>변하는가</h2>
+  <figure class="fig">
+    <div class="svg-wrap">
+    <svg width="300" height="182" viewBox="0 0 300 182" style="margin:0 auto" xmlns="http://www.w3.org/2000/svg" font-family="Pretendard, sans-serif">
+      <rect x="1" y="1" width="298" height="180" rx="10" fill="#fff" stroke="#E5E7EB"/>
+      <text x="10" y="22" font-size="13" font-weight="700" fill="#1D4ED8">아래로 끌었을 때</text>
+      <text x="41" y="42" font-size="11" text-anchor="middle" font-weight="700" fill="#374151">숫자 1</text>
+      <text x="111" y="42" font-size="11" text-anchor="middle" font-weight="700" fill="#374151">엑셀</text>
+      <text x="181" y="42" font-size="11" text-anchor="middle" font-weight="700" fill="#374151">컴활2급</text>
+      <text x="251" y="42" font-size="11" text-anchor="middle" font-weight="700" fill="#374151">월</text>
+      <g font-size="12" text-anchor="middle" fill="#111827">
+        <rect x="10" y="50" width="62" height="24" fill="#EFF4FF" stroke="#2563EB"/><text x="41" y="66">1</text>
+        <rect x="80" y="50" width="62" height="24" fill="#EFF4FF" stroke="#2563EB"/><text x="111" y="66">엑셀</text>
+        <rect x="150" y="50" width="62" height="24" fill="#EFF4FF" stroke="#2563EB"/><text x="181" y="66">컴활2급</text>
+        <rect x="220" y="50" width="62" height="24" fill="#EFF4FF" stroke="#2563EB"/><text x="251" y="66">월</text>
+        <g class="a-in" style="--d:.5s"><rect x="10" y="74" width="62" height="24" fill="#fff" stroke="#CBD5E1"/><text x="41" y="90">1</text>
+          <rect x="80" y="74" width="62" height="24" fill="#fff" stroke="#CBD5E1"/><text x="111" y="90">엑셀</text>
+          <rect x="150" y="74" width="62" height="24" fill="#fff" stroke="#CBD5E1"/><text x="181" y="90" fill="#1D4ED8" font-weight="700">컴활3급</text>
+          <rect x="220" y="74" width="62" height="24" fill="#fff" stroke="#CBD5E1"/><text x="251" y="90" fill="#1D4ED8" font-weight="700">화</text></g>
+        <g class="a-in" style="--d:1s"><rect x="10" y="98" width="62" height="24" fill="#fff" stroke="#CBD5E1"/><text x="41" y="114">1</text>
+          <rect x="80" y="98" width="62" height="24" fill="#fff" stroke="#CBD5E1"/><text x="111" y="114">엑셀</text>
+          <rect x="150" y="98" width="62" height="24" fill="#fff" stroke="#CBD5E1"/><text x="181" y="114" fill="#1D4ED8" font-weight="700">컴활4급</text>
+          <rect x="220" y="98" width="62" height="24" fill="#fff" stroke="#CBD5E1"/><text x="251" y="114" fill="#1D4ED8" font-weight="700">수</text></g>
+      </g>
+      <g class="a-in" style="--d:1.5s" font-size="11" text-anchor="middle" font-weight="700">
+        <text x="41" y="142" fill="#6B7280">그대로 복사</text>
+        <text x="111" y="142" fill="#6B7280">그대로 복사</text>
+        <text x="181" y="142" fill="#047857">오른쪽 숫자 증가</text>
+        <text x="251" y="142" fill="#047857">목록 순서대로</text>
+      </g>
+      <text class="a-in" style="--d:1.9s" x="10" y="168" font-size="12" fill="#374151">숫자와 글자가 <tspan font-weight="700" fill="#1D4ED8">섞인 데이터</tspan>는 오른쪽 숫자가 늘어납니다</text>
+    </svg>
+    </div>
+    <figcaption>채우기 핸들을 아래로 끌었을 때</figcaption>
+  </figure>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>숫자 한 셀과 목록에 없는 일반 글자</b>는 그대로 <b>복사</b>됩니다</span></div>
+    <div class="row"><span class="n">2</span><span class="b">숫자가 섞인 글자(<code>컴활2급</code>)는 <b>가장 오른쪽 숫자</b>가 1씩 증가합니다</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><code>월</code> 은 글자처럼 보여도 Excel에 기본으로 들어 있는 <b>사용자 지정 목록</b>에 있어서 화 · 수 순서대로 채워집니다. <code>1사분기</code> 는 2사분기 · 3사분기로 채워집니다</span></div>
+    <div class="row"><span class="n">4</span><span class="b">날짜를 채울 때 고르는 증가 단위는 <b>일 · 평일 · 월 · 연</b> 네 가지입니다 (주 단위는 없습니다)</span></div>
+    <div class="row"><span class="n">5</span><span class="b"><b>자동 완성</b>은 한글·영어 같은 문자 데이터(숫자가 섞여도 됨)에 적용되고, 숫자·날짜만으로 된 데이터에는 적용되지 않습니다</span></div>
+    <div class="row"><span class="n">6</span><span class="b">목록 대화 상자에서 <b>기본으로 들어 있는 목록</b>은 편집·삭제할 수 없고, <b>직접 추가한 목록</b>만 고칠 수 있습니다</span></div>
+  </div>
+  <div class="callout note"><b>필기·실기 모두 나옵니다</b>사용자 지정 목록은 <b>파일 → 옵션 → 고급 → 사용자 지정 목록 편집</b>에서 확인하고 추가합니다. 목록 항목을 직접 입력해 만들 때는 <b>추가</b> 버튼을 눌러 왼쪽 목록에 들어갔는지 확인합니다.</div>
+  <figure class="fig shot">
+    <div class="svg-wrap"><a href="shots/3-22b-options-advanced.png" target="_blank" rel="noopener"><img src="shots/3-22b-options-advanced.png" alt="옵션 고급의 사용자 지정 목록 편집 단추" onload="this.closest('figure').style.display='block'" onerror="this.closest('figure').remove()"></a></div>
+    <figcaption>파일 → 옵션 → 고급 → 사용자 지정 목록 편집 · 눌러서 크게 보기</figcaption>
+  </figure>
+  <figure class="fig shot">
+    <div class="svg-wrap"><a href="shots/3-22-custom-list.png" target="_blank" rel="noopener"><img src="shots/3-22-custom-list.png" alt="사용자 지정 목록 대화 상자" onload="this.closest('figure').style.display='block'" onerror="this.closest('figure').remove()"></a></div>
+    <figcaption>사용자 지정 목록 대화 상자 (추가한 ITQ 목록) · 눌러서 크게 보기</figcaption>
+  </figure>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">실기 · 채우기</span>
+  <h2>날짜 채우기와<br>계열</h2>
+  <figure class="fig shot">
+    <div class="svg-wrap"><a href="shots/2-03-fill-options-date.png" target="_blank" rel="noopener"><img style="width:220px" src="shots/2-03-fill-options-date.png" alt="날짜 자동 채우기 옵션" onload="this.closest('figure').style.display='block'" onerror="this.closest('figure').remove()"></a></div>
+    <figcaption>날짜를 끈 뒤 나오는 자동 채우기 옵션 · 눌러서 크게 보기</figcaption>
+  </figure>
+  <table>
+    <tr><th>날짜 채우기 옵션</th><th>하는 일</th></tr>
+    <tr><td>일 단위</td><td>하루씩 증가 (기본)</td></tr>
+    <tr><td>평일 단위</td><td>토·일을 건너뜀</td></tr>
+    <tr><td>월 단위</td><td>한 달씩 증가</td></tr>
+    <tr><td>연 단위</td><td>한 해씩 증가</td></tr>
+  </table>
+  <div class="callout warn"><b>주 단위는 없습니다</b>날짜의 증가 단위는 <b>일·평일·월·연</b> 네 가지입니다.</div>
+  <figure class="fig shot">
+    <div class="svg-wrap"><a href="shots/2-10-series.png" target="_blank" rel="noopener"><img style="width:295px" src="shots/2-10-series.png" alt="계열 대화 상자" onload="this.closest('figure').style.display='block'" onerror="this.closest('figure').remove()"></a></div>
+    <figcaption>홈 → 채우기 → 계열 · 눌러서 크게 보기</figcaption>
+  </figure>
+  <div class="panel">
+    <div class="row"><span class="n">+</span><span class="b">1부터 10,000까지 넣으라면 핸들 대신 <b>홈 탭 → 채우기 → 계열</b> (방향 열 · 유형 선형 · 단계 값 1 · 종료 값 10000)</span></div>
+    <div class="row"><span class="n">+</span><span class="b">유형 <b>선형</b> = 단계 값만큼 <b>더하기</b>, <b>급수</b> = 단계 값만큼 <b>곱하기</b> (1에서 단계 값 2로 급수 → 1, 2, 4, 8)</span></div>
+    <div class="row"><span class="n">+</span><span class="b">숫자 1을 그냥 끌어 복사됐다면, 끝에 나오는 <b>자동 채우기 옵션 → 연속 데이터 채우기</b>로 1, 2, 3으로 바꿀 수 있습니다</span></div>
+  </div>
+  <div class="panel">
+    <div class="row"><span class="n">+</span><span class="b"><b>홈 탭 → 편집 그룹 → 채우기 → 아래쪽</b> = 위 셀을 아래로 (<kbd>Ctrl</kbd>+<kbd>D</kbd>), <b>오른쪽</b> = 왼쪽 셀을 오른쪽으로 (<kbd>Ctrl</kbd>+<kbd>R</kbd>)</span></div>
+  </div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker pilgi">필기 · 자동 완성</span>
+  <h2>앞 글자만 쳐도<br>채워집니다</h2>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b">같은 열에 이어서 입력해 둔 <b>문자 데이터</b> 중 하나로 정해질 만큼 앞 글자가 일치하면 나머지가 자동으로 나타나고, <kbd>Enter</kbd> 를 누르면 그대로 입력됩니다</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>숫자나 날짜만</b>으로 된 내용에는 적용되지 않습니다 (날짜도 숫자이기 때문)</span></div>
+    <div class="row"><span class="n">3</span><span class="b">한글이나 영어로 된 항목에 적용되며, <b>한글과 숫자가 섞여도</b> 됩니다 (예: 컴활2급)</span></div>
+    <div class="row"><span class="n">4</span><span class="b">옵션의 <b>셀 내용을 자동 완성</b>이 체크되어 있어야 동작합니다. 기본으로 켜져 있습니다</span></div>
+    <div class="row"><span class="n">5</span><span class="b"><kbd>Alt</kbd>+<kbd>↓</kbd> — 같은 열 위쪽에 입력한 값을 <b>목록</b>으로 보고 고릅니다</span></div>
+    <div class="row"><span class="n">6</span><span class="b"><code>001</code> 처럼 앞자리 0을 보이게 하려면 사용자 지정 형식 <code>000</code>, 앞의 작은따옴표 <code>'</code>, 텍스트 형식을 씁니다. 데이터 유효성 검사의 길이 제한으로는 0이 보이지 않습니다</span></div>
+  </div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker pilgi">필기 · 입력 제한</span>
+  <h2>잘못된 입력을<br>미리 막는 문지기</h2>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>범위를 먼저 선택</b>합니다</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>데이터 탭 → 데이터 도구 그룹 → 데이터 유효성 검사</b></span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>제한 대상</b>과 조건을 정합니다</span></div>
+  </div>
+  <figure class="fig shot">
+    <div class="svg-wrap"><a href="shots/2-04-data-tab.png" target="_blank" rel="noopener"><img src="shots/2-04-data-tab.png" alt="데이터 탭" onload="this.closest('figure').style.display='block'" onerror="this.closest('figure').remove()"></a></div>
+    <figcaption>데이터 탭 · 데이터 도구 그룹 · 눌러서 크게 보기</figcaption>
+  </figure>
+  <figure class="fig shot">
+    <div class="svg-wrap"><a href="shots/2-05-validation-setting.png" target="_blank" rel="noopener"><img src="shots/2-05-validation-setting.png" alt="유효성 검사 설정 탭" onload="this.closest('figure').style.display='block'" onerror="this.closest('figure').remove()"></a></div>
+    <figcaption>설정 탭 — 제한 대상 「목록」 · 눌러서 크게 보기</figcaption>
+  </figure>
+  <figure class="fig shot">
+    <div class="svg-wrap"><a href="shots/2-07-dropdown.png" target="_blank" rel="noopener"><img src="shots/2-07-dropdown.png" alt="목록 드롭다운" onload="this.closest('figure').style.display='block'" onerror="this.closest('figure').remove()"></a></div>
+    <figcaption>목록으로 제한한 셀 · 눌러서 크게 보기</figcaption>
+  </figure>
+  <table class="wrapfirst">
+    <tr><th>제한 대상</th><th>예</th></tr>
+    <tr><td>목록</td><td><code>예정,진행 중,완료</code> 중 하나만 입력 (항목 사이는 <b>쉼표</b>. 셀 범위나 <code>=이름</code> 으로 이름 정의한 범위도 지정 가능)</td></tr>
+    <tr><td>정수</td><td>점수를 0~100 사이로 제한</td></tr>
+  </table>
+  <figure class="fig shot">
+    <div class="svg-wrap"><a href="shots/2-06-validation-error.png" target="_blank" rel="noopener"><img src="shots/2-06-validation-error.png" alt="오류 메시지 탭" onload="this.closest('figure').style.display='block'" onerror="this.closest('figure').remove()"></a></div>
+    <figcaption>오류 메시지 탭 — 스타일 · 눌러서 크게 보기</figcaption>
+  </figure>
+  <table class="wrapfirst">
+    <tr><th>오류 스타일</th><th>잘못 입력하면</th></tr>
+    <tr><td>중지</td><td>직접 입력이 <b>막힙니다</b> (복사·붙여넣기나 채우기는 검사를 우회할 수 있음)</td></tr>
+    <tr><td>경고 · 정보</td><td>확인을 거쳐 <b>입력할 수 있습니다</b></td></tr>
+  </table>
+  <div class="callout tip"><b>시험에서는</b>데이터 유효성 검사는 <b>필기에만</b> 나옵니다. 하지만 실무에서 많이 쓰는 기능이라 자세히 배웠습니다.</div>
+  <div class="callout note"><b>탭 4개</b>설정(조건) · 설명 메시지(셀을 고를 때 안내) · 오류 메시지(잘못 입력했을 때) · IME 모드(한글·영문 상태)</div>
+  <figure class="fig shot">
+    <div class="svg-wrap"><a href="shots/2-16-validation-message.png" target="_blank" rel="noopener"><img src="shots/2-16-validation-message.png" alt="설명 메시지 탭" onload="this.closest('figure').style.display='block'" onerror="this.closest('figure').remove()"></a></div>
+    <figcaption>설명 메시지 탭 — 제목과 메시지 · 눌러서 크게 보기</figcaption>
+  </figure>
+  <figure class="fig shot">
+    <div class="svg-wrap"><a href="shots/2-17-validation-circle.png" target="_blank" rel="noopener"><img style="width:304px" src="shots/2-17-validation-circle.png" alt="잘못된 데이터 표시" onload="this.closest('figure').style.display='block'" onerror="this.closest('figure').remove()"></a></div>
+    <figcaption>데이터 유효성 검사 → 잘못된 데이터 · 눌러서 크게 보기</figcaption>
+  </figure>
+  <div class="callout tip"><b>이미 입력된 값은 막히지 않습니다</b>유효성 검사를 나중에 설정하면 이미 들어 있는 잘못된 값은 자동으로 막히지 않습니다. <b>잘못된 데이터</b>를 누르면 빨간 원으로 표시되고, <b>유효성 표시 지우기</b>로 원을 없앱니다.</div>
+  <div class="callout warn"><b>범위부터 선택하세요</b>셀 <b>하나</b>만 선택하고 설정하면 그 셀에만 적용됩니다. 원본 범위는 칸에 커서를 두고 <b>드래그</b>해서 지정합니다.</div>
+  <div class="panel">
+    <div class="row"><span class="n">+</span><span class="b">이미 설정한 셀 하나만 고르고 들어가 <b>「변경 내용을 설정이 같은 모든 셀에 적용」</b>을 체크하면 같은 설정의 셀이 모두 함께 바뀝니다</span></div>
+    <div class="row"><span class="n">+</span><span class="b">목록 단추를 눌렀을 때 펼쳐지는 목록의 <b>너비</b>는 따로 정하는 칸이 없고, 그 <b>셀(열)의 너비</b>를 따릅니다</span></div>
+  </div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker pilgi">필기 · 찾기</span>
+  <h2>찾기·바꾸기와<br>와일드카드 * ?</h2>
+  <figure class="fig">
+    <div class="svg-wrap">
+    <svg width="300" height="266" viewBox="0 0 300 266" style="margin:0 auto" xmlns="http://www.w3.org/2000/svg" font-family="Pretendard, sans-serif">
+      <rect x="1" y="1" width="298" height="264" rx="10" fill="#fff" stroke="#E5E7EB"/>
+      <text x="14" y="24" font-size="13" font-weight="700" fill="#B45309">찾는 값 : 김??</text>
+      <text x="162" y="24" font-size="13" font-weight="700" fill="#1D4ED8">찾는 값 : 김*</text>
+      <rect x="14" y="34" width="124" height="28" fill="#fff" stroke="#CBD5E1"/><rect x="14" y="62" width="124" height="28" fill="#fff" stroke="#CBD5E1"/><rect x="14" y="90" width="124" height="28" fill="#fff" stroke="#CBD5E1"/><rect x="14" y="118" width="124" height="28" fill="#fff" stroke="#CBD5E1"/>
+      <rect x="162" y="34" width="124" height="28" fill="#fff" stroke="#CBD5E1"/><rect x="162" y="62" width="124" height="28" fill="#fff" stroke="#CBD5E1"/><rect x="162" y="90" width="124" height="28" fill="#fff" stroke="#CBD5E1"/><rect x="162" y="118" width="124" height="28" fill="#fff" stroke="#CBD5E1"/>
+      <g class="a-flash" style="--d:.5s"><rect x="14" y="34" width="124" height="28" fill="#FDE68A" fill-opacity=".7" stroke="#B45309" stroke-width="2"/><rect x="14" y="90" width="124" height="28" fill="#FDE68A" fill-opacity=".7" stroke="#B45309" stroke-width="2"/></g>
+      <g class="a-flash" style="--d:2.4s"><rect x="162" y="34" width="124" height="28" fill="#BFDBFE" fill-opacity=".7" stroke="#2563EB" stroke-width="2"/><rect x="162" y="62" width="124" height="28" fill="#BFDBFE" fill-opacity=".7" stroke="#2563EB" stroke-width="2"/><rect x="162" y="90" width="124" height="28" fill="#BFDBFE" fill-opacity=".7" stroke="#2563EB" stroke-width="2"/></g>
+      <text x="24" y="53" font-size="13" fill="#111827">김철수</text><text x="24" y="81" font-size="13" fill="#111827">김영</text><text x="24" y="109" font-size="13" fill="#111827">김민수</text><text x="24" y="137" font-size="13" fill="#111827">이철수</text>
+      <text x="172" y="53" font-size="13" fill="#111827">김철수</text><text x="172" y="81" font-size="13" fill="#111827">김영</text><text x="172" y="109" font-size="13" fill="#111827">김민수</text><text x="172" y="137" font-size="13" fill="#111827">이철수</text>
+      <text class="a-in" style="--d:1.2s" x="14" y="168" font-size="12" font-weight="700" fill="#B45309">? = 딱 한 글자</text>
+      <text class="a-in" style="--d:1.2s" x="14" y="186" font-size="12" fill="#374151">김으로 시작하는</text>
+      <text class="a-in" style="--d:1.2s" x="14" y="202" font-size="12" fill="#374151">세 글자 이름만</text>
+      <text class="a-in" style="--d:3.1s" x="162" y="168" font-size="12" font-weight="700" fill="#1D4ED8">* = 제한 없음</text>
+      <text class="a-in" style="--d:3.1s" x="162" y="186" font-size="12" fill="#374151">김으로 시작하는</text>
+      <text class="a-in" style="--d:3.1s" x="162" y="202" font-size="12" fill="#374151">모든 데이터</text>
+      <text class="a-in" style="--d:3.6s" x="14" y="238" font-size="11" fill="#6B7280">※ 「전체 셀 내용 일치」를 체크했을 때의 결과입니다</text>
+    </svg>
+    </div>
+    <figcaption>와일드카드가 찾아내는 범위</figcaption>
+  </figure>
+  <figure class="fig shot">
+    <div class="svg-wrap"><a href="shots/2-08-find-replace.png" target="_blank" rel="noopener"><img src="shots/2-08-find-replace.png" alt="찾기 및 바꾸기" onload="this.closest('figure').style.display='block'" onerror="this.closest('figure').remove()"></a></div>
+    <figcaption>찾기 및 바꾸기 — 옵션을 펼친 모습 · 눌러서 크게 보기</figcaption>
+  </figure>
+  <table class="wrapfirst">
+    <tr><th>항목</th><th>내용</th></tr>
+    <tr><td>열기</td><td>찾기 <kbd>Ctrl</kbd>+<kbd>F</kbd> · 바꾸기 <kbd>Ctrl</kbd>+<kbd>H</kbd></td></tr>
+    <tr><td>옵션</td><td>범위(<b>시트·통합 문서</b>) · 검색(행·열) · 찾는 위치(<b>수식·값·메모</b>) · 서식</td></tr>
+    <tr><td>찾는 위치</td><td>셀에 <code>=100+30</code> 이 있으면 결과값은 130입니다. 전체 셀 내용 일치를 끈 상태에서 <b>값</b>으로 100을 찾으면 <b>못 찾고</b>, <b>수식</b>으로 찾으면 <b>찾습니다</b></td></tr>
+    <tr><td>서식</td><td>특정 서식(글자 색 등)이 있는 셀을 <b>지정</b>해서 찾을 수 있습니다. 어떤 서식을 <b>빼고</b> 찾는 기능은 없습니다</td></tr>
+    <tr><td>전체 셀 내용 일치</td><td>체크하면 셀 내용 <b>전체</b>가 조건과 맞아야 찾습니다 (예: <code>김?</code> 은 김 + 한 글자인 셀만. <code>*</code> 는 0글자도 포함). <b>셀 전체가 패턴과 일치하는 결과만 찾으려면 체크</b>하세요</td></tr>
+  </table>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker pilgi">필기 · Excel 옵션</span>
+  <h2>자동 고침으로<br>줄임말을 등록합니다</h2>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>파일 → 옵션 → 언어 교정 → 자동 고침 옵션</b>에서 입력한 글자를 다른 글자나 기호로 바꾸도록 등록합니다</span></div>
+    <div class="row"><span class="n">2</span><span class="b">이미 등록된 예: <code>(TEL)</code> 을 입력하고 <kbd>Enter</kbd> 를 누르면 전화기 기호로 바뀝니다</span></div>
+    <div class="row"><span class="n">3</span><span class="b">입력 <code>울컴</code> → 결과 <code>울산 우리 컴퓨터 아카데미</code> 로 추가하면, 셀에 <code>울컴</code> 만 쳐도 긴 이름이 들어갑니다</span></div>
+    <div class="row"><span class="n">4</span><span class="b"><b>파일 → 옵션 → 일반</b>에서는 새 통합 문서의 기본 글꼴·시트 수·사용자 이름을 정합니다</span></div>
+  </div>
+  <table class="wrapfirst">
+    <tr><th>기능</th><th>하는 일</th></tr>
+    <tr><td>자동 고침</td><td>등록한 입력을 <b>다른 문자나 기호로 바꿈</b></td></tr>
+    <tr><td>셀 항목 자동 완성</td><td>같은 열의 기존 항목과 앞 글자가 맞으면 <b>나머지를 제안</b></td></tr>
+  </table>
+  <div class="callout warn"><b>이름이 헷갈립니다</b>메뉴가 언어 교정 아래에 있어서 «자동 교정»으로 외우기 쉽습니다. 기능 이름은 <b>자동 고침</b>입니다.</div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">실기 · 복사와 붙여넣기</span>
+  <h2>복사하고,<br>골라서 붙여넣습니다</h2>
+  <table class="wrapfirst">
+    <tr><th>방법</th><th>하는 일</th></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>V</kbd></td><td><b>선택하여 붙여넣기</b> 대화 상자. 서식·값·메모·유효성 검사 중 필요한 것만 붙입니다</td></tr>
+    <tr><td>연산 · 더하기</td><td>복사한 값을 기존 값에 <b>더합니다</b>. 기존 80에 복사한 10을 더하면 90</td></tr>
+    <tr><td>서식 복사</td><td>한 번 클릭하면 <b>한 번</b>, 더블 클릭하면 <b>여러 번</b> 적용합니다</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+셀 테두리 드래그</td><td>포인터에 + 표시가 붙으며 <b>복사</b>됩니다. 그냥 끌면 이동</td></tr>
+    <tr><td><kbd>Win</kbd>+<kbd>V</kbd></td><td>Windows <b>클립보드 기록</b>을 엽니다. 전에 복사한 항목을 다시 붙일 수 있습니다</td></tr>
+  </table>
+  <div class="callout tip"><b>수식을 복사하면 참조가 달라집니다</b>A1에 100, A2에 <code>=A1</code> 을 넣고 A2를 A3에 복사하면 A3의 수식은 <code>=A2</code> 가 됩니다. 이유는 함수 단원에서 다시 설명합니다.</div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker pilgi">필기 · 그림으로 붙여넣기</span>
+  <h2>일반 그림과<br>연결된 그림</h2>
+  <p>셀 범위를 복사한 뒤 <b>홈 → 붙여넣기 ▼ → 그림</b> 또는 <b>연결된 그림</b>을 고릅니다. 붙인 그림은 원래 시트의 행·열 크기와 상관없이 자유롭게 배치합니다.</p>
+  <table class="wrapfirst">
+    <tr><th>종류</th><th>원본 값을 바꾸면</th></tr>
+    <tr><td>그림</td><td>그림은 <b>그대로</b></td></tr>
+    <tr><td>연결된 그림</td><td>원본의 변경이 그림에 <b>반영</b>됨</td></tr>
+  </table>
+  <div class="callout note"><b>수업 예: 결재란</b>결재란 범위를 그림과 연결된 그림으로 각각 붙인 뒤 원본의 <b>과장</b>을 <b>팀장</b>으로 바꾸자 연결된 그림만 바뀌었습니다.</div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">실기 · 행과 열</span>
+  <h2>행·열 크기와<br>숨기기</h2>
+  <table class="wrapfirst">
+    <tr><th>방법</th><th>하는 일</th></tr>
+    <tr><td>머리글 경계 드래그</td><td>행 높이·열 너비를 직접 바꿉니다</td></tr>
+    <tr><td>열 경계 <b>더블 클릭</b></td><td>내용에 맞게 너비를 <b>자동 맞춤</b>합니다. 기본 너비로 되돌리는 것이 아닙니다</td></tr>
+    <tr><td>머리글 우클릭</td><td><b>열 너비 · 숨기기 · 숨기기 취소</b></td></tr>
+    <tr><td>숨기기 취소</td><td>숨겨진 열의 <b>양쪽을 포함해 선택</b>한 뒤 숨기기 취소. 시트 전체를 선택한 뒤 열 숨기기 취소를 실행하면 모든 열이 다시 보입니다</td></tr>
+    <tr><td>열 너비 지정</td><td>숨겨진 열을 포함해 선택하고 너비를 <code>10</code> 처럼 지정하면 다시 보입니다</td></tr>
+  </table>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker pilgi">필기 · 워크시트</span>
+  <h2>워크시트 삽입·그룹·<br>이동·복사</h2>
+  <table class="wrapfirst">
+    <tr><th>방법</th><th>하는 일</th></tr>
+    <tr><td><b>+</b> 단추</td><td>현재 시트 <b>오른쪽</b>에 새 시트</td></tr>
+    <tr><td><kbd>Shift</kbd>+<kbd>F11</kbd></td><td>현재 시트 <b>왼쪽</b>에 새 시트</td></tr>
+    <tr><td>시트 선택</td><td>연속은 <kbd>Shift</kbd>+클릭, 떨어진 시트는 <kbd>Ctrl</kbd>+클릭</td></tr>
+    <tr><td>그룹 상태에서 입력</td><td>선택한 시트의 <b>같은 위치</b>에 같은 내용이 들어갑니다. 선택되지 않은 시트 탭을 누르면 그룹이 풀립니다</td></tr>
+    <tr><td>그룹 상태의 제한</td><td>삽입 탭의 도형·차트 같은 일부 명령은 쓸 수 없습니다</td></tr>
+    <tr><td>탭 드래그</td><td>시트를 <b>이동</b>합니다. <kbd>Ctrl</kbd>을 누르고 끌면 <b>복사</b></td></tr>
+    <tr><td>우클릭 → 이동/복사</td><td>대상 위치를 고르고 <b>복사본 만들기</b>를 체크해야 복사입니다</td></tr>
+    <tr><td>숨기기 · 숨기기 취소</td><td>시트 탭 우클릭 메뉴에서 시트를 숨기고 다시 표시합니다</td></tr>
+  </table>
+  <div class="callout warn"><b>시트 삭제는 되돌릴 수 없습니다</b>셀 작업은 <kbd>Ctrl</kbd>+<kbd>Z</kbd> 로 되돌리지만, 시트를 삭제하면 <kbd>Ctrl</kbd>+<kbd>Z</kbd> 로 복원되지 않습니다.</div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker ">오늘의 함정</span>
+  <h2>여기서 많이 틀립니다</h2>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><span class="trap-x">✕ Delete나 서식 지우기로 메모까지 지워진다고 생각함</span><span class="trap-o">○ 두 방법 모두 메모는 남습니다. 모두 지우기나 메모 삭제를 써야 지워집니다.</span></span></div>
+    <div class="row"><span class="n">2</span><span class="b"><span class="trap-x">✕ 메모와 윗주를 같은 기능으로 외움</span><span class="trap-o">○ 셀 내용을 지우면 윗주는 사라지고 메모는 남습니다. 윗주는 일부 글자 서식이 안 됩니다.</span></span></div>
+    <div class="row"><span class="n">3</span><span class="b"><span class="trap-x">✕ 채우기 핸들의 Ctrl을 모두 «증가»로 기억</span><span class="trap-o">○ 숫자 하나는 Ctrl이 증가, 두 셀은 Ctrl이 반복입니다. 일반 문자는 Ctrl을 눌러도 복사입니다.</span></span></div>
+    <div class="row"><span class="n">4</span><span class="b"><span class="trap-x">✕ 날짜 채우기에 «주 단위»가 있다고 생각함</span><span class="trap-o">○ 일 · 평일 · 월 · 연 네 가지입니다.</span></span></div>
+    <div class="row"><span class="n">5</span><span class="b"><span class="trap-x">✕ 오류 메시지 스타일에 «확인»이 있다고 생각함</span><span class="trap-o">○ 스타일은 중지 · 경고 · 정보 세 가지입니다.</span></span></div>
+    <div class="row"><span class="n">6</span><span class="b"><span class="trap-x">✕ Delete와 Backspace를 같다고 생각함</span><span class="trap-o">○ 범위를 선택하고 Backspace를 누르면 활성 셀만 지워지고 편집 상태가 됩니다.</span></span></div>
+    <div class="row"><span class="n">7</span><span class="b"><span class="trap-x">✕ 자동 고침을 «자동 교정»으로 외움</span><span class="trap-o">○ 언어 교정 메뉴 아래에 있지만 기능 이름은 자동 고침입니다.</span></span></div>
+    <div class="row"><span class="n">8</span><span class="b"><span class="trap-x">✕ 열 경계 더블 클릭이 기본 너비 복원이라고 생각함</span><span class="trap-o">○ 내용에 맞춰 너비를 맞추는 자동 맞춤입니다.</span></span></div>
+    <div class="row"><span class="n">9</span><span class="b"><span class="trap-x">✕ 이동/복사에서 «복사본 만들기»를 빠뜨림</span><span class="trap-o">○ 체크하지 않으면 복사가 아니라 이동입니다.</span></span></div>
+    <div class="row"><span class="n">10</span><span class="b"><span class="trap-x">✕ 시트를 지워도 Ctrl+Z로 살린다고 생각함</span><span class="trap-o">○ 시트 삭제는 되돌릴 수 없습니다.</span></span></div>
+  </div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker">미니 퀴즈</span>
+  <h2>10문제로<br>오늘 것을 확인합니다</h2>
+  <p class="lead">10문제가 한 화면에 나옵니다. 위에서부터 고르고 맨 아래에서 채점하세요.</p>
+  <div class="gate" id="nameGate">
+    <p style="margin:0;font-size:15px;">이름을 입력하면 시작합니다.</p>
+    <input type="text" id="studentName" placeholder="이름 (띄어쓰기 없이)" autocomplete="off">
+    <br><button class="btn" onclick="startQuiz()">퀴즈 시작하기</button>
+    <p class="mute" style="margin:14px 0 0;">채점 결과는 선생님께 전달되어 복습 확인에 쓰입니다.</p>
+  </div>
+</div></section>
+
+<div id="quizBody" style="display:none">
+<section class="card"><div class="card-inner" id="quiz">
+  <span class="kicker">미니 퀴즈 · 10문제</span>
+  <h2>모두 고른 뒤<br>맨 아래에서 채점하세요</h2>
+    <div class="quiz-item">
+    <p class="q"><span class="qn">1</span><span class="qt">올해가 2026년일 때 서식을 바꾸지 않은 셀에 <code>12-11</code> 을 입력하면 어떻게 되나요?</span></p>
+      <button class="quiz-opt" data-correct="true">2026년 12월 11일 날짜가 들어간다</button>
+      <button class="quiz-opt">2012년 11월 날짜가 들어간다</button>
+      <button class="quiz-opt">날짜가 아니라 문자로 들어간다</button>
+      <div class="quiz-feedback"></div>
+  </div>
+  <div class="quiz-item">
+    <p class="q"><span class="qn">2</span><span class="qt">숫자 범위를 선택했을 때 상태 표시줄에 <b>표시되지 않는</b> 항목은?</span></p>
+      <button class="quiz-opt">합계</button>
+      <button class="quiz-opt">평균</button>
+      <button class="quiz-opt" data-correct="true">표준편차</button>
+      <div class="quiz-feedback"></div>
+  </div>
+  <div class="quiz-item">
+    <p class="q"><span class="qn">3</span><span class="qt">메모가 있는 셀에서 다음 중 메모가 <b>지워지지 않는</b> 작업은?</span></p>
+      <button class="quiz-opt" data-correct="true">홈 탭 → 지우기 → 서식 지우기</button>
+      <button class="quiz-opt">홈 탭 → 지우기 → 모두 지우기</button>
+      <button class="quiz-opt">홈 탭 → 지우기 → 메모 지우기</button>
+      <div class="quiz-feedback"></div>
+  </div>
+  <div class="quiz-item">
+    <p class="q"><span class="qn">4</span><span class="qt">윗주에 대한 설명으로 옳은 것은?</span></p>
+      <button class="quiz-opt">메모처럼 일부 글자만 골라 서식을 바꿀 수 있다</button>
+      <button class="quiz-opt" data-correct="true">셀의 문자 내용을 지우면 윗주도 사라진다</button>
+      <button class="quiz-opt">숫자가 들어 있는 셀에도 윗주가 표시된다</button>
+      <div class="quiz-feedback"></div>
+  </div>
+  <div class="quiz-item">
+    <p class="q"><span class="qn">5</span><span class="qt">A1에 <code>1</code>, A2에 <code>3</code> 을 입력하고 A1:A2를 선택한 뒤 <kbd>Ctrl</kbd> 없이 채우기 핸들을 아래로 끌면?</span></p>
+      <button class="quiz-opt">1, 3, 1, 3, …</button>
+      <button class="quiz-opt" data-correct="true">1, 3, 5, 7, …</button>
+      <button class="quiz-opt">1, 1, 3, 3, …</button>
+      <div class="quiz-feedback"></div>
+  </div>
+  <div class="quiz-item">
+    <p class="q"><span class="qn">6</span><span class="qt">날짜의 자동 채우기 옵션에 <b>없는</b> 증가 단위는?</span></p>
+      <button class="quiz-opt">평일 단위</button>
+      <button class="quiz-opt">월 단위</button>
+      <button class="quiz-opt" data-correct="true">주 단위</button>
+      <div class="quiz-feedback"></div>
+  </div>
+  <div class="quiz-item">
+    <p class="q"><span class="qn">7</span><span class="qt">데이터 유효성 검사의 오류 메시지 스타일에 <b>없는</b> 것은?</span></p>
+      <button class="quiz-opt">중지</button>
+      <button class="quiz-opt">경고</button>
+      <button class="quiz-opt" data-correct="true">확인</button>
+      <div class="quiz-feedback"></div>
+  </div>
+  <div class="quiz-item">
+    <p class="q"><span class="qn">8</span><span class="qt">줄을 바꾸지 않고 <b>글자 크기를 줄여</b> 셀 너비에 맞추는 기능은?</span></p>
+      <button class="quiz-opt">자동 줄 바꿈</button>
+      <button class="quiz-opt" data-correct="true">셀에 맞춤</button>
+      <button class="quiz-opt">Alt + Enter</button>
+      <div class="quiz-feedback"></div>
+  </div>
+  <div class="quiz-item">
+    <p class="q"><span class="qn">9</span><span class="qt">같은 범위를 <b>그림</b>과 <b>연결된 그림</b>으로 각각 붙여넣은 뒤 원본 값을 고쳤습니다. 어느 쪽이 바뀌나요?</span></p>
+      <button class="quiz-opt" data-correct="true">연결된 그림만 바뀐다</button>
+      <button class="quiz-opt">둘 다 바뀐다</button>
+      <button class="quiz-opt">둘 다 바뀌지 않는다</button>
+      <div class="quiz-feedback"></div>
+  </div>
+  <div class="quiz-item">
+    <p class="q"><span class="qn">10</span><span class="qt"><b>Shift + F11</b> 을 누르면 새 워크시트는 어디에 들어가나요?</span></p>
+      <button class="quiz-opt">현재 시트의 오른쪽</button>
+      <button class="quiz-opt" data-correct="true">현재 시트의 왼쪽</button>
+      <button class="quiz-opt">맨 마지막</button>
+      <div class="quiz-feedback"></div>
+  </div>
+  <div class="quiz-submit-box" style="text-align:center;margin:20px 0;">
+    <button class="btn" id="gradeBtn" onclick="gradeQuiz()">채점하기</button>
+    <p id="submitStatus"></p>
+    <div id="wrongList"></div>
+    <button class="btn ghost" id="retryAllBtn" onclick="retryQuiz()" style="display:none;margin-top:10px;">전체 다시 풀기</button>
+  </div>
+</div></section>
+</div>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker">복습 체크리스트</span>
+  <h2>내일 오기 전에<br>이것만 확인하세요</h2>
+  <div class="panel">
+    <div class="row"><span class="n">&#10003;</span><span class="b">이름 상자로 이동하고 이름을 정의할 수 있으며, 상태 표시줄에 없는 항목(분산·표준편차)을 안다</span></div>
+    <div class="row"><span class="n">&#10003;</span><span class="b">날짜를 줄여 입력했을 때 들어가는 값과 두 자리 연도 기준의 차이를 말할 수 있다</span></div>
+    <div class="row"><span class="n">&#10003;</span><span class="b">Delete · 서식 지우기 · 모두 지우기가 메모에 미치는 영향을 구분하고, 메모와 윗주의 차이를 안다</span></div>
+    <div class="row"><span class="n">&#10003;</span><span class="b">채우기 핸들에 Ctrl을 더했을 때 결과를 데이터 종류별로 말하고, 날짜 증가 단위 네 가지와 계열 대화 상자를 안다</span></div>
+    <div class="row"><span class="n">&#10003;</span><span class="b">데이터 유효성 검사를 범위부터 선택해 설정하고, 중지 · 경고 · 정보와 잘못된 데이터 표시를 안다</span></div>
+    <div class="row"><span class="n">&#10003;</span><span class="b">와일드카드 * 와 ?, 자동 고침과 자동 완성의 차이를 설명할 수 있다</span></div>
+    <div class="row"><span class="n">&#10003;</span><span class="b">선택하여 붙여넣기와 일반 그림 · 연결된 그림의 차이를 안다</span></div>
+    <div class="row"><span class="n">&#10003;</span><span class="b">열 경계 더블 클릭 · 숨기기 취소 · 시트 삽입 위치 · 복사본 만들기를 구분한다</span></div>
+    <div class="row"><span class="n">&#10003;</span><span class="b">오늘 미니 퀴즈 10문제 다시 풀어보기</span></div>
+  </div>
+  <p class="foot">우리컴퓨터학원 / &#128222; 052)258-3388 &#183; 컴퓨터활용능력2급 &#183; 김태희 강사</p>
+</div></section>
+</div>
+
+<script>
+/* ── 세로 스크롤: 진행 막대 + 보이는 카드 모션 ── */
+const deck = document.getElementById('deck');
+let cards = [];
+function visibleCards(){
+  return Array.prototype.filter.call(deck.querySelectorAll('.card'), function(c){ return c.offsetParent !== null; });
+}
+const io = ('IntersectionObserver' in window) ? new IntersectionObserver(function(es){
+  es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('active'); io.unobserve(e.target); } });
+}, { threshold: 0.12 }) : null;
+function refresh(){
+  cards = visibleCards();
+  cards.forEach(function(c){ if(io){ if(!c.classList.contains('active')) io.observe(c); } else { c.classList.add('active'); } });
+  sync();
+}
+function sync(){
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  document.getElementById('bar').style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 100) + '%';
+}
+window.addEventListener('scroll', sync, { passive: true });
+window.addEventListener('resize', sync);
+refresh();
+
+/* ── 퀴즈 ── */
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyHddiC823pPgZohkcL-oC2f6LLJUX8MhSIJGjjE9jhRuX7TE_lmPvBUGPWNwxjH8rj/exec';
+const SHEET_NAME = '2026-12 2차시';
+let studentName = '';
+
+// 수강생 확인용. 실명 대신 이름의 해시값만 둔다(공개 저장소이므로 명단 미게시).
+const NAME_HASHES = [
+  '43f6219126a38785',
+  '19b088b915d1a51a',
+  '8b0c502284228ff2',
+  'f4e48112eb0e3b09',
+  '1b983ef4143d5753',
+  '13dea98299d468f5',
+  '9e3ec3ec0be472cc',
+  '014a3819796e96ac',
+  '5987aab9919ba1f7',
+  '96f61215769e2847',
+  '70fa0164222d62ac',
+  'a25dbdf40b20b56a',
+  '64e7c94683d98bfe',
+  'e87e3049b21ed704'
+];
+
+function normName(s){ return s.replace(/\s/g, ''); }
+
+async function hashName(s){
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('').slice(0,16);
+}
+
+async function startQuiz(){
+  const val = normName(document.getElementById('studentName').value.trim());
+  if(!val){ alert('이름을 입력해주세요.'); return; }
+  let ok = false;
+  try {
+    ok = NAME_HASHES.includes(await hashName(val));
+  } catch(e) {
+    ok = true;   // 구형 브라우저 등으로 확인이 불가하면 막지 않는다
+  }
+  if(!ok){
+    alert('수강생 명단에서 이름을 찾지 못했어요.\n\n· 띄어쓰기 없이 본인 이름을 정확히 입력해주세요.\n· 그래도 안 되면 선생님께 알려주세요.');
+    return;
+  }
+  studentName = val;
+  document.getElementById('nameGate').style.display = 'none';
+  document.getElementById('quizBody').style.display = 'contents';
+  refresh();
+  setTimeout(function(){ const q = document.getElementById('quizBody'); const f = q && q.querySelector('.card'); if(f) f.scrollIntoView({behavior:'smooth', block:'start'}); }, 80);
+}
+
+const quizItems = document.querySelectorAll('.quiz-item');
+let attemptCount = 0;
+
+// 답 선택만 (채점 전에는 정답 공개 안 함, 자유롭게 다시 고를 수 있음)
+quizItems.forEach(item => {
+  const opts = item.querySelectorAll('.quiz-opt');
+  opts.forEach(opt => {
+    opt.addEventListener('click', () => {
+      if(item.dataset.graded === 'true') return;
+      opts.forEach(o => o.classList.remove('selected'));
+      opt.classList.add('selected');
+    });
+  });
+});
+
+// 채점하기: 정답 공개 + 점수 계산 + 구글시트에 기록 (누를 때마다 새 기록 추가)
+function gradeQuiz(){
+  if(!studentName){ alert('이름을 먼저 입력하고 퀴즈를 시작해주세요.'); return; }
+
+  let answered = 0;
+  quizItems.forEach(item => { if(item.querySelector('.quiz-opt.selected')) answered++; });
+  if(answered < quizItems.length){
+    if(!confirm('아직 안 고른 문제가 ' + (quizItems.length - answered) + '개 있어요. 그래도 채점할까요?')) return;
+  }
+
+  let score = 0;
+  const answers = [];
+  const wrongNos = [];
+  quizItems.forEach((item, idx) => {
+    const opts = item.querySelectorAll('.quiz-opt');
+    const selected = item.querySelector('.quiz-opt.selected');
+    const feedback = item.querySelector('.quiz-feedback');
+    let correctText = '';
+    opts.forEach(o => {
+      o.disabled = true;
+      o.classList.remove('selected');
+      if(o.dataset.correct === 'true'){ o.classList.add('correct'); correctText = o.textContent; }
+    });
+    if(selected){
+      const isCorrect = selected.dataset.correct === 'true';
+      if(!isCorrect){ selected.classList.add('wrong'); wrongNos.push(idx + 1); }
+      feedback.textContent = isCorrect ? '정답입니다! 🎉' : "오답입니다. 정답은 '" + correctText + "' 입니다.";
+      feedback.classList.add('show', isCorrect ? 'ok' : 'no');
+      answers.push(isCorrect ? 1 : 0);
+      if(isCorrect) score++;
+    } else {
+      feedback.textContent = "미응답입니다. 정답은 '" + correctText + "' 입니다.";
+      feedback.classList.add('show', 'no');
+      answers.push('');
+      wrongNos.push(idx + 1);
+    }
+    item.dataset.graded = 'true';
+  });
+
+  attemptCount++;
+  const payload = { sheetName: SHEET_NAME, name: studentName, score: score, answers: answers };
+  /* 스무날 동행 앱 연동 — 앱(iframe) 안에서 열렸을 때만 점수를 전달한다.
+     단독으로 열면(window.parent === window) 아무 동작도 하지 않는다. */
+  if (window.parent !== window) {
+    ['https://seumunal.vercel.app', 'http://localhost:5180'].forEach(function (o) {
+      try { window.parent.postMessage({ type: 'QUIZ_RESULT', score: score, total: quizItems.length }, o); } catch (e) {}
+    });
+  }
+  fetch(APPS_SCRIPT_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(payload)
+  }).catch(() => {});
+
+  document.getElementById('submitStatus').textContent =
+    studentName + '님, ' + attemptCount + '회차 채점 완료! 10문제 중 ' + score + '문제 정답 🎉';
+  document.getElementById('retryAllBtn').style.display = 'inline-block';
+  // 틀린 문제 번호를 누르면 그 문제로 바로 이동한다(한 화면에 10문제가 있으므로 카드를 되돌릴 필요가 없다)
+  const wl = document.getElementById('wrongList');
+  if(wrongNos.length){
+    wl.innerHTML = '<p class="msg">틀린 문제 — 눌러서 이동</p><div class="chips-w">' +
+      wrongNos.map(n => '<button type="button" onclick="jumpQ(' + n + ')">' + n + '번</button>').join('') + '</div>';
+  } else {
+    wl.innerHTML = '<p class="msg">전부 맞혔습니다 🎉</p>';
+  }
+}
+
+function jumpQ(n){
+  quizItems[n - 1].scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+// 다시 풀기: 화면만 초기화 (이전에 기록한 점수는 시트에 그대로 남음)
+function retryQuiz(){
+  quizItems.forEach(item => {
+    item.dataset.graded = '';
+    const opts = item.querySelectorAll('.quiz-opt');
+    opts.forEach(o => { o.disabled = false; o.classList.remove('selected', 'correct', 'wrong'); });
+    const feedback = item.querySelector('.quiz-feedback');
+    feedback.classList.remove('show', 'ok', 'no');
+    feedback.textContent = '';
+  });
+  document.getElementById('submitStatus').textContent = '';
+  document.getElementById('retryAllBtn').style.display = 'none';
+  document.getElementById('wrongList').innerHTML = '';
+  quizItems[0].closest('.card').scrollIntoView({ behavior: 'auto', block: 'start' });
+  sync();
+}
+</script>
+
+</body>
+</html>
