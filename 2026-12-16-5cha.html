@@ -317,7 +317,7 @@ body{background:
   <p class="lead">정렬, 자동 필터, 고급 필터와 상대·절대·혼합 참조를 다시 확인한 뒤, 기본 함수 7개와 SUMIF 계열, SUMIFS 계열을 다뤘습니다. 4차시 퀴즈에서 많이 틀린 두 문항은 맨 앞에 다시 정리했습니다.</p>
   <div class="panel">
     <div class="row"><span class="n">1</span><span class="b"><b>4차시 다시 확인</b> — 쉼표로 단위 줄이기, 시작 페이지 번호</span></div>
-    <div class="row"><span class="n">2</span><span class="b"><b>정렬·필터</b> — 정렬 정리, 자동 필터, 고급 필터 조건표와 추출</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>정렬·필터</b> — 정렬 정리, 자동 필터, 고급 필터 조건 목록과 추출</span></div>
     <div class="row"><span class="n">3</span><span class="b"><b>셀 참조</b> — 절대 참조 오류 고치기, 혼합 참조 표 채우기</span></div>
     <div class="row"><span class="n">4</span><span class="b"><b>기본 함수</b> — SUM, AVERAGE, MAX, MIN, COUNT, COUNTA, COUNTBLANK</span></div>
     <div class="row"><span class="n">5</span><span class="b"><b>조건 함수</b> — SUMIF, COUNTIF, AVERAGEIF, SUMIFS 계열, DSUM 입문</span></div>
@@ -383,7 +383,7 @@ body{background:
 
 <section class="card"><div class="card-inner">
   <span class="kicker silgi">필터 복습</span>
-  <h2>고급 필터 조건표 만들기</h2>
+  <h2>고급 필터 조건 목록 만들기</h2>
   <table class="wrapfirst">
     <tr><th>지역</th><th>분야</th></tr>
     <tr><td>서울</td><td>문학</td></tr>
@@ -393,7 +393,7 @@ body{background:
     <div class="row"><span class="n">2</span><span class="b"><b>입력</b> — 원본에서 복사해 붙여 넣기 (이름이 달라지는 실수 방지)</span></div>
     <div class="row"><span class="n">3</span><span class="b"><b>같은 줄</b> — AND (서울이면서 문학)</span></div>
     <div class="row"><span class="n">4</span><span class="b"><b>다른 줄</b> — OR (서울이거나 문학)</span></div>
-    <div class="row"><span class="n">5</span><span class="b"><b>수식 조건표</b> — 필드명 칸을 비우는 형태는 함수 진도 뒤에</span></div>
+    <div class="row"><span class="n">5</span><span class="b"><b>수식 조건 목록</b> — 필드명 칸을 비우는 형태는 함수 진도 뒤에</span></div>
   </div>
 </div></section>
 
@@ -596,7 +596,7 @@ body{background:
   <span class="kicker silgi">조건 함수</span>
   <h2>조건을 표의 셀에서 가져와 채우기</h2>
   <div class="panel">
-    <div class="row"><span class="n">1</span><span class="b"><b>조건표</b> — 왼쪽 열에 지역 · 위쪽 행에 <code>&gt;=400000</code> · <code>&lt;400000</code></span></div>
+    <div class="row"><span class="n">1</span><span class="b"><b>조건 배치</b> — 왼쪽 열에 지역 · 위쪽 행에 <code>&gt;=400000</code> · <code>&lt;400000</code></span></div>
     <div class="row"><span class="n">2</span><span class="b"><b>수식 (예)</b> — <code>=COUNTIFS($A$2:$A$5,$G4,$C$2:$C$5,H$3)</code></span></div>
     <div class="row"><span class="n">3</span><span class="b"><b>고정</b> — 지역 <code>$G4</code> 열 고정 · 조건 <code>H$3</code> 행 고정 · 범위는 절대 참조</span></div>
     <div class="row"><span class="n">4</span><span class="b"><b>채우기</b> — 오른쪽과 아래로 한 번에</span></div>
@@ -608,11 +608,11 @@ body{background:
   <span class="kicker silgi">이전 기수 수업 · 데이터베이스 함수</span>
   <h2>D로 시작하는 함수</h2>
   <div class="panel">
-    <div class="row"><span class="n">1</span><span class="b"><b>필요한 이유</b> — SUMIFS 계열은 «그리고»만 · «또는»은 D 함수의 조건표로</span></div>
-    <div class="row"><span class="n">2</span><span class="b"><b>준비</b> — 조건표 먼저 (고급 필터 조건표와 같은 형식) · 같은 줄 그리고 · 다른 줄 또는</span></div>
+    <div class="row"><span class="n">1</span><span class="b"><b>필요한 이유</b> — SUMIFS 계열은 «그리고»만 · «또는»은 D 함수의 조건 목록로</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>준비</b> — 조건 목록 먼저 (고급 필터 조건 목록과 같은 형식) · 같은 줄 그리고 · 다른 줄 또는</span></div>
     <div class="row"><span class="n">3</span><span class="b"><b>인수 3개</b> — <code>=DSUM(데이터베이스, 필드, 조건)</code></span></div>
     <div class="row"><span class="n">4</span><span class="b"><b>데이터베이스</b> — 필드명을 포함한 전체 표</span></div>
-    <div class="row"><span class="n">5</span><span class="b"><b>예</b> — <code>=DSUM(A1:C5,"판매 금액",E1:F2)</code> → 700,000 (조건표 E1:F1 지역·달성 여부, E2:F2 서울·달성)</span></div>
+    <div class="row"><span class="n">5</span><span class="b"><b>예</b> — <code>=DSUM(A1:C5,"판매 금액",E1:F2)</code> → 700,000 (조건 목록 E1:F1 지역·달성 여부, E2:F2 서울·달성)</span></div>
   </div>
   <div class="callout note"><b>자료 출처</b>오늘 녹음은 DSUM 입력을 시작하는 부분에서 끝나, 이 카드부터는 11월 기수 6차시 수업 자료로 보충했습니다.</div>
 </div></section>
@@ -727,7 +727,7 @@ body{background:
       <div class="quiz-feedback"></div>
   </div>
   <div class="quiz-item">
-    <p class="q"><span class="qn">9</span><span class="qt">지역이 서울이거나 부산인 판매 금액의 합계처럼 «또는» 조건을 DSUM 으로 구하려면 조건표를 어떻게 적나요?</span></p>
+    <p class="q"><span class="qn">9</span><span class="qt">지역이 서울이거나 부산인 판매 금액의 합계처럼 «또는» 조건을 DSUM 으로 구하려면 조건 목록을 어떻게 적나요?</span></p>
       <button class="quiz-opt">조건을 같은 줄에 나란히 적는다</button>
       <button class="quiz-opt" data-correct="true">조건을 서로 다른 줄에 적는다</button>
       <button class="quiz-opt">필드명 없이 값만 적는다</button>
@@ -756,7 +756,7 @@ body{background:
     <div class="row"><span class="n">&#10003;</span><span class="b">쉼표로 단위를 줄이는 표시 형식과 시작 페이지 번호의 위치를 안다</span></div>
     <div class="row"><span class="n">&#10003;</span><span class="b">정렬 기준 4가지와 오름차순 정렬 순서를 설명할 수 있다</span></div>
     <div class="row"><span class="n">&#10003;</span><span class="b">자동 필터의 숫자 필터와 상위 10 을 설명할 수 있다</span></div>
-    <div class="row"><span class="n">&#10003;</span><span class="b">고급 필터 조건표를 AND·OR 로 만들고 특정 필드만 추출할 수 있다</span></div>
+    <div class="row"><span class="n">&#10003;</span><span class="b">고급 필터 조건 목록을 AND·OR 로 만들고 특정 필드만 추출할 수 있다</span></div>
     <div class="row"><span class="n">&#10003;</span><span class="b">부가세율처럼 한 셀을 고정하는 절대 참조 수식을 쓰고 오류를 고칠 수 있다</span></div>
     <div class="row"><span class="n">&#10003;</span><span class="b">단가 × 수량 표에 혼합 참조 수식을 채울 수 있다</span></div>
     <div class="row"><span class="n">&#10003;</span><span class="b">SUM, AVERAGE, MAX, MIN, COUNT, COUNTA, COUNTBLANK 의 차이를 안다</span></div>
