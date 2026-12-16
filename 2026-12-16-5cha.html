@@ -330,96 +330,96 @@ body{background:
   <h2>쉼표로 단위 줄이기</h2>
 <figure class="fig concept"><svg viewBox="0 0 560 112" role="img" aria-label="8800이 9로 보이는 과정" xmlns="http://www.w3.org/2000/svg"><text x="12" y="20" font-size="13" font-weight="700" fill="#1D4ED8">쉼표 하나로 천 단위 줄이기</text><g class="step" style="--d:0.0s"><rect x="12.0" y="34" width="170.7" height="60" rx="9" fill="#DBEAFE" stroke="#94A3B8"/><text x="97.3" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#1E3A5F">셀 값 8800</text><text x="97.3" y="79" text-anchor="middle" font-size="11" fill="#334155">그대로 유지</text></g><g class="step" style="--d:0.2s"><rect x="194.7" y="34" width="170.7" height="60" rx="9" fill="#ECFDF5" stroke="#94A3B8"/><text x="280.0" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#1E3A5F">#,##0,</text><text x="280.0" y="79" text-anchor="middle" font-size="11" fill="#334155">끝 쉼표 = 천 줄임</text></g><g class="step" style="--d:0.4s"><rect x="377.3" y="34" width="170.7" height="60" rx="9" fill="#FEF9C3" stroke="#94A3B8"/><text x="462.7" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#1E3A5F">화면 9</text><text x="462.7" y="79" text-anchor="middle" font-size="11" fill="#334155">8.8을 반올림</text></g></svg><figcaption>8800이 9로 보이는 과정</figcaption></figure>
   <table class="wrapfirst">
-    <tr><th>항목</th><th>정리</th></tr>
-    <tr><td>표시 형식</td><td><code>#,##0,</code> 처럼 숫자 서식 끝에 쉼표를 붙이면 천 단위를 한 번 줄여 보여 줍니다</td></tr>
-    <tr><td>값은 그대로</td><td>화면에 보이는 숫자만 줄고 셀의 실제 값은 바뀌지 않습니다</td></tr>
-    <tr><td>반올림</td><td>줄이고 남는 자리는 반올림되어 보입니다. 8800 → <b>9</b>, 8400 → 8</td></tr>
-    <tr><td>쉼표 하나</td><td><code>#,##0,</code> 에서 1234567 → <b>1,235</b></td></tr>
-    <tr><td>쉼표 두 개</td><td><code>#,##0,,</code> 는 백만 단위로 줄입니다. 1234567 → <b>1</b></td></tr>
+    <tr><th>셀 값</th><th>표시 형식</th><th>화면</th></tr>
+    <tr><td>8800</td><td><code>#,##0,</code></td><td><b>9</b></td></tr>
+    <tr><td>1234567</td><td><code>#,##0,</code></td><td><b>1,235</b></td></tr>
+    <tr><td>1234567</td><td><code>#,##0,,</code></td><td><b>1</b></td></tr>
   </table>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>쉼표 하나</b> — 천 단위 줄임 · 쉼표 두 개는 백만 단위</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>셀 값</b> — 그대로 · 화면 표시만 바뀜</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>줄인 자리</b> — 반올림되어 보임</span></div>
+  </div>
 </div></section>
 
 <section class="card"><div class="card-inner">
   <span class="kicker pilgi">4차시 다시 확인</span>
   <h2>시작 페이지 번호</h2>
 <figure class="fig concept"><svg viewBox="0 0 560 112" role="img" aria-label="탭마다 설정하는 내용" xmlns="http://www.w3.org/2000/svg"><text x="12" y="20" font-size="13" font-weight="700" fill="#1D4ED8">페이지 설정의 탭</text><g class="step" style="--d:0.0s"><rect x="12.0" y="34" width="125.0" height="60" rx="9" fill="#FEF9C3" stroke="#94A3B8"/><text x="74.5" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#1E3A5F">페이지</text><text x="74.5" y="79" text-anchor="middle" font-size="11" fill="#334155">시작 페이지 번호</text></g><g class="step" style="--d:0.2s"><rect x="149.0" y="34" width="125.0" height="60" rx="9" fill="#ECFDF5" stroke="#94A3B8"/><text x="211.5" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#1E3A5F">여백</text><text x="211.5" y="79" text-anchor="middle" font-size="11" fill="#334155">가운데 맞춤</text></g><g class="step" style="--d:0.4s"><rect x="286.0" y="34" width="125.0" height="60" rx="9" fill="#DBEAFE" stroke="#94A3B8"/><text x="348.5" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#1E3A5F">머리글/바닥글</text><text x="348.5" y="79" text-anchor="middle" font-size="11" fill="#334155">페이지 번호 코드</text></g><g class="step" style="--d:0.6s"><rect x="423.0" y="34" width="125.0" height="60" rx="9" fill="#ECFDF5" stroke="#94A3B8"/><text x="485.5" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#1E3A5F">시트</text><text x="485.5" y="79" text-anchor="middle" font-size="11" fill="#334155">반복할 행</text></g></svg><figcaption>탭마다 설정하는 내용</figcaption></figure>
-  <table class="wrapfirst">
-    <tr><th>탭</th><th>정리</th></tr>
-    <tr><td>페이지 탭</td><td>아래쪽 «시작 페이지 번호» 칸에서 첫 페이지의 번호를 정합니다. 기본값은 «자동»입니다</td></tr>
-    <tr><td>머리글/바닥글 탭</td><td>페이지 번호를 넣는 코드를 입력하는 곳입니다. 시작 번호를 정하는 곳이 아닙니다</td></tr>
-    <tr><td>시트 탭</td><td>인쇄 영역, 반복할 행·열, 눈금선 같은 항목입니다</td></tr>
-    <tr><td>여백 탭</td><td>여백과 가로·세로 가운데 맞춤입니다</td></tr>
-  </table>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>페이지 탭</b> — 시작 페이지 번호 (기본 «자동»)</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>머리글/바닥글 탭</b> — 페이지 번호 코드 입력</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>시트 탭</b> — 인쇄 영역 · 반복할 행·열</span></div>
+    <div class="row"><span class="n">4</span><span class="b"><b>여백 탭</b> — 여백 · 가로/세로 가운데 맞춤</span></div>
+  </div>
 </div></section>
 
 <section class="card"><div class="card-inner">
   <span class="kicker pilgi">정렬 복습</span>
   <h2>정렬 정리 (교재 378쪽)</h2>
-  <table class="wrapfirst">
-    <tr><th>항목</th><th>정리</th></tr>
-    <tr><td>기준 필드</td><td>셀 포인터가 있는 열이 기준입니다. 주변이 비어 있는 표에서는 셀 포인터만 두고 오름차순·내림차순 단추를 누르면 됩니다</td></tr>
-    <tr><td>여러 기준</td><td>정렬 대화 상자에서 기준을 추가합니다(최대 64개). 첫 기준 값이 같을 때 다음 기준이 적용됩니다</td></tr>
-    <tr><td>정렬 기준 4가지</td><td>셀 값, 셀 색(음영), 글꼴 색, 조건부 서식 아이콘</td></tr>
-    <tr><td>사용자 지정 목록</td><td>자주 쓰는 분류의 순서를 등록해 두고 그 순서대로 정렬할 수 있습니다</td></tr>
-    <tr><td>오름차순 순서</td><td>숫자 → 문자(특수 문자, 영문, 한글) → 논리값 → 오류값 → 빈 셀 (교재 표 기준)</td></tr>
-    <tr><td>옵션</td><td>대/소문자 구분은 기본이 꺼져 있습니다. 켜면 같은 알파벳끼리 소문자가 먼저 나옵니다(a → A → b → B, 교재 표 기준). 방향(위쪽에서 아래쪽·왼쪽에서 오른쪽)도 옵션에서 바꿉니다</td></tr>
-    <tr><td>병합 셀</td><td>병합한 셀이 섞여 있으면 정렬이 되지 않을 수 있습니다</td></tr>
-  </table>
-  <div class="callout note"><b>교재 378쪽</b>정렬 순서 표를 노트에 적어 외웁니다. 이 부분은 정답률이 낮은 문제가 많다고 했습니다.</div>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>기준</b> — 셀 포인터가 있는 열 · 단추 한 번으로 오름·내림차순</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>여러 기준</b> — 정렬 대화 상자 › 기준 추가 · 최대 64개</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>정렬 기준 4가지</b> — 셀 값 · 셀 색 · 글꼴 색 · 조건부 서식 아이콘</span></div>
+    <div class="row"><span class="n">4</span><span class="b"><b>오름차순 순서</b> — 숫자 → 문자(특수 문자 → 영문 → 한글) → 논리값 → 오류값 → 빈 셀 (교재 표 기준)</span></div>
+    <div class="row"><span class="n">5</span><span class="b"><b>옵션</b> — 대/소문자 구분(기본 꺼짐: 켜면 a → A → b → B, 교재 표 기준) · 방향</span></div>
+    <div class="row"><span class="n">6</span><span class="b"><b>병합 셀</b> — 병합 크기가 서로 다르면 정렬 불가</span></div>
+  </div>
+  <div class="callout note"><b>교재 378쪽</b>정렬 순서 표는 노트에 적어 외웁니다.</div>
 </div></section>
 
 <section class="card"><div class="card-inner">
   <span class="kicker pilgi">필터 복습</span>
   <h2>자동 필터</h2>
-  <table class="wrapfirst">
-    <tr><th>항목</th><th>정리</th></tr>
-    <tr><td>설정과 해제</td><td>데이터 탭의 필터를 누르면 필드명에 필터 단추가 달리고, 한 번 더 누르면 사라집니다</td></tr>
-    <tr><td>항목 선택</td><td>필터 단추에서 보고 싶은 항목만 체크하면 나머지 행은 삭제되지 않고 숨겨집니다. 그래서 행 번호가 건너뛰어 보입니다</td></tr>
-    <tr><td>정렬</td><td>같은 필터 단추 메뉴에서 정렬도 할 수 있습니다</td></tr>
-    <tr><td>숫자 필터</td><td>숫자 필드에서는 비교 조건(크다·작다 등)과 상위 10 이 나옵니다</td></tr>
-    <tr><td>상위 10</td><td>상위·하위 항목을 개수로 정하고, 단위를 퍼센트로 바꿀 수도 있습니다</td></tr>
-    <tr><td>출제</td><td>자동 필터는 실기에는 거의 나오지 않고 필기 보기로 나온다고 했습니다</td></tr>
-  </table>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>설정·해제</b> — 데이터 › 필터 · 한 번 더 누르면 해제</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>항목 선택</b> — 체크한 항목만 남고 나머지 행은 숨겨짐(삭제 아님)</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>정렬</b> — 필터 단추 메뉴에서도 가능</span></div>
+    <div class="row"><span class="n">4</span><span class="b"><b>숫자 필터</b> — 비교 조건 · 상위 10</span></div>
+    <div class="row"><span class="n">5</span><span class="b"><b>상위 10</b> — 상위·하위 항목을 개수 또는 퍼센트로</span></div>
+    <div class="row"><span class="n">6</span><span class="b"><b>출제</b> — 실기에는 거의 안 나옴 · 필기 보기로 나옴</span></div>
+  </div>
 </div></section>
 
 <section class="card"><div class="card-inner">
   <span class="kicker silgi">필터 복습</span>
   <h2>고급 필터 조건표 만들기</h2>
   <table class="wrapfirst">
-    <tr><th>항목</th><th>정리</th></tr>
-    <tr><td>조건표 모양</td><td>위쪽 줄에 필드명, 아래쪽 줄에 조건을 적습니다</td></tr>
-    <tr><td>복사해서 입력</td><td>원본에서 필드명(지역, 분야)과 값(서울, 문학)을 복사해 붙여 넣으면 이름이 달라 결과가 나오지 않는 실수를 막을 수 있습니다. 서식이 같이 붙어도 괜찮습니다</td></tr>
-    <tr><td>AND</td><td>같은 줄에 나란히 적은 조건입니다. 지역 아래 «서울», 분야 아래 «문학» 을 같은 줄에 적으면 «서울이면서 문학»</td></tr>
-    <tr><td>OR</td><td>다른 줄에 적은 조건입니다. 서울 줄과 문학 줄을 나누면 «서울이거나 문학»</td></tr>
-    <tr><td>나중에 배울 형태</td><td>필드명 칸을 비우고 수식으로 조건을 쓰는 형태는 함수 진도가 끝난 뒤에 다룬다고 했습니다</td></tr>
+    <tr><th>지역</th><th>분야</th></tr>
+    <tr><td>서울</td><td>문학</td></tr>
   </table>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>모양</b> — 위쪽 필드명 · 아래쪽 조건</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>입력</b> — 원본에서 복사해 붙여 넣기 (이름이 달라지는 실수 방지)</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>같은 줄</b> — AND (서울이면서 문학)</span></div>
+    <div class="row"><span class="n">4</span><span class="b"><b>다른 줄</b> — OR (서울이거나 문학)</span></div>
+    <div class="row"><span class="n">5</span><span class="b"><b>수식 조건표</b> — 필드명 칸을 비우는 형태는 함수 진도 뒤에</span></div>
+  </div>
 </div></section>
 
 <section class="card"><div class="card-inner">
   <span class="kicker silgi">필터 복습</span>
   <h2>결과를 다른 장소에 복사</h2>
-  <table class="wrapfirst">
-    <tr><th>항목</th><th>정리</th></tr>
-    <tr><td>목록 범위</td><td>원본 표의 필드명부터 마지막 레코드까지입니다. 표 안에 셀 포인터를 두고 시작하면 자동으로 잡히지만, 표 아래에 합계 줄 같은 것이 붙어 있으면 직접 선택합니다</td></tr>
-    <tr><td>조건 범위</td><td>조건표의 필드명과 조건 줄만 선택합니다. 완전히 빈 줄까지 들어가면 모든 레코드가 추출될 수 있으므로 실제 조건이 있는 줄까지만 선택합니다</td></tr>
-    <tr><td>복사 위치</td><td>«다른 장소에 복사» 를 고르고 결과가 놓일 위치를 지정합니다</td></tr>
-    <tr><td>특정 필드만</td><td>결과에 필요한 필드명을 복사 위치에 먼저 붙여 넣고, 복사 위치 칸에 그 필드명 범위를 지정합니다</td></tr>
-    <tr><td>목록 범위 주의</td><td>도서명만 뽑더라도 목록 범위는 표 전체입니다. 조건에 쓰는 지역·분야 필드가 목록 범위에 들어 있어야 검사할 수 있습니다</td></tr>
-  </table>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>목록 범위</b> — 필드명부터 마지막 레코드까지 · 표 아래 합계 줄은 제외</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>조건 범위</b> — 필드명과 조건 줄만 · 빈 줄은 제외</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>다른 장소에 복사</b> — 선택 후 결과를 놓을 위치 지정</span></div>
+    <div class="row"><span class="n">4</span><span class="b"><b>특정 필드만</b> — 결과 필드명을 먼저 복사해 두고 복사 위치에 그 범위 지정</span></div>
+    <div class="row"><span class="n">5</span><span class="b"><b>목록 범위는 표 전체</b> — 조건에 쓰는 필드가 포함되어야 함</span></div>
+  </div>
 </div></section>
 
 <section class="card"><div class="card-inner">
   <span class="kicker pilgi">셀 참조 복습</span>
   <h2>절대 참조 오류 고치는 순서</h2>
-  <table class="wrapfirst">
-    <tr><th>단계</th><th>내용</th></tr>
-    <tr><td>상황</td><td>판매 금액 × 부가세율입니다. 부가세율은 한 셀에만 입력해 두고 모든 행이 같은 셀을 씁니다</td></tr>
-    <tr><td>증상</td><td>첫 수식은 맞는데 아래로 채우면 0 이나 틀린 값이 나옵니다</td></tr>
-    <tr><td>1단계</td><td>틀린 셀에서 <kbd>F2</kbd> 를 눌러 참조하는 셀을 눈으로 확인합니다</td></tr>
-    <tr><td>2단계</td><td>채우면서 따라 내려온 주소가 고정되어야 할 셀(부가세율)인지 확인합니다</td></tr>
-    <tr><td>3단계</td><td>첫 수식 셀로 돌아가 그 주소에서 <kbd>F4</kbd> 로 고정한 뒤 다시 채웁니다</td></tr>
-  </table>
-  <div class="callout warn"><b>오류 표시가 없는 경우</b>참조가 밀려도 오류 없이 틀린 숫자가 나올 수 있습니다. 채운 뒤 끝쪽 셀 몇 개를 <kbd>F2</kbd> 로 열어 봅니다.</div>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>상황</b> — 판매 금액 × 부가세율 · 부가세율은 한 셀</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>증상</b> — 아래로 채우면 0 이나 틀린 값</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>① 확인</b> — 틀린 셀에서 <kbd>F2</kbd> · 참조 셀 확인</span></div>
+    <div class="row"><span class="n">4</span><span class="b"><b>② 고정</b> — 첫 수식 셀에서 <kbd>F2</kbd> › 부가세율 주소에 <kbd>F4</kbd> › <kbd>Enter</kbd></span></div>
+    <div class="row"><span class="n">5</span><span class="b"><b>③ 채우기</b> — 다시 채움</span></div>
+  </div>
+  <div class="callout warn"><b>오류 표시가 없는 경우</b>틀린 숫자만 나올 수 있어 끝쪽 셀을 <kbd>F2</kbd> 로 확인합니다.</div>
 </div></section>
 
 <section class="card"><div class="card-inner">
@@ -427,44 +427,45 @@ body{background:
   <h2>아래로만 채울 때 쓸 수 있는 수식</h2>
   <table class="wrapfirst">
     <tr><th>수식</th><th>판정</th></tr>
-    <tr><td>조건</td><td>판매 금액이 B2:B6, 부가세율 10% 가 E1 한 셀에 입력되어 있고, 아래로만 채움</td></tr>
-    <tr><td><code>=B2*$E$1</code></td><td>○ 열과 행을 모두 고정</td></tr>
-    <tr><td><code>=B2*E$1</code></td><td>○ 아래로만 채우므로 행만 고정해도 됨</td></tr>
-    <tr><td><code>=B2*10%</code></td><td>○ 부가세율을 수식에 직접 입력</td></tr>
-    <tr><td><code>=B2*$E1</code></td><td>✕ 열만 고정이라 아래로 채우면 E2, E3 로 행 번호가 바뀜</td></tr>
-    <tr><td><code>=B2*E1</code></td><td>✕ 상대 참조라 주소가 따라 내려옴</td></tr>
+    <tr><td><code>=B2*$E$1</code></td><td>○ 열·행 고정</td></tr>
+    <tr><td><code>=B2*E$1</code></td><td>○ 행만 고정 · 아래로만 채우므로 가능</td></tr>
+    <tr><td><code>=B2*10%</code></td><td>○ 수식에 직접 입력</td></tr>
+    <tr><td><code>=B2*$E1</code></td><td>✕ 아래로 채우면 E2, E3 로 바뀜</td></tr>
+    <tr><td><code>=B2*E1</code></td><td>✕ 상대 참조</td></tr>
   </table>
-  <div class="callout tip"><b>필기 문제</b>«부가세를 구하는 수식으로 옳지 않은 것은?» 처럼 여러 형태를 늘어놓고 고르게 합니다. 채우는 방향이 한쪽뿐이라는 점을 먼저 확인합니다.</div>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>조건</b> — 판매 금액 B2:B6 · 부가세율 10% 는 E1 한 셀 · 아래로만 채움</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>필기</b> — «옳지 않은 수식» 고르기로 출제</span></div>
+  </div>
 </div></section>
 
 <section class="card"><div class="card-inner">
   <span class="kicker pilgi">셀 참조 복습</span>
   <h2>혼합 참조: 단가 × 수량 표</h2>
   <table class="wrapfirst">
-    <tr><th>항목</th><th>정리</th></tr>
-    <tr><td>배치</td><td>단가는 왼쪽 열(B8), 수량은 위쪽 머리글 행(C7)에 있습니다</td></tr>
-    <tr><td>수식</td><td><code>=$B8*C$7</code></td></tr>
-    <tr><td>왼쪽 단가</td><td><code>$B8</code> — 열 고정. 오른쪽으로 채워도 B열이고, 아래로 채우면 행이 바뀝니다</td></tr>
-    <tr><td>위쪽 수량</td><td><code>C$7</code> — 행 고정. 아래로 채워도 7행이고, 오른쪽으로 채우면 열이 바뀝니다</td></tr>
-    <tr><td>기억하는 법</td><td>위쪽 머리글은 행 고정, 왼쪽 값은 열 고정</td></tr>
-    <tr><td>채우기</td><td>오른쪽으로 끈 뒤 아래쪽은 채우기 핸들을 더블 클릭합니다. 옆 열의 데이터가 이어진 곳까지 채워지므로 마지막 행을 확인합니다</td></tr>
+    <tr><th>위치</th><th>수식 요소</th><th>고정</th></tr>
+    <tr><td>왼쪽 단가</td><td><code>$B8</code></td><td>열 고정</td></tr>
+    <tr><td>위쪽 수량</td><td><code>C$7</code></td><td>행 고정</td></tr>
   </table>
-  <div class="callout warn"><b>셀 값 확인</b>«10개», 원 기호가 붙은 금액은 표시 형식일 수 있습니다. 셀 포인터를 두고 수식 입력줄에서 숫자인지 확인한 뒤 계산합니다. 맞춤 방향만 보고 문자와 숫자를 구별하지 않습니다.</div>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>수식</b> — <code>=$B8*C$7</code></span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>기억</b> — 위쪽 머리글은 행 고정 · 왼쪽 값은 열 고정</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>채우기</b> — 오른쪽으로 끈 뒤 아래쪽은 더블 클릭 · 마지막 행 확인</span></div>
+  </div>
+  <div class="callout warn"><b>셀 값 확인</b>«10개», 원 기호는 표시 형식일 수 있습니다. 수식 입력줄에서 숫자인지 확인하고 계산합니다.</div>
 </div></section>
 
 <section class="card"><div class="card-inner">
   <span class="kicker silgi">함수 입력</span>
   <h2>함수 입력의 기본</h2>
-  <table class="wrapfirst">
-    <tr><th>항목</th><th>정리</th></tr>
-    <tr><td>목록에서 선택</td><td><code>=</code> 뒤에 이름 몇 글자를 입력하면 목록이 나옵니다. 방향키로 고르고 <kbd>Tab</kbd> 을 누르면 이름이 입력되고 괄호가 열립니다</td></tr>
-    <tr><td>인수 안내</td><td>입력 중 아래에 나오는 인수 안내에서 <b>굵게 표시된 인수</b>가 지금 입력하는 위치입니다</td></tr>
-    <tr><td>쉼표와 콜론</td><td>인수는 쉼표로 구분하고, 연속된 범위는 <code>C11:G11</code> 처럼 콜론으로 씁니다</td></tr>
-    <tr><td>대괄호</td><td>인수 이름이 <code>[ ]</code> 로 묶여 있으면 생략할 수 있는 인수입니다</td></tr>
-    <tr><td>괄호 닫기</td><td>함수 하나만 쓸 때는 닫는 괄호 없이 <kbd>Enter</kbd> 로 입력해도 됩니다. 두 개 이상 쓰면 닫는 괄호를 직접 확인합니다</td></tr>
-    <tr><td>범위 선택</td><td>첫 셀에서 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>↓</kbd> 를 누르면 이어진 데이터의 끝까지 한 번에 선택됩니다. 중간에 빈 셀이 있으면 거기서 멈춥니다</td></tr>
-  </table>
-  <div class="callout tip"><b>인수 이름 읽기</b>배우지 않은 함수도 인수 이름을 읽으면 어떤 값을 넣는지 짐작할 수 있습니다.</div>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>선택</b> — 목록에서 방향키 후 <kbd>Tab</kbd> · 괄호가 열림</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>인수 안내</b> — 굵게 표시된 인수 = 지금 입력하는 위치</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>쉼표 · 콜론</b> — 인수 구분 · 연속 범위 <code>C11:G11</code></span></div>
+    <div class="row"><span class="n">4</span><span class="b"><b>[ ] 대괄호</b> — 생략 가능한 인수</span></div>
+    <div class="row"><span class="n">5</span><span class="b"><b>괄호 닫기</b> — 함수 하나면 <kbd>Enter</kbd> · 두 개 이상이면 직접 확인</span></div>
+    <div class="row"><span class="n">6</span><span class="b"><b>범위 선택</b> — <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>↓</kbd> · 이어진 데이터까지</span></div>
+  </div>
 </div></section>
 
 <section class="card"><div class="card-inner">
@@ -474,51 +475,50 @@ body{background:
     <tr><th>함수</th><th>하는 일</th></tr>
     <tr><td><code>SUM</code></td><td>합계</td></tr>
     <tr><td><code>AVERAGE</code></td><td>평균</td></tr>
-    <tr><td><code>MAX</code> · <code>MIN</code></td><td>최댓값(최고점) · 최솟값(최저점)</td></tr>
-    <tr><td><code>COUNT</code></td><td>범위에서 <b>숫자가 입력된 셀</b>의 개수</td></tr>
-    <tr><td><code>COUNTA</code></td><td>범위에서 <b>비어 있지 않은 셀</b>의 개수. 문자도 셉니다</td></tr>
-    <tr><td><code>COUNTBLANK</code></td><td>범위에서 <b>빈 셀</b>의 개수. 결측치 확인에 씁니다</td></tr>
-    <tr><td>예</td><td>점수 열에 숫자 8개와 «결시» 글자 2개가 있으면 COUNT 는 8, COUNTA 는 10</td></tr>
-    <tr><td>채우기</td><td>첫 과목의 합계를 구한 뒤 오른쪽으로 끌면 다음 과목 열의 합계가 구해집니다. 상대 참조라서 가능한 방법입니다</td></tr>
+    <tr><td><code>MAX</code> · <code>MIN</code></td><td>최댓값 · 최솟값</td></tr>
+    <tr><td><code>COUNT</code></td><td><b>숫자</b>가 입력된 셀의 개수</td></tr>
+    <tr><td><code>COUNTA</code></td><td><b>비어 있지 않은</b> 셀의 개수 (문자 포함)</td></tr>
+    <tr><td><code>COUNTBLANK</code></td><td><b>빈</b> 셀의 개수 (결측치)</td></tr>
   </table>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>예</b> — 숫자 8개 + «결시» 2개 → COUNT 8 · COUNTA 10</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>채우기</b> — 첫 과목 합계 후 오른쪽으로 끌기 (상대 참조)</span></div>
+  </div>
 </div></section>
 
 <section class="card"><div class="card-inner">
   <span class="kicker silgi">데이터 확인</span>
   <h2>빈 셀 채우기와 개수 확인</h2>
-  <table class="wrapfirst">
-    <tr><th>항목</th><th>방법</th></tr>
-    <tr><td>빈 셀만 선택</td><td>범위를 선택하고 <kbd>Ctrl</kbd>+<kbd>G</kbd> (또는 <kbd>F5</kbd>) → 옵션 → <b>빈 셀</b> → 확인</td></tr>
-    <tr><td>한꺼번에 입력</td><td>빈 셀만 선택된 상태에서 «결시» 를 입력하고 <kbd>Ctrl</kbd>+<kbd>Enter</kbd></td></tr>
-    <tr><td>데이터 개수 확인</td><td>숫자 열의 첫 셀에서 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>↓</kbd> 로 이어진 데이터를 선택하면 상태 표시줄 오른쪽 아래에 개수, 합계, 평균이 보입니다</td></tr>
-    <tr><td>채우기 핸들</td><td>더블 클릭하면 옆 열의 데이터가 이어진 곳까지 아래로 채워집니다. 채워진 마지막 행을 확인합니다</td></tr>
-  </table>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>빈 셀 선택</b> — <kbd>Ctrl</kbd>+<kbd>G</kbd> (<kbd>F5</kbd>) › 옵션 › 빈 셀</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>한꺼번에 입력</b> — «결시» 입력 후 <kbd>Ctrl</kbd>+<kbd>Enter</kbd></span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>개수 확인</b> — 열 선택 시 상태 표시줄의 개수·합계·평균</span></div>
+    <div class="row"><span class="n">4</span><span class="b"><b>채우기 핸들</b> — 더블 클릭 · 이어진 데이터까지 · 마지막 행 확인</span></div>
+  </div>
 </div></section>
 
 <section class="card"><div class="card-inner">
   <span class="kicker silgi">기본 함수</span>
   <h2>함수 두 개를 한 수식으로</h2>
-  <table class="wrapfirst">
-    <tr><th>항목</th><th>정리</th></tr>
-    <tr><td>차이 구하기</td><td>한 칸에 최고점과 최저점의 차이를 구하라고 하면 <code>=MAX(범위)-MIN(범위)</code></td></tr>
-    <tr><td>괄호</td><td>함수가 두 개 이상이면 각 함수의 닫는 괄호를 확인합니다</td></tr>
-    <tr><td>중간 값 확인</td><td>수식 입력줄에서 <code>MAX(범위)</code> 부분만 드래그하고 마우스를 올리면 계산된 값(예: 95)이 보입니다. 엑셀 버전에 따라 보이지 않을 수 있습니다</td></tr>
-    <tr><td><kbd>F9</kbd></td><td>드래그한 부분에서 누르면 그 부분이 값으로 바뀝니다. 시험에서는 이렇게 바꾸지 않고, 바뀌었으면 입력을 끝내기 전에는 <kbd>Esc</kbd>, 끝낸 뒤에는 <kbd>Ctrl</kbd>+<kbd>Z</kbd> 로 되돌립니다</td></tr>
-    <tr><td>수식 계산</td><td>수식 탭의 «수식 계산» 은 계산 단계를 보여 주지만 시험에는 나오지 않는다고 했습니다</td></tr>
-  </table>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>차이</b> — <code>=MAX(범위)-MIN(범위)</code></span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>괄호</b> — 함수마다 닫는 괄호 확인</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>중간 값</b> — 수식 일부를 드래그 › 마우스를 올리면 값 표시 (버전에 따라 다름)</span></div>
+    <div class="row"><span class="n">4</span><span class="b"><b><kbd>F9</kbd></b> — 일부가 값으로 바뀜 · 시험에서는 사용하지 않음 · <kbd>Esc</kbd> 또는 <kbd>Ctrl</kbd>+<kbd>Z</kbd> 로 되돌림</span></div>
+    <div class="row"><span class="n">5</span><span class="b"><b>수식 계산</b> — 단계별 계산 보기 · 시험에는 나오지 않음</span></div>
+  </div>
 </div></section>
 
 <section class="card"><div class="card-inner">
   <span class="kicker silgi">조건 함수</span>
   <h2>조건에 맞는 값만 더하는 방식</h2>
 <figure class="fig concept"><svg viewBox="0 0 560 112" role="img" aria-label="조건 범위를 검사하고 같은 행의 합계 범위를 더함" xmlns="http://www.w3.org/2000/svg"><text x="12" y="20" font-size="13" font-weight="700" fill="#1D4ED8">컴퓨터가 하는 순서</text><g class="step" style="--d:0.0s"><rect x="12.0" y="34" width="170.7" height="60" rx="9" fill="#DBEAFE" stroke="#94A3B8"/><text x="97.3" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#1E3A5F">① 조건 범위</text><text x="97.3" y="79" text-anchor="middle" font-size="11" fill="#334155">지역 열에서 «서울»인가</text></g><g class="step" style="--d:0.2s"><rect x="194.7" y="34" width="170.7" height="60" rx="9" fill="#ECFDF5" stroke="#94A3B8"/><text x="280.0" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#1E3A5F">② 맞으면</text><text x="280.0" y="79" text-anchor="middle" font-size="11" fill="#334155">같은 행을 기억</text></g><g class="step" style="--d:0.4s"><rect x="377.3" y="34" width="170.7" height="60" rx="9" fill="#DBEAFE" stroke="#94A3B8"/><text x="462.7" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#1E3A5F">③ 합계 범위</text><text x="462.7" y="79" text-anchor="middle" font-size="11" fill="#334155">그 행의 금액을 더함</text></g></svg><figcaption>조건 범위를 검사하고 같은 행의 합계 범위를 더함</figcaption></figure>
-  <table class="wrapfirst">
-    <tr><th>항목</th><th>정리</th></tr>
-    <tr><td>생각하는 방법</td><td>컴퓨터가 되었다고 생각하고 순서를 그려 봅니다. «사과의 판매 금액 합계» 라면 상품 열을 위에서부터 검사 → 사과인 행이면 같은 행의 금액을 기억 → 끝까지 반복 → 더하기</td></tr>
-    <tr><td>엑셀에 알려 줄 것</td><td>검사할 범위, 조건, 더할 범위. 이 순서로 인수를 넣습니다</td></tr>
-    <tr><td><code>SUMIF</code></td><td><code>=SUMIF(조건 범위, 조건, 합계 범위)</code></td></tr>
-    <tr><td>순서 암기</td><td>인수 순서가 바뀌면 원하는 결과가 나오지 않습니다. 인수 적기 쪽지시험이 있다고 했습니다</td></tr>
-  </table>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>생각하는 법</b> — 내가 컴퓨터라면 어떻게 할지 순서를 그려 봄</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>알려 줄 것</b> — 검사할 범위 · 조건 · 더할 범위</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>SUMIF</b> — <code>=SUMIF(조건 범위, 조건, 합계 범위)</code></span></div>
+    <div class="row"><span class="n">4</span><span class="b"><b>순서 암기</b> — 인수 적기 쪽지시험</span></div>
+  </div>
 </div></section>
 
 <section class="card"><div class="card-inner">
@@ -533,26 +533,28 @@ body{background:
   </table>
   <table class="wrapfirst">
     <tr><th>수식</th><th>결과</th></tr>
-    <tr><td><code>=SUMIF(A2:A5,"서울",C2:C5)</code></td><td>서울 합계 → 1,100,000</td></tr>
-    <tr><td><code>=COUNTIF(A2:A5,"서울")</code></td><td>서울 개수 → 3</td></tr>
-    <tr><td><code>=AVERAGEIF(A2:A5,"서울",C2:C5)</code></td><td>서울 평균 → 약 366,666.67 (소수 둘째 자리까지 표시)</td></tr>
-    <tr><td>인수</td><td>SUMIF 와 AVERAGEIF 는 조건 범위, 조건, 합계(평균) 범위를 씁니다. 세 번째 범위를 생략하면 조건 범위 자체를 계산합니다. COUNTIF 는 더할 범위가 없어 인수가 2개입니다</td></tr>
-    <tr><td>AVERAGEIF 를 쓰지 않는 방법</td><td><code>=SUMIF(A2:A5,"서울",C2:C5)/COUNTIF(A2:A5,"서울")</code> → 같은 값입니다. 합계 ÷ 개수로도 평균을 구할 수 있습니다</td></tr>
+    <tr><td><code>=SUMIF(A2:A5,"서울",C2:C5)</code></td><td>1,100,000</td></tr>
+    <tr><td><code>=COUNTIF(A2:A5,"서울")</code></td><td>3</td></tr>
+    <tr><td><code>=AVERAGEIF(A2:A5,"서울",C2:C5)</code></td><td>약 366,666.67</td></tr>
   </table>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>SUMIF · AVERAGEIF</b> — 조건 범위, 조건, 합계(평균) 범위</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>COUNTIF</b> — 더할 범위 없음 · 인수 2개</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>AVERAGEIF 대신</b> — 이 예에서는 <code>SUMIF / COUNTIF</code> 도 같은 값</span></div>
+  </div>
 </div></section>
 
 <section class="card"><div class="card-inner">
   <span class="kicker silgi">조건 함수</span>
   <h2>범위는 절대 참조, 조건은 셀 선택</h2>
-  <table class="wrapfirst">
-    <tr><th>항목</th><th>정리</th></tr>
-    <tr><td>범위 고정</td><td>범위를 선택한 직후 <kbd>F4</kbd> 를 누르면 시작과 끝 주소에 $ 가 한꺼번에 붙습니다 (<code>$A$2:$A$5</code>)</td></tr>
-    <tr><td>조건</td><td>왼쪽에 «서울» 이 입력된 셀이 있으면 따옴표로 직접 적지 않고 그 셀을 선택합니다. 아래로 채우면 부산, 대구, … 로 바뀝니다</td></tr>
-    <tr><td>조건 셀</td><td>아래로 채우면서 조건이 바뀌어야 하므로 조건 셀의 행 번호에는 $ 를 붙이지 않습니다</td></tr>
-    <tr><td>범위가 밀린 경우</td><td>범위를 고정하지 않고 채우면 범위가 한 줄씩 내려가 틀린 숫자나 오류가 나옵니다. <kbd>F2</kbd> 로 확인하고 첫 수식을 고쳐 다시 채웁니다</td></tr>
-    <tr><td>고치는 방법</td><td>일부 주소에서만 $ 가 빠졌을 때는 찾기 어려우므로 첫 수식을 새로 입력하는 편이 빠릅니다</td></tr>
-  </table>
-  <div class="callout warn"><b>결과가 숫자라서 더 위험합니다</b>오류가 나면 바로 알지만, 틀린 숫자는 눈에 띄지 않을 수 있습니다. 첫 수식을 입력할 때부터 범위에 <kbd>F4</kbd> 를 습관처럼 누릅니다.</div>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>범위 고정</b> — 범위 선택 직후 <kbd>F4</kbd> · <code>$A$2:$A$5</code></span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>조건</b> — «서울» 이 입력된 셀을 선택 (따옴표로 직접 쓰지 않음)</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>조건 셀</b> — 아래로 채우면서 바뀌어야 하므로 행에는 $ 없음</span></div>
+    <div class="row"><span class="n">4</span><span class="b"><b>범위가 밀리면</b> — 틀린 숫자나 오류 · <kbd>F2</kbd> 로 확인</span></div>
+    <div class="row"><span class="n">5</span><span class="b"><b>일부만 $ 빠짐</b> — 찾기 어려우니 첫 수식을 새로 입력</span></div>
+  </div>
+  <div class="callout warn"><b>결과가 숫자라서</b>틀려도 눈에 띄지 않을 수 있습니다. 범위에 <kbd>F4</kbd> 를 습관처럼 누릅니다.</div>
 </div></section>
 
 <section class="card"><div class="card-inner">
@@ -560,55 +562,58 @@ body{background:
   <h2>SUMIFS · COUNTIFS · AVERAGEIFS 인수 순서</h2>
   <table class="wrapfirst">
     <tr><th>함수</th><th>인수 순서</th></tr>
-    <tr><td><code>SUMIF</code></td><td>조건 범위, 조건, <b>합계 범위</b> — 합계 범위가 맨 뒤</td></tr>
-    <tr><td><code>SUMIFS</code></td><td><b>합계 범위</b>, 조건 범위1, 조건1, 조건 범위2, 조건2, … — 합계 범위가 맨 앞</td></tr>
-    <tr><td><code>AVERAGEIFS</code></td><td><b>평균 범위</b>, 조건 범위1, 조건1, … — 평균 범위가 맨 앞</td></tr>
-    <tr><td><code>COUNTIFS</code></td><td>조건 범위1, 조건1, 조건 범위2, 조건2, … — 더할 범위 없이 조건 쌍만</td></tr>
-    <tr><td>조건 연결</td><td>S 가 붙은 함수에 조건 쌍을 나열하면 모든 조건을 만족하는 행만 계산합니다(그리고)</td></tr>
-    <tr><td>조건이 하나일 때</td><td>SUMIFS 는 조건이 하나여도 쓸 수 있습니다. 서울 합계는 <code>=SUMIF(A2:A5,"서울",C2:C5)</code> 와 <code>=SUMIFS(C2:C5,A2:A5,"서울")</code> 가 같은 결과이고, 범위의 위치만 다릅니다</td></tr>
+    <tr><td><code>SUMIF</code></td><td>조건 범위, 조건, <b>합계 범위</b></td></tr>
+    <tr><td><code>SUMIFS</code></td><td><b>합계 범위</b>, 조건 범위1, 조건1, 조건 범위2, 조건2, …</td></tr>
+    <tr><td><code>AVERAGEIFS</code></td><td><b>평균 범위</b>, 조건 범위1, 조건1, …</td></tr>
+    <tr><td><code>COUNTIFS</code></td><td>조건 범위1, 조건1, 조건 범위2, 조건2, …</td></tr>
   </table>
-  <div class="callout warn"><b>필기 문제</b>서울 지역의 판매 금액 합계를 구하는 수식 중 옳지 않은 것을 고르게 합니다. 두 함수의 인수 순서를 정확히 알아야 합니다.</div>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>조건 연결</b> — 조건 쌍을 나열하면 모두 만족(그리고)</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>조건 하나</b> — SUMIFS 도 가능 · <code>=SUMIFS(C2:C5,A2:A5,"서울")</code></span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>필기</b> — SUMIF · SUMIFS 인수 순서를 섞은 «옳지 않은 수식» 고르기</span></div>
+  </div>
 </div></section>
 
 <section class="card"><div class="card-inner">
   <span class="kicker silgi">조건 함수</span>
   <h2>조건 두세 개와 비교 기호</h2>
   <table class="wrapfirst">
-    <tr><th>항목</th><th>정리</th></tr>
-    <tr><td>조건 쌍</td><td>조건 범위와 조건을 한 쌍으로 입력합니다. 범위들은 행 개수가 같아야 하고, 같은 레코드끼리 짝지어지도록 같은 행에서 시작하게 잡습니다</td></tr>
-    <tr><td>함수 인수 대화 상자</td><td>익숙해지기 전에는 <b>fx</b> 로 대화 상자를 열어 칸마다 입력하면 쌍을 맞추기 쉽습니다</td></tr>
-    <tr><td>이상·미만</td><td>40만원 이상은 <code>"&gt;=400000"</code>, 미만은 <code>"&lt;400000"</code>. 미만에는 «같다» 가 포함되지 않습니다</td></tr>
-    <tr><td>서울 · 40만원 이상 건수</td><td><code>=COUNTIFS(A2:A5,"서울",C2:C5,"&gt;=400000")</code> → 2</td></tr>
-    <tr><td>서울 · 달성 합계</td><td><code>=SUMIFS(C2:C5,A2:A5,"서울",B2:B5,"달성")</code> → 700,000</td></tr>
-    <tr><td>서울 · 달성 평균</td><td><code>=AVERAGEIFS(C2:C5,A2:A5,"서울",B2:B5,"달성")</code> → 350,000</td></tr>
-    <tr><td>조건 세 개</td><td>서울, 40만원 이상, 달성: <code>=COUNTIFS(A2:A5,"서울",C2:C5,"&gt;=400000",B2:B5,"달성")</code> → 1</td></tr>
-    <tr><td>«달성» 입력</td><td>따옴표로 직접 쓰거나 «달성» 이 입력된 셀을 가리킵니다. 채운 뒤에도 같은 셀을 가리켜야 하면 <kbd>F4</kbd> 로 고정합니다</td></tr>
+    <tr><th>구하는 값</th><th>수식</th><th>결과</th></tr>
+    <tr><td>서울 · 40만원 이상 건수</td><td><code>=COUNTIFS(A2:A5,"서울",C2:C5,"&gt;=400000")</code></td><td>2</td></tr>
+    <tr><td>서울 · 달성 합계</td><td><code>=SUMIFS(C2:C5,A2:A5,"서울",B2:B5,"달성")</code></td><td>700,000</td></tr>
+    <tr><td>서울 · 달성 평균</td><td><code>=AVERAGEIFS(C2:C5,A2:A5,"서울",B2:B5,"달성")</code></td><td>350,000</td></tr>
+    <tr><td>서울 · 40만 이상 · 달성 건수</td><td><code>=COUNTIFS(A2:A5,"서울",C2:C5,"&gt;=400000",B2:B5,"달성")</code></td><td>1</td></tr>
   </table>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>조건 쌍</b> — 범위와 조건을 한 쌍으로 · 행 개수 같게, 같은 행에서 시작</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>이상 · 미만</b> — <code>"&gt;=400000"</code> · <code>"&lt;400000"</code> · 미만은 같다 제외</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>fx 대화 상자</b> — 칸마다 입력하면 쌍을 맞추기 쉬움</span></div>
+    <div class="row"><span class="n">4</span><span class="b"><b>«달성» 입력</b> — 따옴표 또는 셀 선택 · 채운 뒤에도 같은 셀이면 <kbd>F4</kbd></span></div>
+  </div>
 </div></section>
 
 <section class="card"><div class="card-inner">
   <span class="kicker silgi">조건 함수</span>
   <h2>조건을 표의 셀에서 가져와 채우기</h2>
-  <table class="wrapfirst">
-    <tr><th>항목</th><th>정리</th></tr>
-    <tr><td>조건표</td><td>왼쪽 열에 지역, 위쪽 행에 <code>&gt;=400000</code> 과 <code>&lt;400000</code> 같은 조건을 입력해 둡니다</td></tr>
-    <tr><td>수식 (예)</td><td><code>=COUNTIFS($A$2:$A$5,$G4,$C$2:$C$5,H$3)</code></td></tr>
-    <tr><td>고정</td><td>왼쪽 지역 <code>$G4</code> 는 열 고정, 위쪽 조건 <code>H$3</code> 는 행 고정, 범위는 모두 절대 참조</td></tr>
-    <tr><td>채우기</td><td>오른쪽과 아래로 한 번에 채워 금액대별 건수 표를 만듭니다</td></tr>
-    <tr><td>수식 복사</td><td>이 표처럼 수식 셀을 오른쪽·아래로 채우면 <code>$G4</code> 와 <code>H$3</code> 가 방향에 맞게 바뀝니다. 반대로 40만원 이상 수식을 미만 수식으로 고칠 때처럼 주소를 그대로 가져와야 하면, 셀을 복사하지 않고 수식 입력줄의 수식 글자를 드래그해 복사합니다</td></tr>
-  </table>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>조건표</b> — 왼쪽 열에 지역 · 위쪽 행에 <code>&gt;=400000</code> · <code>&lt;400000</code></span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>수식 (예)</b> — <code>=COUNTIFS($A$2:$A$5,$G4,$C$2:$C$5,H$3)</code></span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>고정</b> — 지역 <code>$G4</code> 열 고정 · 조건 <code>H$3</code> 행 고정 · 범위는 절대 참조</span></div>
+    <div class="row"><span class="n">4</span><span class="b"><b>채우기</b> — 오른쪽과 아래로 한 번에</span></div>
+    <div class="row"><span class="n">5</span><span class="b"><b>수식 복사</b> — 주소를 그대로 가져올 때는 수식 입력줄의 수식 글자를 드래그해 복사</span></div>
+  </div>
 </div></section>
 
 <section class="card"><div class="card-inner">
   <span class="kicker silgi">이전 기수 수업 · 데이터베이스 함수</span>
   <h2>D로 시작하는 함수</h2>
-  <table class="wrapfirst">
-    <tr><th>항목</th><th>정리</th></tr>
-    <tr><td>필요한 이유</td><td>SUMIFS 계열은 모든 조건을 만족하는 «그리고» 조건입니다. «또는» 조건은 데이터베이스 함수(D 함수)의 조건표로 만듭니다</td></tr>
-    <tr><td>준비</td><td>조건표를 먼저 만듭니다. 고급 필터의 조건표와 같은 형식이고, 같은 줄은 그리고, 다른 줄은 또는입니다</td></tr>
-    <tr><td>인수 3개</td><td><code>=DSUM(데이터베이스, 필드, 조건)</code> — 데이터베이스는 필드명을 포함한 전체 표, 필드는 계산할 열, 조건은 조건표 범위</td></tr>
-    <tr><td>예</td><td><code>=DSUM(A1:C5,"판매 금액",E1:F2)</code> — 조건표가 지역 «서울», 달성 여부 «달성» 이면 → 700,000</td></tr>
-  </table>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>필요한 이유</b> — SUMIFS 계열은 «그리고»만 · «또는»은 D 함수의 조건표로</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>준비</b> — 조건표 먼저 (고급 필터 조건표와 같은 형식) · 같은 줄 그리고 · 다른 줄 또는</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>인수 3개</b> — <code>=DSUM(데이터베이스, 필드, 조건)</code></span></div>
+    <div class="row"><span class="n">4</span><span class="b"><b>데이터베이스</b> — 필드명을 포함한 전체 표</span></div>
+    <div class="row"><span class="n">5</span><span class="b"><b>예</b> — <code>=DSUM(A1:C5,"판매 금액",E1:F2)</code> → 700,000 (조건표 E1:F1 지역·달성 여부, E2:F2 서울·달성)</span></div>
+  </div>
   <div class="callout note"><b>자료 출처</b>오늘 녹음은 DSUM 입력을 시작하는 부분에서 끝나, 이 카드부터는 11월 기수 6차시 수업 자료로 보충했습니다.</div>
 </div></section>
 
@@ -616,13 +621,18 @@ body{background:
   <span class="kicker silgi">이전 기수 수업 · 데이터베이스 함수</span>
   <h2>D 함수의 필드 지정과 종류</h2>
   <table class="wrapfirst">
-    <tr><th>항목</th><th>정리</th></tr>
-    <tr><td>필드 지정 3가지</td><td>필드명이 입력된 셀, 큰따옴표로 묶은 필드명(<code>"판매 금액"</code>), 데이터베이스 안의 열 번호(<code>3</code>)</td></tr>
-    <tr><td>종류</td><td>DSUM 합계, DAVERAGE 평균, DCOUNT 숫자 개수, DMAX 최댓값, DMIN 최솟값</td></tr>
-    <tr><td>인수</td><td>인수 세 개가 모두 같아서 함수 이름만 바꾸면 됩니다</td></tr>
-    <tr><td>결과 (서울 · 달성)</td><td>DSUM 700,000 · DAVERAGE 350,000 · DMAX 500,000 · DMIN 200,000 · DCOUNT 2</td></tr>
-    <tr><td>DCOUNT · DCOUNTA</td><td>DCOUNT 는 필드에 숫자가 들어 있는 셀, DCOUNTA 는 비어 있지 않은 셀을 셉니다</td></tr>
+    <tr><th>함수</th><th>하는 일</th><th>결과 (서울 · 달성)</th></tr>
+    <tr><td><code>DSUM</code></td><td>합계</td><td>700,000</td></tr>
+    <tr><td><code>DAVERAGE</code></td><td>평균</td><td>350,000</td></tr>
+    <tr><td><code>DCOUNT</code></td><td>숫자 개수</td><td>2</td></tr>
+    <tr><td><code>DMAX</code></td><td>최댓값</td><td>500,000</td></tr>
+    <tr><td><code>DMIN</code></td><td>최솟값</td><td>200,000</td></tr>
   </table>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>필드 지정 3가지</b> — 필드명 셀 · <code>"판매 금액"</code> · 열 번호 <code>3</code></span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>인수</b> — 세 인수가 같아서 함수 이름만 바꾸면 됨</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>DCOUNT · DCOUNTA</b> — 숫자가 있는 셀 · 비어 있지 않은 셀</span></div>
+  </div>
 </div></section>
 
 <section class="card"><div class="card-inner">
