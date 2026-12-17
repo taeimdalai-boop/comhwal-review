@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>컴활2급 엑셀 6차시 복습카드 (2026.12)</title>
+<style>
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css');
+:root{
+  --blue:#2563EB; --blue-d:#1D4ED8; --blue-l:#EFF4FF;
+  --red:#DC2626; --red-l:#FEF2F2;
+  --amber:#B45309; --amber-l:#FFFBEB;
+  --green:#047857; --green-l:#ECFDF5;
+  --ink:#111827; --mute:#6B7280; --line:#E5E7EB; --bg:#F3F6FB;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;height:100%;overflow:hidden;}
+body{
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,sans-serif;
+  color:var(--ink); line-height:1.6;
+  background:
+    radial-gradient(ellipse at 12% 58%, #d7f4e7 0%, transparent 60%),
+    radial-gradient(ellipse at 88% 12%, #e5d8f7 0%, transparent 62%),
+    linear-gradient(150deg, #f8faf9 0%, #edf7f5 70%, #f5f7fb 100%);
+  display:flex; flex-direction:column;
+}
+code,.mono{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;}
+
+/* ── 상단 바 ── */
+.topbar{
+  flex:0 0 auto; background:#fff; border-bottom:1px solid var(--line);
+  padding:10px 16px calc(10px + env(safe-area-inset-top)) 16px;
+  padding-top:calc(10px + env(safe-area-inset-top));
+  display:flex; align-items:center; gap:10px;
+}
+.topbar .t{font-size:14px; font-weight:700; letter-spacing:-0.3px;}
+.topbar .d{font-size:12px; color:var(--mute); margin-left:auto;}
+.progress{flex:0 0 auto; height:3px; background:var(--line);}
+.progress>i{display:block; height:100%; width:0; background:var(--blue); transition:width .25s;}
+
+/* ── 카드 덱 ── */
+.deck{
+  flex:1 1 auto; display:flex; overflow-x:auto; overflow-y:hidden;
+  scroll-snap-type:x mandatory; scroll-behavior:smooth;
+  -webkit-overflow-scrolling:touch; scrollbar-width:none;
+}
+.deck::-webkit-scrollbar{display:none;}
+.card{
+  flex:0 0 100%; width:100%; scroll-snap-align:center; scroll-snap-stop:always;
+  overflow-y:auto; -webkit-overflow-scrolling:touch;
+  padding:22px 18px calc(28px + env(safe-area-inset-bottom)) 18px;
+}
+.card-inner{max-width:620px; margin:0 auto;}
+
+.kicker{
+  display:inline-block; font-size:11px; font-weight:800; letter-spacing:0.08em;
+  color:var(--blue); background:var(--blue-l); border-radius:999px; padding:5px 11px; margin-bottom:12px;
+}
+.kicker.silgi{color:var(--green); background:var(--green-l);}
+.kicker.pilgi{color:var(--amber); background:var(--amber-l);}
+h1{font-size:30px; line-height:1.3; margin:0 0 12px; letter-spacing:-0.8px;}
+h2{font-size:23px; line-height:1.34; margin:0 0 14px; letter-spacing:-0.5px;}
+p{margin:0 0 12px; font-size:16px;}
+.lead{font-size:17px; color:#374151;}
+.mute{color:var(--mute); font-size:14px;}
+.trap-x{color:#8A93A3; font-size:14px; font-weight:400;}
+.trap-o{display:block; margin-top:5px; color:var(--blue-d); font-size:17px; font-weight:700; line-height:1.45;}
+.trap-o code{font-size:15px;}
+
+.panel{background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 16px 4px; margin:0 0 14px;}
+.panel.flat{padding-bottom:16px;}
+.row{display:flex; gap:11px; padding:10px 0; border-bottom:1px solid #F1F3F7;}
+.row:last-child{border-bottom:none;}
+.row .n{flex:0 0 auto; width:22px; height:22px; border-radius:7px; background:var(--blue); color:#fff;
+  font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center; margin-top:2px;}
+.row .b{flex:1 1 auto; font-size:15px;}
+.row .b b{color:var(--blue-d);}
+
+kbd{display:inline-block; font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:600;
+  background:#fff; border:1px solid #CBD5E1; border-bottom-width:2px; border-radius:6px; padding:2px 7px; color:#0F172A;}
+code{background:var(--blue-l); color:var(--blue-d); padding:2px 6px; border-radius:5px; font-size:14px; font-weight:600;}
+
+.callout{border-radius:12px; padding:14px 15px; margin:0 0 14px; font-size:15px;}
+.callout>b:first-child{display:block; margin-bottom:5px; font-size:14px;}  /* 제목용. 본문 속 <b>까지 블록이 되면 문장이 토막난다 */
+.callout.warn{background:var(--red-l); border:1px solid #FCA5A5;} .callout.warn b{color:var(--red);}
+.callout.tip{background:var(--green-l); border:1px solid #A7F3D0;} .callout.tip b{color:var(--green);}
+.callout.note{background:var(--amber-l); border:1px solid #FDE68A;} .callout.note b{color:var(--amber);}
+
+table{width:100%; border-collapse:collapse; font-size:14px; margin:0 0 14px; background:#fff;
+  border:1px solid var(--line); border-radius:12px; overflow:hidden;}
+th,td{border-bottom:1px solid var(--line); padding:10px 11px; text-align:left; vertical-align:middle;}
+tr:last-child th,tr:last-child td{border-bottom:none;}
+th{background:#F8FAFF; font-weight:700; font-size:13px; color:#334155;}
+td:first-child{font-weight:600; white-space:nowrap;}
+.wrapfirst td:first-child{white-space:normal; width:40%;}
+
+/* 비교 블록 */
+.vs{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0 0 14px;}
+.vs>div{background:#fff; border:1px solid var(--line); border-radius:12px; padding:13px;}
+.vs h4{margin:0 0 7px; font-size:14px;}
+.vs .l h4{color:var(--blue);} .vs .r h4{color:var(--amber);}
+.vs p{font-size:14px; margin:0;}
+
+/* 도해 */
+.fig{background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 10px 10px; margin:0 0 14px;}
+.svg-wrap{overflow-x:auto; -webkit-overflow-scrolling:touch;}
+.svg-wrap svg{display:block;}
+.fig figcaption{font-size:13px; color:var(--mute); text-align:center; margin-top:9px; padding:0 6px;}
+
+/* ── 퀴즈 ── */
+.gate{background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px 16px; text-align:center;}
+.gate input{width:100%; max-width:260px; font-size:17px; padding:12px 14px; margin:12px 0;
+  border:1px solid #CBD5E1; border-radius:10px; font-family:inherit; text-align:center;}
+.btn{font-family:inherit; font-size:16px; font-weight:700; border:none; border-radius:10px;
+  padding:13px 24px; cursor:pointer; background:var(--blue); color:#fff;}
+.btn:active{background:var(--blue-d);}
+.btn.ghost{background:#fff; color:var(--blue); border:1.5px solid var(--blue);}
+.quiz-item .q{font-size:17px; font-weight:700; line-height:1.45; margin:0 0 14px;}
+.quiz-opt{display:block; width:100%; text-align:left; font-family:inherit; font-size:15.5px; line-height:1.45;
+  background:#fff; border:1.5px solid var(--line); border-radius:11px; padding:13px 14px; margin-bottom:9px; cursor:pointer; color:var(--ink);}
+.quiz-opt.selected{border-color:var(--blue); background:var(--blue-l);}
+.quiz-opt.correct{border-color:var(--green); background:var(--green-l); font-weight:700;}
+.quiz-opt.wrong{border-color:var(--red); background:var(--red-l);}
+.quiz-opt:disabled{cursor:default;}
+.quiz-feedback{display:none; font-size:14.5px; font-weight:600; padding:11px 13px; border-radius:10px; margin-top:4px;}
+.quiz-feedback.show{display:block;}
+.quiz-feedback.ok{background:var(--green-l); color:var(--green);}
+.quiz-feedback.no{background:var(--red-l); color:var(--red);}
+#submitStatus{font-size:16px; font-weight:700; color:var(--blue-d); margin:14px 0 0; min-height:24px;}
+
+/* ── 하단 내비 ── */
+.nav{
+  flex:0 0 auto; background:#fff; border-top:1px solid var(--line);
+  padding:9px 14px calc(9px + env(safe-area-inset-bottom)) 14px;
+  display:flex; align-items:center; gap:12px;
+}
+.nav button{white-space:nowrap;font-family:inherit; font-size:14px; font-weight:700; border:1px solid var(--line);
+  background:#fff; color:var(--ink); border-radius:9px; padding:9px 15px; cursor:pointer;}
+.nav button:disabled{opacity:.35; cursor:default;}
+.dots{flex:1 1 auto; display:flex; gap:5px; justify-content:center; flex-wrap:wrap;}
+.dots i{width:6px; height:6px; border-radius:50%; background:#D1D5DB; cursor:pointer;}
+.dots i.on{background:var(--blue); transform:scale(1.4);}
+.counter{font-size:12px; color:var(--mute); font-variant-numeric:tabular-nums; min-width:42px; text-align:center;}
+
+.foot{text-align:center; font-size:13px; color:var(--mute); margin-top:22px; padding-top:16px; border-top:1px solid var(--line);}
+
+/* ── 모션 ──
+   원칙(CEO 지시 2026-10-13): «무슨 일이 일어나는지» 보여 줄 때만 움직인다.
+   글자만 나타나거나 깜박이는 효과는 쓰지 않는다. 움직이는 것은 글자가 아니라 «설명하는 대상»이다.
+   기본 상태 = 최종 상태. 애니메이션은 시작 상태(from)만 정의하고 both로 지연 구간에도 시작 상태를 유지한다.
+   보고 있는 카드(.active)에서만 재생된다. */
+/* 키보드 키가 차례로 눌리는 모습 */
+.keyseq{display:flex; gap:7px; align-items:center; flex-wrap:wrap; margin:0 0 14px;}
+.keyseq kbd{opacity:1;}
+.card.active .keyseq kbd{animation:press .5s ease-out both; animation-delay:calc(var(--i,0)*.45s + .5s);}
+@keyframes press{
+  0%{opacity:.35; transform:translateY(0) scale(1);}
+  35%{opacity:1; transform:translateY(3px) scale(.94); background:var(--blue); color:#fff; border-color:var(--blue-d);}
+  100%{opacity:1; transform:translateY(0) scale(1); background:var(--blue-l); color:var(--blue-d); border-color:#93B4F7;}
+}
+.keyseq .arw{color:var(--mute); font-size:13px;}
+.keyseq .res{font-size:14px; font-weight:700; color:var(--green);}
+.card.active .keyseq .res{animation:rise .4s ease-out both; animation-delay:2.4s;}
+
+/* 테두리가 그려지는 모습 */
+.card.active .draw{stroke-dasharray:var(--len,300); stroke-dashoffset:var(--len,300);
+  animation:drawline .9s ease-out forwards; animation-delay:var(--d,2.6s);}
+@keyframes drawline{to{stroke-dashoffset:0;}}
+
+
+/* 도해 안의 단계 모션 */
+.card.active .a-in{animation:a-in .45s ease-out both; animation-delay:var(--d,0s);}
+@keyframes a-in{from{opacity:0;}}
+.card.active .a-pop{transform-box:fill-box; transform-origin:center; animation:a-pop .45s cubic-bezier(.3,1.6,.5,1) both; animation-delay:var(--d,0s);}
+@keyframes a-pop{from{opacity:0; transform:scale(.4);}}
+.card.active .a-growx{transform-box:fill-box; transform-origin:left center; animation:a-growx .6s ease-out both; animation-delay:var(--d,0s);}
+@keyframes a-growx{from{transform:scaleX(0);}}
+.card.active .a-growy{transform-box:fill-box; transform-origin:center top; animation:a-growy .6s ease-out both; animation-delay:var(--d,0s);}
+@keyframes a-growy{from{transform:scaleY(0);}}
+/* 설명하는 대상(행·열)이 깜박이며 강조된다 — 끝나면 강조된 채로 남는다 */
+.card.active .a-flash{animation:a-flash 1.6s ease-in-out both; animation-delay:var(--d,0s);}
+@keyframes a-flash{0%{opacity:0;}12%{opacity:1;}30%{opacity:.2;}48%{opacity:1;}66%{opacity:.2;}84%{opacity:1;}100%{opacity:1;}}
+/* 입력한 값이 자기 자리(왼쪽·오른쪽)로 붙는다 */
+.card.active .a-fromr{animation:a-fromr .6s ease-out both; animation-delay:var(--d,0s);}
+@keyframes a-fromr{from{transform:translateX(100px); opacity:0;}}
+.card.active .a-froml{animation:a-froml .6s ease-out both; animation-delay:var(--d,0s);}
+@keyframes a-froml{from{transform:translateX(-100px); opacity:0;}}
+/* 열 너비를 좁히면 보이는 모습이 데이터마다 달라진다 */
+.card.active .a-shrinkb{transform-box:fill-box; transform-origin:left center; animation:a-shrinkb 1.1s ease-in-out both; animation-delay:var(--d,.9s);}
+@keyframes a-shrinkb{from{transform:scaleX(1.75);}}
+.card.active .a-shrinkn{transform-box:fill-box; transform-origin:left center; animation:a-shrinkn 1.1s ease-in-out both; animation-delay:var(--d,.9s);}
+@keyframes a-shrinkn{from{transform:scaleX(1.5);}}
+.card.active .a-slide60{animation:a-slide60 1.1s ease-in-out both; animation-delay:var(--d,.9s);}
+@keyframes a-slide60{from{transform:translateX(60px);}}
+.a-wideout{opacity:0;}
+.card.active .a-wideout{animation:a-wideout 1.1s ease-in-out both; animation-delay:var(--d,.9s);}
+@keyframes a-wideout{0%{opacity:1; transform:none;}60%{opacity:0;}100%{opacity:0; transform:translateX(-50px);}}
+.card.active .a-narrowin{animation:a-narrowin 1.1s ease-in-out both; animation-delay:var(--d,.9s);}
+@keyframes a-narrowin{0%{opacity:0; transform:translateX(50px);}55%{opacity:0;}100%{opacity:1; transform:none;}}
+
+/* 값이 다른 값으로 바뀌는 모습 (A가 사라지고 B가 나타난다) */
+.a-swapout{opacity:0;}
+.card.active .a-swapout{animation:a-swapout .5s ease-in-out both; animation-delay:var(--d,0s);}
+@keyframes a-swapout{0%{opacity:1;}100%{opacity:0;}}
+.card.active .a-swapin{animation:a-swapin .5s ease-in-out both; animation-delay:var(--d,0s);}
+@keyframes a-swapin{from{opacity:0;}}
+/* 셀 포인터가 움직인다 (--fx/--fy = 출발 위치와의 차이) */
+.card.active .a-move{animation:a-move .9s ease-in-out both; animation-delay:var(--d,0s);}
+@keyframes a-move{from{transform:translate(var(--fx,0px),var(--fy,0px));}}
+
+@media (prefers-reduced-motion: reduce){
+  .card.active .keyseq kbd,.card.active .keyseq .res,.card.active .draw,
+  .card.active [class*="a-"]{animation:none;}
+  .card.active .draw{stroke-dashoffset:0;}
+}
+
+/* 실제 Windows 엑셀 캡처 — 파일이 없으면 onerror로 자리째 사라진다 */
+.fig.shot{display:none;}  /* 사진이 실제로 뜬 뒤에만 보인다 — 없으면 학생 화면에 빈 자리가 생기지 않는다 */
+.shot .svg-wrap{overflow-x:auto;}
+.shot a{display:block;}
+.shot img{display:block; width:100%; height:auto; border-radius:8px; border:1px solid var(--line);}
+
+.quiz-item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 14px 8px;margin:0 0 14px;}
+.quiz-item .q{display:flex;gap:9px;align-items:flex-start;}
+.qt{flex:1 1 auto;min-width:0;}
+.qn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:var(--blue);color:#fff;font-size:13px;font-weight:800;margin-top:-1px;}
+#wrongList{margin:12px 0 0;}
+#wrongList .msg{font-size:14px;font-weight:700;color:var(--ink);margin:0 0 8px;}
+#wrongList .chips-w{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;}
+#wrongList button{font-family:inherit;font-size:14px;font-weight:800;border:1.5px solid var(--red);background:var(--red-l);color:var(--red);border-radius:999px;padding:7px 15px;cursor:pointer;}
+@media (min-width:700px){
+  h1{font-size:36px;} h2{font-size:26px;}
+  .card{padding:34px 24px;}
+}
+
+/* ── 마지막 장: 영상 + 음성 복습 ── */
+.video-review{margin:0 0 14px;background:#111827;border-radius:16px;overflow:hidden;box-shadow:0 12px 30px rgba(17,24,39,.18)}
+.review-video{display:block;width:100%;aspect-ratio:16/9;background:#111827}
+.video-copy{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 13px;color:#E5E7EB;font-size:12px;font-weight:750}
+.video-copy b{color:#FCD34D}.audio-review{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 10px 30px rgba(37,99,235,.08)}
+.player-controls{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center}.player-controls button{min-height:42px;border:1px solid #CBD5E1;border-radius:10px;background:#fff;color:var(--ink);padding:8px 11px;font:750 13px inherit;cursor:pointer}.player-controls .main-play{background:var(--blue);border-color:var(--blue);color:#fff}.speed-wrap{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:40px;border:1px solid #CBD5E1;border-radius:10px;font-size:13px;font-weight:750}.speed-wrap select{border:0;background:transparent;color:var(--blue-d);font:inherit;outline:none}.timeline{position:relative;margin-top:15px;padding-top:8px}.seek-bar{display:block;width:100%;margin:0;accent-color:var(--blue);cursor:pointer}.chapter-marks{position:absolute;left:7px;right:7px;top:13px;height:8px;pointer-events:none}.chapter-marks i{position:absolute;width:3px;height:11px;border-radius:3px;background:#F59E0B;transform:translateX(-1px)}.time-row{display:flex;justify-content:space-between;margin-top:3px;color:var(--mute);font-size:12px;font-variant-numeric:tabular-nums}.chapter-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:14px}.chapter-btn{display:flex;align-items:center;gap:8px;border:1px solid #CBD5E1;border-radius:9px;background:#fff;color:var(--ink);padding:9px 10px;text-align:left;font:750 12px/1.25 inherit;cursor:pointer}.chapter-btn time{flex:0 0 auto;color:var(--blue-d);font-family:'JetBrains Mono',monospace}.chapter-btn.active{border-color:#93C5FD;background:#EFF6FF;color:var(--blue-d)}.audio-note{margin:12px 0 0;color:var(--mute);font-size:12px;text-align:center}@media(max-width:560px){.chapter-grid{grid-template-columns:1fr}}
+
+.fig.shot{display:block;padding:12px;text-align:center}.shot img{display:block;max-width:100%;max-height:360px;width:auto;height:auto;margin:auto;object-fit:contain}.shot a{display:block}.shot a:focus-visible{outline:3px solid #2563eb;outline-offset:3px}.fig svg{max-width:100%;height:auto}.card.active .draw{stroke-dasharray:var(--len,240);stroke-dashoffset:var(--len,240);animation:drawline .9s ease-out forwards;animation-delay:var(--d,0s)}
+@media(prefers-reduced-motion:reduce){.card.active .draw{animation:none;stroke-dashoffset:0}.card.active [class*="a-"]{animation:none}.card.active .a-swapout{display:none}.card.active .a-swapin{opacity:1}}
+
+.summary-list{margin:0 0 16px;border-top:2px solid #315ea8;background:#fff}.summary-row{display:grid;grid-template-columns:minmax(100px,29%) 1fr;gap:12px;padding:12px 10px;border-bottom:1px solid #e2e8f0;line-height:1.5;font-size:15px}.summary-row strong{color:#164287}.summary-row span{min-width:0;color:#1f2937}.concept svg{display:block;width:100%;height:auto}.card.active .concept .step{animation:step-in .45s ease-out both;animation-delay:var(--d)}@keyframes step-in{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}@media(max-width:400px){.summary-row{grid-template-columns:95px 1fr;gap:8px;font-size:14px}}@media(prefers-reduced-motion:reduce){.card.active .concept .step{animation:none}}
+
+/* 학습 카드 주변 장식: 본문과 조작 영역을 가리지 않도록 배치 */
+.ambient-stickers{position:fixed;inset:48px 0 58px;z-index:0;pointer-events:none;overflow:hidden;}
+.ambient-stickers i,.card-inner::before,.card-inner::after{background-image:url('assets/review-stickers.png');background-repeat:no-repeat;background-size:200% 200%;pointer-events:none;}
+.ambient-stickers i{position:absolute;width:clamp(82px,10vw,135px);aspect-ratio:1;filter:drop-shadow(0 10px 12px rgba(78,82,110,.10));}
+.ambient-stickers .laptop{left:2%;top:8%;background-position:0 0;}
+.ambient-stickers .book{right:2%;top:12%;background-position:100% 0;}
+.ambient-stickers .list{left:3%;bottom:9%;background-position:0 100%;}
+.ambient-stickers .star{right:3%;bottom:8%;background-position:100% 100%;}
+.deck{position:relative;z-index:1;}
+@media(max-width:900px){
+  .ambient-stickers{display:none;}
+  .card-inner{position:relative;padding-top:72px;}
+  .card-inner::before,.card-inner::after{content:"";position:absolute;top:0;width:68px;height:68px;}
+  .card-inner::before{right:73px;background-position:0 0;}
+  .card-inner::after{right:0;background-position:100% 0;}
+  .card:nth-of-type(4n+2) .card-inner::before,.card:nth-of-type(4n+3) .card-inner::before{background-position:0 100%;}
+  .card:nth-of-type(4n+2) .card-inner::after,.card:nth-of-type(4n+3) .card-inner::after{background-position:100% 100%;}
+}
+
+/* 세로 스크롤 */
+html,body{height:auto;overflow:visible;}
+body{display:block;}
+.topbar{position:sticky;top:0;z-index:30;}
+.progress{position:fixed;top:0;left:0;right:0;z-index:40;height:3px;}
+.deck{display:block;overflow:visible;scroll-snap-type:none;scroll-behavior:auto;}
+.card{width:auto;overflow:visible;scroll-snap-align:none;scroll-snap-stop:normal;padding:36px 18px 40px 18px;}
+.card + .card{border-top:10px solid #E9EDF4;}
+.nav{display:none !important;}
+/* 학습 카드 주변 장식: 본문과 조작 영역을 가리지 않도록 배치 */
+.ambient-stickers{position:fixed;inset:48px 0 0;z-index:0;pointer-events:none;overflow:hidden;}
+.ambient-stickers i,.card-inner::before,.card-inner::after{background-image:url('assets/review-stickers.png');background-repeat:no-repeat;background-size:200% 200%;pointer-events:none;}
+.ambient-stickers i{position:absolute;width:clamp(82px,10vw,135px);aspect-ratio:1;filter:drop-shadow(0 10px 12px rgba(78,82,110,.10));}
+.ambient-stickers .laptop{left:2%;top:8%;background-position:0 0;}
+.ambient-stickers .book{right:2%;top:12%;background-position:100% 0;}
+.ambient-stickers .list{left:3%;bottom:9%;background-position:0 100%;}
+.ambient-stickers .star{right:3%;bottom:8%;background-position:100% 100%;}
+.deck{position:relative;z-index:1;}
+@media(max-width:900px){
+  .ambient-stickers{display:none;}
+  .card-inner{position:relative;padding-top:72px;}
+  .card-inner::before,.card-inner::after{content:"";position:absolute;top:0;width:68px;height:68px;}
+  .card-inner::before{right:73px;background-position:0 0;}
+  .card-inner::after{right:0;background-position:100% 0;}
+  .card:nth-of-type(4n+2) .card-inner::before,.card:nth-of-type(4n+3) .card-inner::before{background-position:0 100%;}
+  .card:nth-of-type(4n+2) .card-inner::after,.card:nth-of-type(4n+3) .card-inner::after{background-position:100% 100%;}
+}
+body{background:
+    radial-gradient(ellipse at 12% 58%, #d7f4e7 0%, transparent 60%),
+    radial-gradient(ellipse at 88% 12%, #e5d8f7 0%, transparent 62%),
+    linear-gradient(150deg, #f8faf9 0%, #edf7f5 70%, #f5f7fb 100%);
+  background-attachment:fixed;}
+.card + .card{border-top:1px solid rgba(37,99,235,.14);}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="t">컴활2급 엑셀 · 6차시</span>
+  <span class="d">2026.12.17 (목)</span>
+</div>
+<div class="progress"><i id="bar"></i></div>
+
+<div class="ambient-stickers" aria-hidden="true"><i class="laptop"></i><i class="book"></i><i class="list"></i><i class="star"></i></div>
+
+<div class="deck" id="deck">
+
+<section class="card"><div class="card-inner">
+  <span class="kicker">6차시 복습자료</span>
+  <h1>ROUND·수학 함수,<br>찾기·텍스트 함수</h1>
+  <p class="lead">어제 조건 함수와 데이터베이스 함수를 복습 문제로 다시 풀고, ROUND 계열, INT·MOD, VLOOKUP·HLOOKUP, LEFT·MID·RIGHT, 텍스트 함수, CHOOSE·SWITCH 를 배웠습니다. 5차시 퀴즈에서 많이 틀린 한 문항은 맨 앞에서 다시 확인합니다.</p>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>복습 문제</b> — SUMIF·COUNTIF 인수, 혼합 참조, DCOUNT, 문자 붙이기</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>ROUND 계열</b> — 자릿수, 부가세·할인 계산, 중첩</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>수학 함수</b> — INT, MOD, TRUNC, POWER, ABS</span></div>
+    <div class="row"><span class="n">4</span><span class="b"><b>찾기 함수</b> — VLOOKUP, HLOOKUP, LEFT·MID·RIGHT 와 중첩</span></div>
+    <div class="row"><span class="n">5</span><span class="b"><b>텍스트·선택 함수</b> — LEN, TRIM, FIND, CHOOSE, SWITCH</span></div>
+  </div>
+  <p class="mute">위에서 아래로 내려가며 보세요. 맨 아래에 미니 퀴즈 10문제가 있습니다.</p>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">5차시 다시 확인</span>
+  <h2>데이터베이스 함수의 범위</h2>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>데이터베이스</b> — 필드명부터 마지막 레코드까지 전체 표를 지정하는 습관 · 계산할 열만 고르지 않음</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>조건 목록</b> — 함수 입력 전에 먼저 작성 · 필드명 포함</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>고급 필터도 같음</b> — 목록 범위는 필드명부터 마지막 레코드까지 전체 표</span></div>
+    <div class="row"><span class="n">4</span><span class="b"><b>조건 필드 포함</b> — 조건에 쓰는 필드가 범위 안에 있어야 검사 가능</span></div>
+  </div>
+  <div class="callout note"><b>5차시 퀴즈 정답률 낮았던 문항</b>도서명만 추출해도 목록 범위는 표 전체입니다.</div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">복습 문제</span>
+  <h2>SUMIF·COUNTIF 인수 개수</h2>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>SUMIF 인수 3개</b> — 조건 범위 · 조건 · 합계 범위</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>인수 2개로도 가능</b> — 조건 범위와 합계 범위가 같을 때 합계 범위 생략</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>예</b> — <code>=SUMIF($F$5:$F$34,"&gt;=500000")</code> · 같은 범위를 한 번 더 써도 결과 같음</span></div>
+    <div class="row"><span class="n">4</span><span class="b"><b>COUNTIF</b> — 인수 2개 · 합계 범위가 없음</span></div>
+    <div class="row"><span class="n">5</span><span class="b"><b>자주 하는 실수</b> — SUMIF 에 익숙해져 COUNTIF 에도 3개 입력</span></div>
+  </div>
+  <div class="callout warn"><b>채우기 전 확인</b>범위는 <kbd>F4</kbd> 로 절대 참조 · 채우라고 했는데 한 칸만 쓰면 그 문항 전체가 틀림</div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">복습 문제</span>
+  <h2>광고주 × 매체 합계표</h2>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>함수</b> — SUMIFS · 합계 범위가 맨 앞</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>광고주(왼쪽)</b> — 열 고정 <code>$B6</code></span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>매체(위쪽)</b> — 행 고정 <code>C$5</code></span></div>
+    <div class="row"><span class="n">4</span><span class="b"><b>한 칸만 쓰고</b> — 오른쪽 한 번, 아래쪽 한 번 채움</span></div>
+    <div class="row"><span class="n">5</span><span class="b"><b>F4 순서</b> — 절대 → 행 고정 → 열 고정 → 상대 · 필기에 나옴</span></div>
+  </div>
+  <div class="callout note"><b>오류가 나면</b>오류 셀에서 <kbd>F2</kbd> › $ 가 빠진 곳 확인 · 하나만 빠져도 찾기 어려움</div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">복습 문제</span>
+  <h2>DCOUNT 와 조건 목록</h2>
+  <table class="wrapfirst">
+    <tr><th>지역</th><th>집행 금액</th></tr>
+    <tr><td>서울</td><td></td></tr>
+    <tr><td></td><td>&gt;=800000</td></tr>
+  </table>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>조건</b> — 서울이거나 80만원 이상 · «이거나» = 다른 줄</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>DCOUNT 의 필드</b> — 지정한 필드에서 숫자가 있는 셀만 셈 · 집행 금액, 집행일(날짜도 숫자)처럼 모든 레코드에 숫자가 있는 열을 고름</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>함수 이름</b> — COUNT 가 아니라 문제에서 준 DCOUNT</span></div>
+    <div class="row"><span class="n">4</span><span class="b"><b>가장 많이 틀리는 곳</b> — 조건 목록 칸 개수</span></div>
+  </div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">복습 문제</span>
+  <h2>결과 뒤에 글자 붙이기</h2>
+  <table class="wrapfirst">
+    <tr><th>수식</th><th>결과</th></tr>
+    <tr><td><code>=DCOUNT(…)&amp;"건"</code> (DCOUNT 결과 30)</td><td>30건</td></tr>
+    <tr><td><code>=C5&amp;"주 "&amp;D5&amp;"일"</code> (C5=6, D5=3)</td><td>6주 3일</td></tr>
+  </table>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>&amp; 연산자</b> — 셀과 글자를 이어 붙임 · 글자는 큰따옴표</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>표시 형식과 다름</b> — 함수 결과에 글자를 이어 붙인 값</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>문제 끝까지</b> — 풀고 나서 «건», «명», «원» 을 붙이라는 지시가 있는지 다시 읽기</span></div>
+  </div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">ROUND 계열</span>
+  <h2>ROUND 의 자릿수</h2>
+<figure class="fig concept"><svg viewBox="0 0 560 112" role="img" aria-label="자릿수 양수·0·음수의 의미" xmlns="http://www.w3.org/2000/svg"><text x="12" y="20" font-size="13" font-weight="700" fill="#1D4ED8">ROUND(숫자, 자릿수)</text><g class="step" style="--d:0.0s"><rect x="12.0" y="34" width="170.7" height="60" rx="9" fill="#DBEAFE" stroke="#94A3B8"/><text x="97.3" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#1E3A5F">양수</text><text x="97.3" y="79" text-anchor="middle" font-size="11" fill="#334155">소수점 아래 자리</text></g><g class="step" style="--d:0.2s"><rect x="194.7" y="34" width="170.7" height="60" rx="9" fill="#FEF9C3" stroke="#94A3B8"/><text x="280.0" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#1E3A5F">0</text><text x="280.0" y="79" text-anchor="middle" font-size="11" fill="#334155">정수로</text></g><g class="step" style="--d:0.4s"><rect x="377.3" y="34" width="170.7" height="60" rx="9" fill="#DBEAFE" stroke="#94A3B8"/><text x="462.7" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#1E3A5F">음수</text><text x="462.7" y="79" text-anchor="middle" font-size="11" fill="#334155">정수 쪽 자리</text></g></svg><figcaption>자릿수 양수·0·음수의 의미</figcaption></figure>
+  <table class="wrapfirst">
+    <tr><th>수식 (123.456)</th><th>결과</th></tr>
+    <tr><td><code>=ROUND(123.456,2)</code></td><td>123.46</td></tr>
+    <tr><td><code>=ROUND(123.456,0)</code></td><td>123</td></tr>
+    <tr><td><code>=ROUND(123.456,-1)</code></td><td>120</td></tr>
+    <tr><td><code>=ROUND(123.456,-2)</code></td><td>100</td></tr>
+  </table>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>인수 2개</b> — 숫자 · 자릿수</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>양수</b> — 소수점 아래 몇째 자리까지 나타내는지</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>음수</b> — -1 은 십의 자리까지, -2 는 백의 자리까지 (일·십의 자리가 0 으로 바뀜)</span></div>
+  </div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">ROUND 계열</span>
+  <h2>문제 문구를 자릿수로 바꾸기</h2>
+  <table class="wrapfirst">
+    <tr><th>문구</th><th>자릿수</th></tr>
+    <tr><td>소수점 셋째 자리에서 반올림하여 둘째 자리까지</td><td><b>2</b></td></tr>
+    <tr><td>소수점 첫째 자리에서 반올림하여 정수로</td><td><b>0</b></td></tr>
+    <tr><td>일의 자리에서 반올림하여 십의 자리까지</td><td><b>-1</b></td></tr>
+    <tr><td>십의 자리에서 반올림하여 백의 자리까지</td><td><b>-2</b></td></tr>
+    <tr><td>백의 자리에서 올림하여 천의 자리까지</td><td><b>-3</b></td></tr>
+  </table>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>기준</b> — 결과를 보고 정함 · 일의·십의 자리를 0 으로 만들면 -2, 일의 자리만이면 -1</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>자릿수 고르기가 헷갈릴 때</b> — 결과가 어디까지 나오는지 먼저 그림으로 그림</span></div>
+  </div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">ROUND 계열</span>
+  <h2>ROUNDUP · ROUNDDOWN</h2>
+  <table class="wrapfirst">
+    <tr><th>함수</th><th>하는 일</th></tr>
+    <tr><td><code>ROUND</code></td><td>반올림</td></tr>
+    <tr><td><code>ROUNDUP</code></td><td>올림</td></tr>
+    <tr><td><code>ROUNDDOWN</code></td><td>버림</td></tr>
+  </table>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>인수</b> — 세 함수 모두 숫자, 자릿수</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>올림·버림 방향</b> — 올림은 0 에서 멀어지는 쪽, 버림은 0 에 가까워지는 쪽</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>문제에서</b> — 함수 이름을 주지 않고 «반올림 / 올림 / 버림» 만 제시하는 경우가 많음</span></div>
+    <div class="row"><span class="n">4</span><span class="b"><b>중첩</b> — AVERAGE·DAVERAGE 의 결과를 ROUND 의 첫 인수에 넣음</span></div>
+    <div class="row"><span class="n">5</span><span class="b"><b>기준값 셀</b> — 채우기 전에 <kbd>F4</kbd> 로 절대 참조</span></div>
+  </div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">ROUND 계열</span>
+  <h2>부가세와 청구액 계산</h2>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>부가세</b> — <code>=ROUND(공급가액*10%,0)</code> · 0.1 로 써도 됨</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>대행 할인</b> — 공급가액 × 3% 후 100원 미만 버림 → <code>ROUNDDOWN(…,-2)</code></span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>청구액</b> — 공급가액 + 부가세 − 할인 · 일의 자리 버림(십 원 단위로) → <code>ROUNDDOWN(…,-1)</code></span></div>
+    <div class="row"><span class="n">4</span><span class="b"><b>풀이 순서</b> — 할 수 있는 것부터 한 칸씩 · 한꺼번에 쓰지 않음</span></div>
+  </div>
+  <div class="callout note"><b>표시 형식과 다름</b>쉼표 서식으로 소수점이 안 보여도 값에는 남아 있어서 함수로 처리합니다.</div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">수학 함수</span>
+  <h2>INT 와 MOD: 몫과 나머지</h2>
+  <table class="wrapfirst">
+    <tr><th>수식</th><th>결과</th></tr>
+    <tr><td><code>=INT(45/7)</code></td><td>6 (몫)</td></tr>
+    <tr><td><code>=MOD(45,7)</code></td><td>3 (나머지)</td></tr>
+  </table>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>INT</b> — 소수를 정수로 · 인수 숫자 1개</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>MOD</b> — <code>MOD(숫자, 나누는 수)</code> · 나머지</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>기간 표시</b> — <code>=INT(기간/7)&amp;"주 "&amp;MOD(기간,7)&amp;"일"</code> → 6주 3일</span></div>
+    <div class="row"><span class="n">4</span><span class="b"><b>예</b> — 사과 123개를 20개씩 상자에 담으면 6상자, 3개 남음</span></div>
+  </div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">수학 함수</span>
+  <h2>MOD 로 그룹 나누기</h2>
+  <table class="wrapfirst">
+    <tr><th>나누는 경우</th><th>MOD 의 두 번째 인수</th><th>나머지 범위</th></tr>
+    <tr><td>홀수·짝수</td><td><b>2</b></td><td>0, 1</td></tr>
+    <tr><td>요일제 5개 그룹</td><td><b>5</b></td><td>0~4</td></tr>
+    <tr><td>3개 모둠</td><td><b>3</b></td><td>0~2</td></tr>
+  </table>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>규칙</b> — 그룹 개수가 나누는 수</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>자주 하는 활용</b> — 주민번호 뒷자리 첫 숫자의 홀짝으로 성별, 끝자리 요일제</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>다른 함수와 함께</b> — IF, LEFT, MID 와 묶여 나옴</span></div>
+  </div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">수학 함수</span>
+  <h2>INT · TRUNC · POWER · ABS</h2>
+  <table class="wrapfirst">
+    <tr><th>수식</th><th>결과</th></tr>
+    <tr><td><code>=INT(3.98)</code> · <code>=TRUNC(3.98)</code></td><td>3 · 3</td></tr>
+    <tr><td><code>=INT(-3.98)</code></td><td><b>-4</b> (더 작은 정수)</td></tr>
+    <tr><td><code>=TRUNC(-3.98)</code></td><td><b>-3</b> (소수만 버림)</td></tr>
+    <tr><td><code>=POWER(5,3)</code> · <code>=5^3</code></td><td>125</td></tr>
+    <tr><td><code>=ABS(-50000)</code></td><td>50000</td></tr>
+  </table>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>같은 경우</b> — 양수 · 음의 정수 &nbsp;<b>다른 경우</b> — 소수가 있는 음수</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>TRUNC</b> — 자릿수 생략하면 정수</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>필기</b> — 이 다섯 함수를 묶어 «결과가 올바르지 않은 것» 으로 출제</span></div>
+  </div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">찾기 함수</span>
+  <h2>VLOOKUP · HLOOKUP 의 인수 4개</h2>
+<figure class="fig concept"><svg viewBox="0 0 560 112" role="img" aria-label="검색값을 기준표에서 찾아 값을 가져옴" xmlns="http://www.w3.org/2000/svg"><text x="12" y="20" font-size="13" font-weight="700" fill="#1D4ED8">VLOOKUP(검색값, 기준표, 열 번호, 옵션)</text><g class="step" style="--d:0.0s"><rect x="12.0" y="34" width="125.0" height="60" rx="9" fill="#DBEAFE" stroke="#94A3B8"/><text x="74.5" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#1E3A5F">검색값</text><text x="74.5" y="79" text-anchor="middle" font-size="11" fill="#334155">찾을 값 1개</text></g><g class="step" style="--d:0.2s"><rect x="149.0" y="34" width="125.0" height="60" rx="9" fill="#ECFDF5" stroke="#94A3B8"/><text x="211.5" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#1E3A5F">기준표</text><text x="211.5" y="79" text-anchor="middle" font-size="11" fill="#334155">표 범위</text></g><g class="step" style="--d:0.4s"><rect x="286.0" y="34" width="125.0" height="60" rx="9" fill="#DBEAFE" stroke="#94A3B8"/><text x="348.5" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#1E3A5F">열 번호</text><text x="348.5" y="79" text-anchor="middle" font-size="11" fill="#334155">가져올 열</text></g><g class="step" style="--d:0.6s"><rect x="423.0" y="34" width="125.0" height="60" rx="9" fill="#FEF9C3" stroke="#94A3B8"/><text x="485.5" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#1E3A5F">옵션</text><text x="485.5" y="79" text-anchor="middle" font-size="11" fill="#334155">TRUE · FALSE</text></g></svg><figcaption>검색값을 기준표에서 찾아 값을 가져옴</figcaption></figure>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>검색값</b> — 찾을 값 하나(셀 하나) · 수업에서는 범위를 넣지 않음</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>기준표</b> — FALSE 에서는 필드명을 넣어도 되고 빼도 됨 · TRUE 에서는 제목을 빼고 첫 열(행)을 오름차순으로</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>열 번호</b> — 기준표 첫 열부터 센 번호</span></div>
+    <div class="row"><span class="n">4</span><span class="b"><b>HLOOKUP</b> — 가로 표 · 열 번호 대신 행 번호</span></div>
+  </div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">찾기 함수</span>
+  <h2>마지막 인수: TRUE · FALSE</h2>
+  <table class="wrapfirst">
+    <tr><th>찾는 값</th><th>마지막 인수</th></tr>
+    <tr><td>문자 (매체 코드, 이름)</td><td><b>FALSE</b> · 정확히 일치</td></tr>
+    <tr><td>숫자 범위 (점수 구간, 클릭률)</td><td><b>TRUE</b> · 유사 일치</td></tr>
+    <tr><td>숫자지만 코드로 쓰임 (등급 번호)</td><td><b>FALSE</b></td></tr>
+  </table>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>생략하면</b> — TRUE(유사 일치)와 같음</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>생략 가능</b> — 인수와 앞의 쉼표를 함께 지움</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>유사 일치</b> — 기준표 첫 열(첫 행)이 오름차순일 때</span></div>
+    <div class="row"><span class="n">4</span><span class="b"><b>문자 코드를 찾을 때 생략하면</b> — 못 찾거나 틀린 값이 나올 수 있음 · 정확한 조회는 FALSE</span></div>
+  </div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">찾기 함수</span>
+  <h2>VLOOKUP 을 채울 때</h2>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>기준표</b> — <kbd>F4</kbd> 로 절대 참조 · 아니면 아래 행에서 범위가 밀려 #N/A 나 틀린 값</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>검색값은 첫 열과 비교</b> — 기준표 맨 왼쪽 열 값을 찾음</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>열 번호</b> — 선택한 기준표의 왼쪽 열부터 센 번호 (예: 코드·…·매체명·단가 4열 표에서 코드로 찾으면 매체명 3, 단가 4)</span></div>
+    <div class="row"><span class="n">4</span><span class="b"><b>매체명으로 단가를 찾을 때</b> — 기준표를 매체명 열부터 선택 · 단가는 2</span></div>
+    <div class="row"><span class="n">5</span><span class="b"><b>오류가 나면</b> — 오류 셀에서 <kbd>F2</kbd> › 범위·$ · 마지막 인수 확인</span></div>
+  </div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">찾기 함수</span>
+  <h2>HLOOKUP: 가로 표에서 찾기</h2>
+  <table class="wrapfirst">
+    <tr><th>클릭률 하한</th><th>0</th><th>1</th><th>2</th><th>3</th></tr>
+    <tr><td>등급</td><td>D</td><td>C</td><td>B</td><td>A</td></tr>
+  </table>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>수식</b> — <code>=HLOOKUP(1.3,기준표,2,TRUE)</code> → C · 기준표는 클릭률·등급 두 행</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>검색값</b> — 첫 행과 비교 · 같은 값이 없으면 검색값 이하 중 가장 큰 값의 구간 · 최솟값보다 작으면 #N/A</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>행 번호</b> — 등급이 두 번째 행이므로 2</span></div>
+    <div class="row"><span class="n">4</span><span class="b"><b>채우기</b> — 하나만 계산하면 기준표 절대 참조 생략 가능</span></div>
+  </div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">텍스트 함수</span>
+  <h2>LEFT · MID · RIGHT</h2>
+  <table class="wrapfirst">
+    <tr><th>IG-2026-0412</th><th>수식</th><th>결과</th></tr>
+    <tr><td>왼쪽 두 글자</td><td><code>=LEFT(A5,2)</code></td><td>IG</td></tr>
+    <tr><td>연도 (4번째부터 4개)</td><td><code>=MID(A5,4,4)</code></td><td>2026</td></tr>
+    <tr><td>오른쪽 네 글자</td><td><code>=RIGHT(A5,4)</code></td><td>0412</td></tr>
+  </table>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>LEFT · RIGHT</b> — 텍스트 · 글자 수</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>MID</b> — 텍스트 · <b>시작 위치</b> · 글자 수</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>시작 위치 3</b> — 하이픈부터 가져옴 · 필기에서 시작 위치를 빼먹는 실수</span></div>
+  </div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">텍스트 함수</span>
+  <h2>VLOOKUP 안에 텍스트 함수 넣기</h2>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>상황</b> — 주문서 코드는 <code>M-IG</code>, 기준표 코드는 <code>IG</code> 라서 그대로는 못 찾음</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>중첩 위치</b> — 검색값 자리에 <code>RIGHT(코드,2)</code></span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>수식</b> — <code>=VLOOKUP(RIGHT(B5,2),$H$5:$K$9,2,FALSE)</code></span></div>
+    <div class="row"><span class="n">4</span><span class="b"><b>괄호</b> — 함수마다 색이 다름 · 시작과 끝의 색 맞추기</span></div>
+    <div class="row"><span class="n">5</span><span class="b"><b>풀이 순서</b> — 먼저 RIGHT 만 구해 보고 VLOOKUP 에 넣기</span></div>
+  </div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">텍스트 함수</span>
+  <h2>LEN 과 TRIM</h2>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>LEN</b> — 글자 수 · 하이픈도 한 글자 · 눈에 안 보이는 공백도 셈</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>증상</b> — 글자 수가 4 여야 하는데 5, 6 → 공백이 섞임 · VLOOKUP 이 못 찾음</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>TRIM</b> — 앞뒤 공백 제거(단어 사이 연속 공백은 하나로) · <code>=VLOOKUP(TRIM(A14),표,2,FALSE)</code></span></div>
+    <div class="row"><span class="n">4</span><span class="b"><b>출제</b> — 수업에서 실기에는 많이 나오지 않는다고 했음</span></div>
+  </div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">텍스트 함수</span>
+  <h2>FIND 로 위치 찾기</h2>
+  <table class="wrapfirst">
+    <tr><th>abc123@mail.com</th><th>수식</th><th>결과</th></tr>
+    <tr><td>@ 의 위치</td><td><code>=FIND("@",A1)</code></td><td>7</td></tr>
+    <tr><td>아이디만 추출</td><td><code>=LEFT(A1,FIND("@",A1)-1)</code></td><td>abc123</td></tr>
+  </table>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>FIND</b> — 찾을 문자 · 텍스트 · (시작 위치 생략)</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>-1</b> — 위치까지 가져오면 @ 도 포함되므로</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>다음 시간</b> — SEARCH 는 내일</span></div>
+  </div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">선택 함수</span>
+  <h2>CHOOSE</h2>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>형식</b> — <code>CHOOSE(인덱스, 값1, 값2, 값3…)</code></span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>인덱스</b> — 숫자(또는 숫자가 나오는 셀·수식) · 1 이면 값1, 2 이면 값2</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>MOD 와 함께</b> — MOD 결과는 0 부터 시작 → <code>MOD(…)+1</code></span></div>
+    <div class="row"><span class="n">4</span><span class="b"><b>값 칸</b> — 대화 상자(<kbd>fx</kbd>)에서 셀을 선택하면 글자를 직접 적지 않아도 됨</span></div>
+    <div class="row"><span class="n">5</span><span class="b"><b>셀 값을 쓰면</b> — 채울 때 <kbd>F4</kbd> 로 절대 참조 · 아래로 가야 하는 등급 번호는 고정하지 않음</span></div>
+  </div>
+  <div class="callout note"><b>VLOOKUP 과 비교</b>등급 번호로 등급명을 찾는 문제는 VLOOKUP 도 CHOOSE 도 가능합니다.</div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">선택 함수</span>
+  <h2>SWITCH</h2>
+  <table class="wrapfirst">
+    <tr><th>코드</th><th>결과</th></tr>
+    <tr><td>IG</td><td>인스타</td></tr>
+    <tr><td>YT</td><td>유튜브</td></tr>
+    <tr><td>그 외</td><td>기타</td></tr>
+  </table>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>형식</b> — <code>SWITCH(식, 값1, 결과1, 값2, 결과2, …, 기본값)</code></span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>CHOOSE 와 차이</b> — 첫 인수에 문자도 가능</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>기본값</b> — 어느 값과도 맞지 않을 때 · 짝 없이 맨 끝에 하나</span></div>
+    <div class="row"><span class="n">4</span><span class="b"><b>버전</b> — 엑셀 2019 이상 · 수업에서 출제된 적 없다고 했음</span></div>
+  </div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">실기 적용</span>
+  <h2>오늘 푼 문제 정리</h2>
+  <table class="wrapfirst">
+    <tr><th>요구</th><th>함수</th></tr>
+    <tr><td>서울 광고주의 입금액 평균을 백 단위로 반올림</td><td><code>ROUND(DAVERAGE(…),-2)</code></td></tr>
+    <tr><td>입금액 100만원 이상인 건수</td><td><code>COUNTIF(범위,"&gt;=1000000")</code></td></tr>
+    <tr><td>지역이 경기인 광고주의 입금액 합계</td><td><code>SUMIF(지역,"경기",입금액)</code></td></tr>
+    <tr><td>점수로 등급 구하기 (가로 표)</td><td><code>HLOOKUP</code> · 유사 일치</td></tr>
+    <tr><td>캠페인 코드에서 연도 네 자리</td><td><code>MID(코드,4,4)</code></td></tr>
+  </table>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>문제가 길면</b> — 끊어서 한 단계씩 · 함수가 둘이면 안쪽부터</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>중첩 위치</b> — ROUND 의 숫자 자리에 DAVERAGE</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>쉼표 위치</b> — 중첩 후 자릿수 앞 쉼표 빼먹지 않기</span></div>
+  </div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker ">오늘의 함정</span>
+  <h2>자주 틀리는 부분</h2>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><span class="trap-x">✕ DSUM·DAVERAGE 의 데이터베이스에 계산할 열만 지정함</span><span class="trap-o">○ 필드명을 포함한 전체 표를 지정합니다.</span></span></div>
+    <div class="row"><span class="n">2</span><span class="b"><span class="trap-x">✕ COUNTIF 에 합계 범위까지 인수 3개를 넣음</span><span class="trap-o">○ COUNTIF 는 인수 2개입니다.</span></span></div>
+    <div class="row"><span class="n">3</span><span class="b"><span class="trap-x">✕ DCOUNT 의 필드에 문자만 있는 열을 지정함</span><span class="trap-o">○ 숫자만 세므로 결과가 0 입니다. 숫자·날짜가 입력된 열을 지정합니다.</span></span></div>
+    <div class="row"><span class="n">4</span><span class="b"><span class="trap-x">✕ 함수 결과 뒤에 «건» 을 이어 붙이라는 문제를 표시 형식으로 처리함</span><span class="trap-o">○ <code>&amp;"건"</code> 으로 이어 붙이고, 풀이 뒤 문제를 다시 읽습니다.</span></span></div>
+    <div class="row"><span class="n">5</span><span class="b"><span class="trap-x">✕ ROUND 의 자릿수를 «몇째 자리에서» 의 숫자 그대로 적음</span><span class="trap-o">○ 결과에서 어디까지 나타내는지로 정합니다.</span></span></div>
+    <div class="row"><span class="n">6</span><span class="b"><span class="trap-x">✕ ROUND 의 기준값 셀을 상대 참조로 채움</span><span class="trap-o">○ 기준이 되는 셀은 <kbd>F4</kbd> 로 절대 참조합니다.</span></span></div>
+    <div class="row"><span class="n">7</span><span class="b"><span class="trap-x">✕ 100원 미만 버림에 ROUNDDOWN(…,-1) 을 씀</span><span class="trap-o">○ 100의 자리 미만 버림은 <code>-2</code>, 1의 자리 버림은 <code>-1</code> 입니다.</span></span></div>
+    <div class="row"><span class="n">8</span><span class="b"><span class="trap-x">✕ 소수가 있는 음수에서 INT 와 TRUNC 가 같다고 생각함</span><span class="trap-o">○ INT(-3.98)=-4, TRUNC(-3.98)=-3 입니다.</span></span></div>
+    <div class="row"><span class="n">9</span><span class="b"><span class="trap-x">✕ VLOOKUP 의 검색값에 범위를 넣음</span><span class="trap-o">○ 한 행씩 채우는 풀이에서는 검색값으로 해당 행의 셀 하나를 지정합니다.</span></span></div>
+    <div class="row"><span class="n">10</span><span class="b"><span class="trap-x">✕ 문자 코드를 찾으면서 마지막 인수를 생략함</span><span class="trap-o">○ 문자는 <code>FALSE</code> 로 정확히 일치시킵니다.</span></span></div>
+    <div class="row"><span class="n">11</span><span class="b"><span class="trap-x">✕ 매체명으로 단가를 찾는데 기준표를 코드 열부터 선택함</span><span class="trap-o">○ 검색값이 들어 있는 열이 기준표 첫 열이어야 합니다.</span></span></div>
+    <div class="row"><span class="n">12</span><span class="b"><span class="trap-x">✕ FIND 결과를 그대로 LEFT 에 넣어 @ 까지 가져옴</span><span class="trap-o">○ <code>FIND(…)-1</code> 로 한 글자 줄입니다.</span></span></div>
+  </div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker">미니 퀴즈</span>
+  <h2>6차시 복습 퀴즈</h2><figure class="fig concept"><svg viewBox="0 0 560 112" role="img" aria-label="퀴즈 진행" xmlns="http://www.w3.org/2000/svg"><text x="12" y="20" font-size="13" font-weight="700" fill="#1D4ED8">퀴즈 진행</text><g class="step" style="--d:0.0s"><rect x="12.0" y="34" width="170.7" height="60" rx="9" fill="#DBEAFE" stroke="#94A3B8"/><text x="97.3" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#1E3A5F">이름 입력</text><text x="97.3" y="79" text-anchor="middle" font-size="11" fill="#334155">본인 이름</text></g><g class="step" style="--d:0.2s"><rect x="194.7" y="34" width="170.7" height="60" rx="9" fill="#ECFDF5" stroke="#94A3B8"/><text x="280.0" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#1E3A5F">문제 풀이</text><text x="280.0" y="79" text-anchor="middle" font-size="11" fill="#334155">10문제</text></g><g class="step" style="--d:0.4s"><rect x="377.3" y="34" width="170.7" height="60" rx="9" fill="#DBEAFE" stroke="#94A3B8"/><text x="462.7" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#1E3A5F">채점</text><text x="462.7" y="79" text-anchor="middle" font-size="11" fill="#334155">결과 확인</text></g></svg><figcaption>이름 입력 후 문제를 풀고 채점합니다.</figcaption></figure>
+  <p class="lead">10문제가 한 화면에 나옵니다. 위에서부터 고르고 맨 아래에서 채점하세요.</p>
+  <div class="gate" id="nameGate">
+    <p style="margin:0;font-size:15px;">이름을 입력하면 시작합니다.</p>
+    <input type="text" id="studentName" placeholder="이름 (띄어쓰기 없이)" autocomplete="off">
+    <br><button class="btn" onclick="startQuiz()">퀴즈 시작하기</button>
+    <p class="mute" style="margin:14px 0 0;">채점 결과는 선생님께 전달되어 복습 확인에 쓰입니다.</p>
+  </div>
+</div></section>
+
+<div id="quizBody" style="display:none">
+<section class="card"><div class="card-inner" id="quiz">
+  <span class="kicker">미니 퀴즈 · 10문제</span>
+  <h2>복습 퀴즈 10문제</h2><figure class="fig concept"><svg viewBox="0 0 560 112" role="img" aria-label="풀이 순서" xmlns="http://www.w3.org/2000/svg"><text x="12" y="20" font-size="13" font-weight="700" fill="#1D4ED8">풀이 순서</text><g class="step" style="--d:0.0s"><rect x="12.0" y="34" width="170.7" height="60" rx="9" fill="#DBEAFE" stroke="#94A3B8"/><text x="97.3" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#1E3A5F">선택</text><text x="97.3" y="79" text-anchor="middle" font-size="11" fill="#334155">각 문제의 답</text></g><g class="step" style="--d:0.2s"><rect x="194.7" y="34" width="170.7" height="60" rx="9" fill="#ECFDF5" stroke="#94A3B8"/><text x="280.0" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#1E3A5F">채점</text><text x="280.0" y="79" text-anchor="middle" font-size="11" fill="#334155">맨 아래 버튼</text></g><g class="step" style="--d:0.4s"><rect x="377.3" y="34" width="170.7" height="60" rx="9" fill="#DBEAFE" stroke="#94A3B8"/><text x="462.7" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#1E3A5F">복습</text><text x="462.7" y="79" text-anchor="middle" font-size="11" fill="#334155">틀린 문제 확인</text></g></svg><figcaption>답을 고른 뒤 맨 아래의 채점 버튼을 누르세요.</figcaption></figure>
+      <div class="quiz-item">
+    <p class="q"><span class="qn">1</span><span class="qt">지역과 판매 금액 열이 있는 표에서 <b>지역이 서울인 판매 금액의 합계</b>를 <code>=DSUM(데이터베이스, "판매 금액", 조건 목록)</code> 으로 구합니다. <b>데이터베이스</b>로 알맞은 범위는?</span></p>
+      <button class="quiz-opt" data-correct="true">필드명을 포함한 지역·판매 금액 전체 표</button>
+      <button class="quiz-opt">계산할 «판매 금액» 열만</button>
+      <button class="quiz-opt">조건 목록이 있는 범위</button>
+      <div class="quiz-feedback"></div>
+  </div>
+  <div class="quiz-item">
+    <p class="q"><span class="qn">2</span><span class="qt">공급 가액 B2 의 10% 를 부가세로 구해 <b>소수점 이하를 반올림하여 정수</b>로 나타내는 수식은?</span></p>
+      <button class="quiz-opt">=ROUND(B2*10%,1)</button>
+      <button class="quiz-opt">=ROUNDUP(B2*10%,0)</button>
+      <button class="quiz-opt" data-correct="true">=ROUND(B2*10%,0)</button>
+      <div class="quiz-feedback"></div>
+  </div>
+  <div class="quiz-item">
+    <p class="q"><span class="qn">3</span><span class="qt"><b>십의 자리에서 반올림하여 백의 자리까지</b> 나타내려면 ROUND 의 자릿수는?</span></p>
+      <button class="quiz-opt">-1</button>
+      <button class="quiz-opt" data-correct="true">-2</button>
+      <button class="quiz-opt">2</button>
+      <div class="quiz-feedback"></div>
+  </div>
+  <div class="quiz-item">
+    <p class="q"><span class="qn">4</span><span class="qt"><code>=ROUNDDOWN(2.78,1)</code> 의 결과는?</span></p>
+      <button class="quiz-opt">2.8</button>
+      <button class="quiz-opt">3</button>
+      <button class="quiz-opt" data-correct="true">2.7</button>
+      <div class="quiz-feedback"></div>
+  </div>
+  <div class="quiz-item">
+    <p class="q"><span class="qn">5</span><span class="qt"><code>-3.98</code> 에 <code>INT</code> 와 <code>TRUNC</code> 를 각각 적용한 결과는?</span></p>
+      <button class="quiz-opt">INT -3, TRUNC -4</button>
+      <button class="quiz-opt" data-correct="true">INT -4, TRUNC -3</button>
+      <button class="quiz-opt">둘 다 -4</button>
+      <div class="quiz-feedback"></div>
+  </div>
+  <div class="quiz-item">
+    <p class="q"><span class="qn">6</span><span class="qt">번호를 <b>5개 그룹</b>으로 나누어 요일제처럼 쓰려면 <code>=MOD(번호, ?)</code> 에서 ? 는?</span></p>
+      <button class="quiz-opt">2</button>
+      <button class="quiz-opt" data-correct="true">5</button>
+      <button class="quiz-opt">10</button>
+      <div class="quiz-feedback"></div>
+  </div>
+  <div class="quiz-item">
+    <p class="q"><span class="qn">7</span><span class="qt">기간이 45일일 때 <code>=INT(45/7)&amp;"주 "&amp;MOD(45,7)&amp;"일"</code> 의 결과는?</span></p>
+      <button class="quiz-opt" data-correct="true">6주 3일</button>
+      <button class="quiz-opt">7주 3일</button>
+      <button class="quiz-opt">6주 7일</button>
+      <div class="quiz-feedback"></div>
+  </div>
+  <div class="quiz-item">
+    <p class="q"><span class="qn">8</span><span class="qt">매체 코드(문자)로 매체명을 <b>정확히 일치</b>시켜 찾을 때 VLOOKUP 의 마지막 인수는?</span></p>
+      <button class="quiz-opt">TRUE</button>
+      <button class="quiz-opt" data-correct="true">FALSE</button>
+      <button class="quiz-opt">생략</button>
+      <div class="quiz-feedback"></div>
+  </div>
+  <div class="quiz-item">
+    <p class="q"><span class="qn">9</span><span class="qt">VLOOKUP 의 <b>첫 번째 인수</b>는?</span></p>
+      <button class="quiz-opt">기준표</button>
+      <button class="quiz-opt">열 번호</button>
+      <button class="quiz-opt" data-correct="true">검색값</button>
+      <div class="quiz-feedback"></div>
+  </div>
+  <div class="quiz-item">
+    <p class="q"><span class="qn">10</span><span class="qt">A1 에 <code>abc123@mail.com</code> 이 있을 때 <b>@ 앞의 아이디</b>만 추출하는 수식은?</span></p>
+      <button class="quiz-opt" data-correct="true">=LEFT(A1,FIND("@",A1)-1)</button>
+      <button class="quiz-opt">=LEFT(A1,FIND("@",A1))</button>
+      <button class="quiz-opt">=RIGHT(A1,FIND("@",A1)-1)</button>
+      <div class="quiz-feedback"></div>
+  </div>
+  <div class="quiz-submit-box" style="text-align:center;margin:20px 0;">
+    <button class="btn" id="gradeBtn" onclick="gradeQuiz()">채점하기</button>
+    <p id="submitStatus"></p>
+    <div id="wrongList"></div>
+    <button class="btn ghost" id="retryAllBtn" onclick="retryQuiz()" style="display:none;margin-top:10px;">전체 다시 풀기</button>
+  </div>
+</div></section>
+</div>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker">복습 체크리스트</span>
+  <h2>복습<br>체크리스트</h2>
+  <div class="panel">
+    <div class="row"><span class="n">&#10003;</span><span class="b">데이터베이스 함수와 고급 필터의 범위를 필드명 포함 전체 표로 지정할 수 있다</span></div>
+    <div class="row"><span class="n">&#10003;</span><span class="b">SUMIF·COUNTIF 의 인수 개수와 생략 조건을 안다</span></div>
+    <div class="row"><span class="n">&#10003;</span><span class="b">ROUND·ROUNDUP·ROUNDDOWN 의 자릿수를 결과를 보고 정할 수 있다</span></div>
+    <div class="row"><span class="n">&#10003;</span><span class="b">부가세·할인·청구액처럼 ROUND 계열을 단계별로 계산할 수 있다</span></div>
+    <div class="row"><span class="n">&#10003;</span><span class="b">INT·MOD 로 몫과 나머지를 구하고 MOD 로 그룹을 나눌 수 있다</span></div>
+    <div class="row"><span class="n">&#10003;</span><span class="b">INT 와 TRUNC 의 음수 결과 차이를 설명할 수 있다</span></div>
+    <div class="row"><span class="n">&#10003;</span><span class="b">VLOOKUP·HLOOKUP 의 인수 4개와 마지막 인수 선택 기준을 안다</span></div>
+    <div class="row"><span class="n">&#10003;</span><span class="b">LEFT·MID·RIGHT·FIND 로 글자를 추출하고 VLOOKUP 안에 넣을 수 있다</span></div>
+    <div class="row"><span class="n">&#10003;</span><span class="b">오늘 미니 퀴즈 10문제 다시 풀어보기</span></div>
+  </div>
+  <p class="foot">우리컴퓨터학원 / &#128222; 052)258-3388 &#183; 컴퓨터활용능력2급 &#183; 김태희 강사</p>
+</div></section>
+</div>
+
+<script>
+/* ── 세로 스크롤: 진행 막대 + 보이는 카드 모션 ── */
+const deck = document.getElementById('deck');
+let cards = [];
+function visibleCards(){
+  return Array.prototype.filter.call(deck.querySelectorAll('.card'), function(c){ return c.offsetParent !== null; });
+}
+const io = ('IntersectionObserver' in window) ? new IntersectionObserver(function(es){
+  es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('active'); io.unobserve(e.target); } });
+}, { threshold: 0.12 }) : null;
+function refresh(){
+  cards = visibleCards();
+  cards.forEach(function(c){ if(io){ if(!c.classList.contains('active')) io.observe(c); } else { c.classList.add('active'); } });
+  sync();
+}
+function sync(){
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  document.getElementById('bar').style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 100) + '%';
+}
+window.addEventListener('scroll', sync, { passive: true });
+window.addEventListener('resize', sync);
+refresh();
+
+/* ── 퀴즈 ── */
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyHddiC823pPgZohkcL-oC2f6LLJUX8MhSIJGjjE9jhRuX7TE_lmPvBUGPWNwxjH8rj/exec';
+const SHEET_NAME = '2026-12 6차시';
+let studentName = '';
+
+// 수강생 확인용. 실명 대신 이름의 해시값만 둔다(공개 저장소이므로 명단 미게시).
+const NAME_HASHES = [
+  '43f6219126a38785',
+  '19b088b915d1a51a',
+  '8b0c502284228ff2',
+  'f4e48112eb0e3b09',
+  '1b983ef4143d5753',
+  '13dea98299d468f5',
+  '9e3ec3ec0be472cc',
+  '014a3819796e96ac',
+  '5987aab9919ba1f7',
+  '96f61215769e2847',
+  '70fa0164222d62ac',
+  'a25dbdf40b20b56a',
+  '64e7c94683d98bfe',
+  'e87e3049b21ed704'
+];
+
+function normName(s){ return s.replace(/\s/g, ''); }
+
+async function hashName(s){
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('').slice(0,16);
+}
+
+async function startQuiz(){
+  const val = normName(document.getElementById('studentName').value.trim());
+  if(!val){ alert('이름을 입력해주세요.'); return; }
+  let ok = false;
+  try {
+    ok = NAME_HASHES.includes(await hashName(val));
+  } catch(e) {
+    ok = true;   // 구형 브라우저 등으로 확인이 불가하면 막지 않는다
+  }
+  if(!ok){
+    alert('수강생 명단에서 이름을 찾지 못했어요.\n\n· 띄어쓰기 없이 본인 이름을 정확히 입력해주세요.\n· 그래도 안 되면 선생님께 알려주세요.');
+    return;
+  }
+  studentName = val;
+  document.getElementById('nameGate').style.display = 'none';
+  document.getElementById('quizBody').style.display = 'contents';
+  refresh();
+  setTimeout(function(){ const q = document.getElementById('quizBody'); const f = q && q.querySelector('.card'); if(f) f.scrollIntoView({behavior:'smooth', block:'start'}); }, 80);
+}
+
+const quizItems = document.querySelectorAll('.quiz-item');
+let attemptCount = 0;
+
+// 답 선택만 (채점 전에는 정답 공개 안 함, 자유롭게 다시 고를 수 있음)
+quizItems.forEach(item => {
+  const opts = item.querySelectorAll('.quiz-opt');
+  opts.forEach(opt => {
+    opt.addEventListener('click', () => {
+      if(item.dataset.graded === 'true') return;
+      opts.forEach(o => o.classList.remove('selected'));
+      opt.classList.add('selected');
+    });
+  });
+});
+
+// 채점하기: 정답 공개 + 점수 계산 + 구글시트에 기록 (누를 때마다 새 기록 추가)
+function gradeQuiz(){
+  if(!studentName){ alert('이름을 먼저 입력하고 퀴즈를 시작해주세요.'); return; }
+
+  let answered = 0;
+  quizItems.forEach(item => { if(item.querySelector('.quiz-opt.selected')) answered++; });
+  if(answered < quizItems.length){
+    if(!confirm('아직 안 고른 문제가 ' + (quizItems.length - answered) + '개 있어요. 그래도 채점할까요?')) return;
+  }
+
+  let score = 0;
+  const answers = [];
+  const wrongNos = [];
+  quizItems.forEach((item, idx) => {
+    const opts = item.querySelectorAll('.quiz-opt');
+    const selected = item.querySelector('.quiz-opt.selected');
+    const feedback = item.querySelector('.quiz-feedback');
+    let correctText = '';
+    opts.forEach(o => {
+      o.disabled = true;
+      o.classList.remove('selected');
+      if(o.dataset.correct === 'true'){ o.classList.add('correct'); correctText = o.textContent; }
+    });
+    if(selected){
+      const isCorrect = selected.dataset.correct === 'true';
+      if(!isCorrect){ selected.classList.add('wrong'); wrongNos.push(idx + 1); }
+      feedback.textContent = isCorrect ? '정답입니다! 🎉' : "오답입니다. 정답은 '" + correctText + "' 입니다.";
+      feedback.classList.add('show', isCorrect ? 'ok' : 'no');
+      answers.push(isCorrect ? 1 : 0);
+      if(isCorrect) score++;
+    } else {
+      feedback.textContent = "미응답입니다. 정답은 '" + correctText + "' 입니다.";
+      feedback.classList.add('show', 'no');
+      answers.push('');
+      wrongNos.push(idx + 1);
+    }
+    item.dataset.graded = 'true';
+  });
+
+  attemptCount++;
+  const payload = { sheetName: SHEET_NAME, name: studentName, score: score, answers: answers };
+  /* 스무날 동행 앱 연동 — 앱(iframe) 안에서 열렸을 때만 점수를 전달한다.
+     단독으로 열면(window.parent === window) 아무 동작도 하지 않는다. */
+  if (window.parent !== window) {
+    ['https://seumunal.vercel.app', 'http://localhost:5180'].forEach(function (o) {
+      try { window.parent.postMessage({ type: 'QUIZ_RESULT', score: score, total: quizItems.length }, o); } catch (e) {}
+    });
+  }
+  fetch(APPS_SCRIPT_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(payload)
+  }).catch(() => {});
+
+  document.getElementById('submitStatus').textContent =
+    studentName + '님, ' + attemptCount + '회차 채점 완료! 10문제 중 ' + score + '문제 정답 🎉';
+  document.getElementById('retryAllBtn').style.display = 'inline-block';
+  // 틀린 문제 번호를 누르면 그 문제로 바로 이동한다(한 화면에 10문제가 있으므로 카드를 되돌릴 필요가 없다)
+  const wl = document.getElementById('wrongList');
+  if(wrongNos.length){
+    wl.innerHTML = '<p class="msg">틀린 문제 — 눌러서 이동</p><div class="chips-w">' +
+      wrongNos.map(n => '<button type="button" onclick="jumpQ(' + n + ')">' + n + '번</button>').join('') + '</div>';
+  } else {
+    wl.innerHTML = '<p class="msg">전부 맞혔습니다 🎉</p>';
+  }
+}
+
+function jumpQ(n){
+  quizItems[n - 1].scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+// 다시 풀기: 화면만 초기화 (이전에 기록한 점수는 시트에 그대로 남음)
+function retryQuiz(){
+  quizItems.forEach(item => {
+    item.dataset.graded = '';
+    const opts = item.querySelectorAll('.quiz-opt');
+    opts.forEach(o => { o.disabled = false; o.classList.remove('selected', 'correct', 'wrong'); });
+    const feedback = item.querySelector('.quiz-feedback');
+    feedback.classList.remove('show', 'ok', 'no');
+    feedback.textContent = '';
+  });
+  document.getElementById('submitStatus').textContent = '';
+  document.getElementById('retryAllBtn').style.display = 'none';
+  document.getElementById('wrongList').innerHTML = '';
+  quizItems[0].closest('.card').scrollIntoView({ behavior: 'auto', block: 'start' });
+  sync();
+}
+</script>
+
+</body>
+</html>
