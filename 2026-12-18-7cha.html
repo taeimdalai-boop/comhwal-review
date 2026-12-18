@@ -337,7 +337,7 @@ body{background:
 </div></section>
 </div>
 
-<section class="card"><div class="card-inner"><span class="kicker silgi">음성 복습</span><h2>요금표에서 행과 열 찾기</h2><p>강사 설명만 듣기</p><audio controls preload="metadata" style="width:100%" src="audio/2026-12-18-7cha.mp3"></audio><p class="foot">우리컴퓨터학원 / &#128222; 052)258-3388 &#183; 컴퓨터활용능력2급 &#183; 김태희 강사</p></div></section></div>
+<section class="card"><div class="card-inner"><span class="kicker">영상·음성 복습</span><h2>7차시 함수 복습</h2><p>수업 내용을 12개 단원으로 정리했습니다. 영상에서는 수식과 표의 강조 표시를 함께 보세요.</p><video controls playsinline preload="metadata" style="width:100%;border-radius:12px" src="video/2026-12-18-7cha-qwen.mp4"></video><p><label>듣고 싶은 단원 <select id="qchapter" style="max-width:100%"><option value="0.000">1. 문제를 읽고 반환값부터 정하기</option><option value="12.850">2. 대소문자 변환과 검색</option><option value="24.340">3. 구분 기호 앞뒤의 문자열</option><option value="37.350">4. 순위와 순서 통계</option><option value="52.840">5. 대표값과 산포</option><option value="68.730">6. INDEX의 세 인수</option><option value="81.580">7. MATCH의 세 가지 일치 유형</option><option value="98.990">8. 송장번호로 고객사 찾기</option><option value="113.920">9. 행 번호와 열 번호</option><option value="127.650">10. 입장 요금표의 교차 셀</option><option value="140.660">11. 수식 점검 순서</option><option value="157.430">12. 기본 운임과 할증률</option></select></label></p><audio controls preload="metadata" style="width:100%" src="audio/2026-12-18-7cha-qwen.mp3"></audio><p><label>재생 속도 <select id="qspeed"><option>0.85</option><option selected>1</option><option>1.25</option><option>1.5</option></select>배</label></p><p class="foot">우리컴퓨터학원 / &#128222; 052)258-3388 &#183; 컴퓨터활용능력2급 &#183; 김태희 강사</p></div></section></div>
 
 <script>
 /* ── 세로 스크롤: 진행 막대 + 보이는 카드 모션 ── */
@@ -518,5 +518,5 @@ function retryQuiz(){
 }
 </script>
 
-<script>const demo=document.querySelector('.cross');new IntersectionObserver(entries=>{if(entries[0].isIntersecting)demo.classList.add('play')}).observe(demo);document.querySelector('.redo').onclick=()=>{demo.classList.remove('play');void demo.offsetWidth;demo.classList.add('play')};for(const m of document.querySelectorAll('audio,video'))m.onplay=()=>{for(const other of document.querySelectorAll('audio,video'))if(other!==m)other.pause()};</script></body>
+<script>const demo=document.querySelector('.cross');new IntersectionObserver(entries=>{if(entries[0].isIntersecting)demo.classList.add('play')}).observe(demo);document.querySelector('.redo').onclick=()=>{demo.classList.remove('play');void demo.offsetWidth;demo.classList.add('play')};for(const m of document.querySelectorAll('audio,video'))m.onplay=()=>{for(const other of document.querySelectorAll('audio,video'))if(other!==m)other.pause()};</script><script>const qa=document.querySelector('audio'),qv=document.querySelector('video'),qc=document.querySelector('#qchapter');let qm=qa;for(const m of [qa,qv]){m.addEventListener('play',()=>{qm=m});m.addEventListener('timeupdate',()=>{if(qm===m){for(const o of qc.options)if(+o.value<=m.currentTime)qc.value=o.value}})}qc.onchange=()=>{qm.currentTime=+qc.value;qm.play()};document.querySelector('#qspeed').onchange=e=>{qa.playbackRate=qv.playbackRate=+e.target.value};</script></body>
 </html>
