@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>컴활2급 엑셀 7차시 복습카드 (2026.12)</title>
+<style>
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css');
+:root{
+  --blue:#2563EB; --blue-d:#1D4ED8; --blue-l:#EFF4FF;
+  --red:#DC2626; --red-l:#FEF2F2;
+  --amber:#B45309; --amber-l:#FFFBEB;
+  --green:#047857; --green-l:#ECFDF5;
+  --ink:#111827; --mute:#6B7280; --line:#E5E7EB; --bg:#F3F6FB;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;height:100%;overflow:hidden;}
+body{
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,sans-serif;
+  color:var(--ink); line-height:1.6;
+  background:
+    radial-gradient(ellipse at 12% 58%, #d7f4e7 0%, transparent 60%),
+    radial-gradient(ellipse at 88% 12%, #e5d8f7 0%, transparent 62%),
+    linear-gradient(150deg, #f8faf9 0%, #edf7f5 70%, #f5f7fb 100%);
+  display:flex; flex-direction:column;
+}
+code,.mono{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;}
+
+/* ── 상단 바 ── */
+.topbar{
+  flex:0 0 auto; background:#fff; border-bottom:1px solid var(--line);
+  padding:10px 16px calc(10px + env(safe-area-inset-top)) 16px;
+  padding-top:calc(10px + env(safe-area-inset-top));
+  display:flex; align-items:center; gap:10px;
+}
+.topbar .t{font-size:14px; font-weight:700; letter-spacing:-0.3px;}
+.topbar .d{font-size:12px; color:var(--mute); margin-left:auto;}
+.progress{flex:0 0 auto; height:3px; background:var(--line);}
+.progress>i{display:block; height:100%; width:0; background:var(--blue); transition:width .25s;}
+
+/* ── 카드 덱 ── */
+.deck{
+  flex:1 1 auto; display:flex; overflow-x:auto; overflow-y:hidden;
+  scroll-snap-type:x mandatory; scroll-behavior:smooth;
+  -webkit-overflow-scrolling:touch; scrollbar-width:none;
+}
+.deck::-webkit-scrollbar{display:none;}
+.card{
+  flex:0 0 100%; width:100%; scroll-snap-align:center; scroll-snap-stop:always;
+  overflow-y:auto; -webkit-overflow-scrolling:touch;
+  padding:22px 18px calc(28px + env(safe-area-inset-bottom)) 18px;
+}
+.card-inner{max-width:620px; margin:0 auto;}
+
+.kicker{
+  display:inline-block; font-size:11px; font-weight:800; letter-spacing:0.08em;
+  color:var(--blue); background:var(--blue-l); border-radius:999px; padding:5px 11px; margin-bottom:12px;
+}
+.kicker.silgi{color:var(--green); background:var(--green-l);}
+.kicker.pilgi{color:var(--amber); background:var(--amber-l);}
+h1{font-size:30px; line-height:1.3; margin:0 0 12px; letter-spacing:-0.8px;}
+h2{font-size:23px; line-height:1.34; margin:0 0 14px; letter-spacing:-0.5px;}
+p{margin:0 0 12px; font-size:16px;}
+.lead{font-size:17px; color:#374151;}
+.mute{color:var(--mute); font-size:14px;}
+.trap-x{color:#8A93A3; font-size:14px; font-weight:400;}
+.trap-o{display:block; margin-top:5px; color:var(--blue-d); font-size:17px; font-weight:700; line-height:1.45;}
+.trap-o code{font-size:15px;}
+
+.panel{background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 16px 4px; margin:0 0 14px;}
+.panel.flat{padding-bottom:16px;}
+.row{display:flex; gap:11px; padding:10px 0; border-bottom:1px solid #F1F3F7;}
+.row:last-child{border-bottom:none;}
+.row .n{flex:0 0 auto; width:22px; height:22px; border-radius:7px; background:var(--blue); color:#fff;
+  font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center; margin-top:2px;}
+.row .b{flex:1 1 auto; font-size:15px;}
+.row .b b{color:var(--blue-d);}
+
+kbd{display:inline-block; font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:600;
+  background:#fff; border:1px solid #CBD5E1; border-bottom-width:2px; border-radius:6px; padding:2px 7px; color:#0F172A;}
+code{background:var(--blue-l); color:var(--blue-d); padding:2px 6px; border-radius:5px; font-size:14px; font-weight:600;}
+
+.callout{border-radius:12px; padding:14px 15px; margin:0 0 14px; font-size:15px;}
+.callout>b:first-child{display:block; margin-bottom:5px; font-size:14px;}  /* 제목용. 본문 속 <b>까지 블록이 되면 문장이 토막난다 */
+.callout.warn{background:var(--red-l); border:1px solid #FCA5A5;} .callout.warn b{color:var(--red);}
+.callout.tip{background:var(--green-l); border:1px solid #A7F3D0;} .callout.tip b{color:var(--green);}
+.callout.note{background:var(--amber-l); border:1px solid #FDE68A;} .callout.note b{color:var(--amber);}
+
+table{width:100%; border-collapse:collapse; font-size:14px; margin:0 0 14px; background:#fff;
+  border:1px solid var(--line); border-radius:12px; overflow:hidden;}
+th,td{border-bottom:1px solid var(--line); padding:10px 11px; text-align:left; vertical-align:middle;}
+tr:last-child th,tr:last-child td{border-bottom:none;}
+th{background:#F8FAFF; font-weight:700; font-size:13px; color:#334155;}
+td:first-child{font-weight:600; white-space:nowrap;}
+.wrapfirst td:first-child{white-space:normal; width:40%;}
+
+/* 비교 블록 */
+.vs{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0 0 14px;}
+.vs>div{background:#fff; border:1px solid var(--line); border-radius:12px; padding:13px;}
+.vs h4{margin:0 0 7px; font-size:14px;}
+.vs .l h4{color:var(--blue);} .vs .r h4{color:var(--amber);}
+.vs p{font-size:14px; margin:0;}
+
+/* 도해 */
+.fig{background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 10px 10px; margin:0 0 14px;}
+.svg-wrap{overflow-x:auto; -webkit-overflow-scrolling:touch;}
+.svg-wrap svg{display:block;}
+.fig figcaption{font-size:13px; color:var(--mute); text-align:center; margin-top:9px; padding:0 6px;}
+
+/* ── 퀴즈 ── */
+.gate{background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px 16px; text-align:center;}
+.gate input{width:100%; max-width:260px; font-size:17px; padding:12px 14px; margin:12px 0;
+  border:1px solid #CBD5E1; border-radius:10px; font-family:inherit; text-align:center;}
+.btn{font-family:inherit; font-size:16px; font-weight:700; border:none; border-radius:10px;
+  padding:13px 24px; cursor:pointer; background:var(--blue); color:#fff;}
+.btn:active{background:var(--blue-d);}
+.btn.ghost{background:#fff; color:var(--blue); border:1.5px solid var(--blue);}
+.quiz-item .q{font-size:17px; font-weight:700; line-height:1.45; margin:0 0 14px;}
+.quiz-opt{display:block; width:100%; text-align:left; font-family:inherit; font-size:15.5px; line-height:1.45;
+  background:#fff; border:1.5px solid var(--line); border-radius:11px; padding:13px 14px; margin-bottom:9px; cursor:pointer; color:var(--ink);}
+.quiz-opt.selected{border-color:var(--blue); background:var(--blue-l);}
+.quiz-opt.correct{border-color:var(--green); background:var(--green-l); font-weight:700;}
+.quiz-opt.wrong{border-color:var(--red); background:var(--red-l);}
+.quiz-opt:disabled{cursor:default;}
+.quiz-feedback{display:none; font-size:14.5px; font-weight:600; padding:11px 13px; border-radius:10px; margin-top:4px;}
+.quiz-feedback.show{display:block;}
+.quiz-feedback.ok{background:var(--green-l); color:var(--green);}
+.quiz-feedback.no{background:var(--red-l); color:var(--red);}
+#submitStatus{font-size:16px; font-weight:700; color:var(--blue-d); margin:14px 0 0; min-height:24px;}
+
+/* ── 하단 내비 ── */
+.nav{
+  flex:0 0 auto; background:#fff; border-top:1px solid var(--line);
+  padding:9px 14px calc(9px + env(safe-area-inset-bottom)) 14px;
+  display:flex; align-items:center; gap:12px;
+}
+.nav button{white-space:nowrap;font-family:inherit; font-size:14px; font-weight:700; border:1px solid var(--line);
+  background:#fff; color:var(--ink); border-radius:9px; padding:9px 15px; cursor:pointer;}
+.nav button:disabled{opacity:.35; cursor:default;}
+.dots{flex:1 1 auto; display:flex; gap:5px; justify-content:center; flex-wrap:wrap;}
+.dots i{width:6px; height:6px; border-radius:50%; background:#D1D5DB; cursor:pointer;}
+.dots i.on{background:var(--blue); transform:scale(1.4);}
+.counter{font-size:12px; color:var(--mute); font-variant-numeric:tabular-nums; min-width:42px; text-align:center;}
+
+.foot{text-align:center; font-size:13px; color:var(--mute); margin-top:22px; padding-top:16px; border-top:1px solid var(--line);}
+
+/* ── 모션 ──
+   원칙(CEO 지시 2026-10-13): «무슨 일이 일어나는지» 보여 줄 때만 움직인다.
+   글자만 나타나거나 깜박이는 효과는 쓰지 않는다. 움직이는 것은 글자가 아니라 «설명하는 대상»이다.
+   기본 상태 = 최종 상태. 애니메이션은 시작 상태(from)만 정의하고 both로 지연 구간에도 시작 상태를 유지한다.
+   보고 있는 카드(.active)에서만 재생된다. */
+/* 키보드 키가 차례로 눌리는 모습 */
+.keyseq{display:flex; gap:7px; align-items:center; flex-wrap:wrap; margin:0 0 14px;}
+.keyseq kbd{opacity:1;}
+.card.active .keyseq kbd{animation:press .5s ease-out both; animation-delay:calc(var(--i,0)*.45s + .5s);}
+@keyframes press{
+  0%{opacity:.35; transform:translateY(0) scale(1);}
+  35%{opacity:1; transform:translateY(3px) scale(.94); background:var(--blue); color:#fff; border-color:var(--blue-d);}
+  100%{opacity:1; transform:translateY(0) scale(1); background:var(--blue-l); color:var(--blue-d); border-color:#93B4F7;}
+}
+.keyseq .arw{color:var(--mute); font-size:13px;}
+.keyseq .res{font-size:14px; font-weight:700; color:var(--green);}
+.card.active .keyseq .res{animation:rise .4s ease-out both; animation-delay:2.4s;}
+
+/* 테두리가 그려지는 모습 */
+.card.active .draw{stroke-dasharray:var(--len,300); stroke-dashoffset:var(--len,300);
+  animation:drawline .9s ease-out forwards; animation-delay:var(--d,2.6s);}
+@keyframes drawline{to{stroke-dashoffset:0;}}
+
+
+/* 도해 안의 단계 모션 */
+.card.active .a-in{animation:a-in .45s ease-out both; animation-delay:var(--d,0s);}
+@keyframes a-in{from{opacity:0;}}
+.card.active .a-pop{transform-box:fill-box; transform-origin:center; animation:a-pop .45s cubic-bezier(.3,1.6,.5,1) both; animation-delay:var(--d,0s);}
+@keyframes a-pop{from{opacity:0; transform:scale(.4);}}
+.card.active .a-growx{transform-box:fill-box; transform-origin:left center; animation:a-growx .6s ease-out both; animation-delay:var(--d,0s);}
+@keyframes a-growx{from{transform:scaleX(0);}}
+.card.active .a-growy{transform-box:fill-box; transform-origin:center top; animation:a-growy .6s ease-out both; animation-delay:var(--d,0s);}
+@keyframes a-growy{from{transform:scaleY(0);}}
+/* 설명하는 대상(행·열)이 깜박이며 강조된다 — 끝나면 강조된 채로 남는다 */
+.card.active .a-flash{animation:a-flash 1.6s ease-in-out both; animation-delay:var(--d,0s);}
+@keyframes a-flash{0%{opacity:0;}12%{opacity:1;}30%{opacity:.2;}48%{opacity:1;}66%{opacity:.2;}84%{opacity:1;}100%{opacity:1;}}
+/* 입력한 값이 자기 자리(왼쪽·오른쪽)로 붙는다 */
+.card.active .a-fromr{animation:a-fromr .6s ease-out both; animation-delay:var(--d,0s);}
+@keyframes a-fromr{from{transform:translateX(100px); opacity:0;}}
+.card.active .a-froml{animation:a-froml .6s ease-out both; animation-delay:var(--d,0s);}
+@keyframes a-froml{from{transform:translateX(-100px); opacity:0;}}
+/* 열 너비를 좁히면 보이는 모습이 데이터마다 달라진다 */
+.card.active .a-shrinkb{transform-box:fill-box; transform-origin:left center; animation:a-shrinkb 1.1s ease-in-out both; animation-delay:var(--d,.9s);}
+@keyframes a-shrinkb{from{transform:scaleX(1.75);}}
+.card.active .a-shrinkn{transform-box:fill-box; transform-origin:left center; animation:a-shrinkn 1.1s ease-in-out both; animation-delay:var(--d,.9s);}
+@keyframes a-shrinkn{from{transform:scaleX(1.5);}}
+.card.active .a-slide60{animation:a-slide60 1.1s ease-in-out both; animation-delay:var(--d,.9s);}
+@keyframes a-slide60{from{transform:translateX(60px);}}
+.a-wideout{opacity:0;}
+.card.active .a-wideout{animation:a-wideout 1.1s ease-in-out both; animation-delay:var(--d,.9s);}
+@keyframes a-wideout{0%{opacity:1; transform:none;}60%{opacity:0;}100%{opacity:0; transform:translateX(-50px);}}
+.card.active .a-narrowin{animation:a-narrowin 1.1s ease-in-out both; animation-delay:var(--d,.9s);}
+@keyframes a-narrowin{0%{opacity:0; transform:translateX(50px);}55%{opacity:0;}100%{opacity:1; transform:none;}}
+
+/* 값이 다른 값으로 바뀌는 모습 (A가 사라지고 B가 나타난다) */
+.a-swapout{opacity:0;}
+.card.active .a-swapout{animation:a-swapout .5s ease-in-out both; animation-delay:var(--d,0s);}
+@keyframes a-swapout{0%{opacity:1;}100%{opacity:0;}}
+.card.active .a-swapin{animation:a-swapin .5s ease-in-out both; animation-delay:var(--d,0s);}
+@keyframes a-swapin{from{opacity:0;}}
+/* 셀 포인터가 움직인다 (--fx/--fy = 출발 위치와의 차이) */
+.card.active .a-move{animation:a-move .9s ease-in-out both; animation-delay:var(--d,0s);}
+@keyframes a-move{from{transform:translate(var(--fx,0px),var(--fy,0px));}}
+
+@media (prefers-reduced-motion: reduce){
+  .card.active .keyseq kbd,.card.active .keyseq .res,.card.active .draw,
+  .card.active [class*="a-"]{animation:none;}
+  .card.active .draw{stroke-dashoffset:0;}
+}
+
+/* 실제 Windows 엑셀 캡처 — 파일이 없으면 onerror로 자리째 사라진다 */
+.fig.shot{display:none;}  /* 사진이 실제로 뜬 뒤에만 보인다 — 없으면 학생 화면에 빈 자리가 생기지 않는다 */
+.shot .svg-wrap{overflow-x:auto;}
+.shot a{display:block;}
+.shot img{display:block; width:100%; height:auto; border-radius:8px; border:1px solid var(--line);}
+
+.quiz-item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 14px 8px;margin:0 0 14px;}
+.quiz-item .q{display:flex;gap:9px;align-items:flex-start;}
+.qt{flex:1 1 auto;min-width:0;}
+.qn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:var(--blue);color:#fff;font-size:13px;font-weight:800;margin-top:-1px;}
+#wrongList{margin:12px 0 0;}
+#wrongList .msg{font-size:14px;font-weight:700;color:var(--ink);margin:0 0 8px;}
+#wrongList .chips-w{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;}
+#wrongList button{font-family:inherit;font-size:14px;font-weight:800;border:1.5px solid var(--red);background:var(--red-l);color:var(--red);border-radius:999px;padding:7px 15px;cursor:pointer;}
+@media (min-width:700px){
+  h1{font-size:36px;} h2{font-size:26px;}
+  .card{padding:34px 24px;}
+}
+
+/* ── 마지막 장: 영상 + 음성 복습 ── */
+.video-review{margin:0 0 14px;background:#111827;border-radius:16px;overflow:hidden;box-shadow:0 12px 30px rgba(17,24,39,.18)}
+.review-video{display:block;width:100%;aspect-ratio:16/9;background:#111827}
+.video-copy{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 13px;color:#E5E7EB;font-size:12px;font-weight:750}
+.video-copy b{color:#FCD34D}.audio-review{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 10px 30px rgba(37,99,235,.08)}
+.player-controls{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center}.player-controls button{min-height:42px;border:1px solid #CBD5E1;border-radius:10px;background:#fff;color:var(--ink);padding:8px 11px;font:750 13px inherit;cursor:pointer}.player-controls .main-play{background:var(--blue);border-color:var(--blue);color:#fff}.speed-wrap{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:40px;border:1px solid #CBD5E1;border-radius:10px;font-size:13px;font-weight:750}.speed-wrap select{border:0;background:transparent;color:var(--blue-d);font:inherit;outline:none}.timeline{position:relative;margin-top:15px;padding-top:8px}.seek-bar{display:block;width:100%;margin:0;accent-color:var(--blue);cursor:pointer}.chapter-marks{position:absolute;left:7px;right:7px;top:13px;height:8px;pointer-events:none}.chapter-marks i{position:absolute;width:3px;height:11px;border-radius:3px;background:#F59E0B;transform:translateX(-1px)}.time-row{display:flex;justify-content:space-between;margin-top:3px;color:var(--mute);font-size:12px;font-variant-numeric:tabular-nums}.chapter-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:14px}.chapter-btn{display:flex;align-items:center;gap:8px;border:1px solid #CBD5E1;border-radius:9px;background:#fff;color:var(--ink);padding:9px 10px;text-align:left;font:750 12px/1.25 inherit;cursor:pointer}.chapter-btn time{flex:0 0 auto;color:var(--blue-d);font-family:'JetBrains Mono',monospace}.chapter-btn.active{border-color:#93C5FD;background:#EFF6FF;color:var(--blue-d)}.audio-note{margin:12px 0 0;color:var(--mute);font-size:12px;text-align:center}@media(max-width:560px){.chapter-grid{grid-template-columns:1fr}}
+
+.fig.shot{display:block;padding:12px;text-align:center}.shot img{display:block;max-width:100%;max-height:360px;width:auto;height:auto;margin:auto;object-fit:contain}.shot a{display:block}.shot a:focus-visible{outline:3px solid #2563eb;outline-offset:3px}.fig svg{max-width:100%;height:auto}.card.active .draw{stroke-dasharray:var(--len,240);stroke-dashoffset:var(--len,240);animation:drawline .9s ease-out forwards;animation-delay:var(--d,0s)}
+@media(prefers-reduced-motion:reduce){.card.active .draw{animation:none;stroke-dashoffset:0}.card.active [class*="a-"]{animation:none}.card.active .a-swapout{display:none}.card.active .a-swapin{opacity:1}}
+
+.summary-list{margin:0 0 16px;border-top:2px solid #315ea8;background:#fff}.summary-row{display:grid;grid-template-columns:minmax(100px,29%) 1fr;gap:12px;padding:12px 10px;border-bottom:1px solid #e2e8f0;line-height:1.5;font-size:15px}.summary-row strong{color:#164287}.summary-row span{min-width:0;color:#1f2937}.concept svg{display:block;width:100%;height:auto}.card.active .concept .step{animation:step-in .45s ease-out both;animation-delay:var(--d)}@keyframes step-in{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}@media(max-width:400px){.summary-row{grid-template-columns:95px 1fr;gap:8px;font-size:14px}}@media(prefers-reduced-motion:reduce){.card.active .concept .step{animation:none}}
+
+/* 학습 카드 주변 장식: 본문과 조작 영역을 가리지 않도록 배치 */
+.ambient-stickers{position:fixed;inset:48px 0 58px;z-index:0;pointer-events:none;overflow:hidden;}
+.ambient-stickers i,.card-inner::before,.card-inner::after{background-image:url('assets/review-stickers.png');background-repeat:no-repeat;background-size:200% 200%;pointer-events:none;}
+.ambient-stickers i{position:absolute;width:clamp(82px,10vw,135px);aspect-ratio:1;filter:drop-shadow(0 10px 12px rgba(78,82,110,.10));}
+.ambient-stickers .laptop{left:2%;top:8%;background-position:0 0;}
+.ambient-stickers .book{right:2%;top:12%;background-position:100% 0;}
+.ambient-stickers .list{left:3%;bottom:9%;background-position:0 100%;}
+.ambient-stickers .star{right:3%;bottom:8%;background-position:100% 100%;}
+.deck{position:relative;z-index:1;}
+@media(max-width:900px){
+  .ambient-stickers{display:none;}
+  .card-inner{position:relative;padding-top:72px;}
+  .card-inner::before,.card-inner::after{content:"";position:absolute;top:0;width:68px;height:68px;}
+  .card-inner::before{right:73px;background-position:0 0;}
+  .card-inner::after{right:0;background-position:100% 0;}
+  .card:nth-of-type(4n+2) .card-inner::before,.card:nth-of-type(4n+3) .card-inner::before{background-position:0 100%;}
+  .card:nth-of-type(4n+2) .card-inner::after,.card:nth-of-type(4n+3) .card-inner::after{background-position:100% 100%;}
+}
+
+/* 세로 스크롤 */
+html,body{height:auto;overflow:visible;}
+body{display:block;}
+.topbar{position:sticky;top:0;z-index:30;}
+.progress{position:fixed;top:0;left:0;right:0;z-index:40;height:3px;}
+.deck{display:block;overflow:visible;scroll-snap-type:none;scroll-behavior:auto;}
+.card{width:auto;overflow:visible;scroll-snap-align:none;scroll-snap-stop:normal;padding:36px 18px 40px 18px;}
+.card + .card{border-top:10px solid #E9EDF4;}
+.nav{display:none !important;}
+/* 학습 카드 주변 장식: 본문과 조작 영역을 가리지 않도록 배치 */
+.ambient-stickers{position:fixed;inset:48px 0 0;z-index:0;pointer-events:none;overflow:hidden;}
+.ambient-stickers i,.card-inner::before,.card-inner::after{background-image:url('assets/review-stickers.png');background-repeat:no-repeat;background-size:200% 200%;pointer-events:none;}
+.ambient-stickers i{position:absolute;width:clamp(82px,10vw,135px);aspect-ratio:1;filter:drop-shadow(0 10px 12px rgba(78,82,110,.10));}
+.ambient-stickers .laptop{left:2%;top:8%;background-position:0 0;}
+.ambient-stickers .book{right:2%;top:12%;background-position:100% 0;}
+.ambient-stickers .list{left:3%;bottom:9%;background-position:0 100%;}
+.ambient-stickers .star{right:3%;bottom:8%;background-position:100% 100%;}
+.deck{position:relative;z-index:1;}
+@media(max-width:900px){
+  .ambient-stickers{display:none;}
+  .card-inner{position:relative;padding-top:72px;}
+  .card-inner::before,.card-inner::after{content:"";position:absolute;top:0;width:68px;height:68px;}
+  .card-inner::before{right:73px;background-position:0 0;}
+  .card-inner::after{right:0;background-position:100% 0;}
+  .card:nth-of-type(4n+2) .card-inner::before,.card:nth-of-type(4n+3) .card-inner::before{background-position:0 100%;}
+  .card:nth-of-type(4n+2) .card-inner::after,.card:nth-of-type(4n+3) .card-inner::after{background-position:100% 100%;}
+}
+body{background:
+    radial-gradient(ellipse at 12% 58%, #d7f4e7 0%, transparent 60%),
+    radial-gradient(ellipse at 88% 12%, #e5d8f7 0%, transparent 62%),
+    linear-gradient(150deg, #f8faf9 0%, #edf7f5 70%, #f5f7fb 100%);
+  background-attachment:fixed;}
+.card + .card{border-top:1px solid rgba(37,99,235,.14);}
+</style>
+<style>.fx{white-space:pre-wrap;overflow-wrap:anywhere;background:#eff6ff;color:#17365a;padding:14px;border-radius:10px;font:600 14px/1.55 monospace}.card-inner p{line-height:1.65}.redo{border:1px solid #8ba4bb;border-radius:8px;background:white;padding:8px 12px;color:#123}.cross.play tbody tr:nth-child(2) td{animation:row7 1s forwards}.cross.play tr>:nth-child(4){animation:col7 1s 1s forwards}.cross.play tbody tr:nth-child(2) td:nth-child(4){animation:hit7 1s 2s forwards}@keyframes row7{to{background:#d5eee8}}@keyframes col7{to{background:#dfdefb}}@keyframes hit7{to{background:#ffdb78;color:#232014;font-weight:bold}}@media(prefers-reduced-motion:reduce){.cross.play tr>*{animation-duration:.01ms!important;animation-delay:0s!important}}</style></head>
+<body>
+
+<div class="topbar">
+  <span class="t">컴활2급 엑셀 · 7차시</span>
+  <span class="d">2026.12.18 (금)</span>
+</div>
+<div class="progress"><i id="bar"></i></div>
+
+<div class="ambient-stickers" aria-hidden="true"><i class="laptop"></i><i class="book"></i><i class="list"></i><i class="star"></i></div>
+
+<div class="deck" id="deck"><section class="card"><div class="card-inner"><span class="kicker silgi">7차시 · 12월 18일</span><h2>INDEX와 MATCH로 배송 요금 찾기</h2><p>중부권으로 7kg짜리 짐을 보내면 얼마일까요? 지역에서 행을, 무게에서 열을 찾아 요금표를 읽습니다.</p><table class="wrapfirst"><thead><tr><th>지역＼기준 무게</th><th>0kg</th><th>5kg</th><th>10kg</th></tr></thead><tbody><tr><td>수도권</td><td>3,000</td><td>4,500</td><td>6,000</td></tr><tr><td>중부권</td><td>3,500</td><td><strong>5,000원</strong></td><td>6,800</td></tr></tbody></table><p>7kg은 5kg 이상 10kg 미만입니다. 중부권 행과 5kg 열이 만나는 칸은 5,000원입니다.</p></div></section><section class="card"><div class="card-inner"><span class="kicker silgi">지난 시간 복습</span><h2>기본 운임과 할증률</h2><table class="wrapfirst"><thead><tr><th>기본 운임</th><th>할증률</th><th>청구액</th></tr></thead><tbody><tr><td>10,000원</td><td>20%</td><td>12,000원</td></tr></tbody></table><pre class="fx">=기본운임*(1+할증률)</pre><p>1은 기본 운임의 100%입니다. 할증률을 먼저 더하도록 괄호를 씁니다. 할증률을 조회하는 문제에서는 그 자리에 VLOOKUP 수식을 넣습니다.</p></div></section><section class="card"><div class="card-inner"><span class="kicker silgi">텍스트 함수</span><h2>영문 대소문자 변환</h2><table class="wrapfirst"><thead><tr><th>입력</th><th>함수</th><th>결과</th></tr></thead><tbody><tr><td>busan</td><td>UPPER</td><td>BUSAN</td></tr><tr><td>BUSAN</td><td>LOWER</td><td>busan</td></tr><tr><td>new town</td><td>PROPER</td><td>New Town</td></tr></tbody></table><pre class="fx">=UPPER(A5)</pre><p>PROPER는 단어 첫 글자를 대문자로, 나머지 영문자는 소문자로 바꿉니다.</p></div></section><section class="card"><div class="card-inner"><span class="kicker silgi">텍스트 함수</span><h2>구분 기호 앞뒤의 문자열</h2><table class="wrapfirst"><thead><tr><th>A1의 값</th><th>구할 값</th><th>기준 위치</th></tr></thead><tbody><tr><td>한솔,서울</td><td>한솔</td><td>쉼표 앞까지</td></tr><tr><td>srl-busan</td><td>BUSAN</td><td>하이픈 다음부터</td></tr></tbody></table><pre class="fx">=LEFT(A1,SEARCH(&quot;,&quot;,A1)-1)</pre><pre class="fx">=UPPER(MID(A1,SEARCH(&quot;-&quot;,A1)+1,20))</pre><p>첫 식의 −1은 쉼표를 제외할 글자 수입니다. 둘째 식의 +1은 시작 위치를 하이픈 다음으로 옮깁니다. 20은 이 예제의 남은 글자를 모두 담는 길이입니다.</p></div></section><section class="card"><div class="card-inner"><span class="kicker silgi">텍스트 함수</span><h2>SEARCH와 FIND의 차이</h2><table class="wrapfirst"><thead><tr><th>문자열 KR-17</th><th>결과</th></tr></thead><tbody><tr><td>SEARCH("kr","KR-17")</td><td>1</td></tr><tr><td>FIND("kr","KR-17")</td><td>#VALUE!</td></tr><tr><td>FIND("KR","KR-17")</td><td>1</td></tr></tbody></table><p>두 함수 모두 첫 글자의 위치를 1부터 셉니다. FIND는 대소문자를 구분하고, SEARCH는 대소문자를 구분하지 않으며 와일드카드를 쓸 수 있습니다.</p></div></section><section class="card"><div class="card-inner"><span class="kicker silgi">통계 함수</span><h2>순위와 k번째 값</h2><table class="wrapfirst"><thead><tr><th>점수 예시</th><th>93</th><th>91</th><th>91</th><th>74</th></tr></thead><tbody><tr><td>RANK.EQ 내림차순</td><td>1</td><td>2</td><td>2</td><td>4</td></tr></tbody></table><pre class="fx">=RANK.EQ(C6,$C$6:$C$15,0)</pre><p>점수가 높을수록 앞서는 순위는 0, 기록이 짧을수록 앞서는 순위는 1입니다. 아래로 복사할 때 전체 점수 범위를 고정합니다.</p><table class="wrapfirst"><thead><tr><th>같은 네 점수로 계산</th><th>결과</th></tr></thead><tbody><tr><td>LARGE(범위,3) · 세 번째 큰 점수</td><td>91</td></tr><tr><td>SMALL(범위,1) · 가장 작은 점수</td><td>74</td></tr></tbody></table></div></section><section class="card"><div class="card-inner"><span class="kicker silgi">통계 함수</span><h2>최빈값·중앙값·흩어진 정도</h2><table class="wrapfirst"><thead><tr><th>점수 2, 4, 4, 10</th><th>계산 결과</th></tr></thead><tbody><tr><td>MODE.SNGL · 가장 자주 나온 값</td><td>4</td></tr><tr><td>MEDIAN · 가운데 두 수의 평균</td><td>(4+4)÷2 = 4</td></tr><tr><td>AVERAGE · 네 수의 평균</td><td>5</td></tr></tbody></table><p>중앙값은 크기순으로 놓고 고릅니다. 개수가 홀수이면 가운데 한 값, 짝수이면 가운데 두 값의 평균입니다.</p><pre class="fx">=VAR.S(C6:C15)
+=STDEV.S(C6:C15)</pre><p>표본의 분산은 VAR.S, 표본의 표준편차는 STDEV.S입니다. 표준편차는 분산의 제곱근입니다.</p></div></section><section class="card"><div class="card-inner"><span class="kicker silgi">찾기와 참조</span><h2>송장번호로 고객사 찾기</h2><table class="wrapfirst"><thead><tr><th>범위 안 위치</th><th>B · 송장번호</th><th>C · 고객사</th></tr></thead><tbody><tr><td>1</td><td>WB-1041</td><td>미래마트</td></tr><tr><td>2</td><td>WB-1042</td><td>새벽식품</td></tr><tr><td>3</td><td>WB-1043</td><td>한솔가구</td></tr><tr><td>4</td><td>WB-1044</td><td>푸른약품</td></tr><tr><td>5</td><td>WB-1045</td><td>다온패션</td></tr></tbody></table><pre class="fx">=MATCH(&quot;WB-1044&quot;,B6:B10,0) → 4
+=INDEX(C6:C10,4) → 푸른약품</pre><p>MATCH가 돌려주는 4는 선택한 범위 안의 네 번째 위치입니다. 번호 목록과 결과 목록의 첫 행을 맞추세요.</p></div></section><section class="card"><div class="card-inner"><span class="kicker silgi">찾기와 참조</span><h2>MATCH 일치 유형 0 · 1 · −1</h2><table class="wrapfirst"><thead><tr><th>목적</th><th>정렬과 옵션</th><th>예시</th></tr></thead><tbody><tr><td>송장번호 그대로</td><td>순서 무관 · 0</td><td>없으면 #N/A</td></tr><tr><td>무게별 요금</td><td>오름차순 · 1</td><td>12kg → 10kg 기준</td></tr><tr><td>짐을 실을 차량</td><td>내림차순 · −1</td><td>8톤 → 11톤 차량</td></tr></tbody></table><p>요금 기준이 0·5·10·20kg이면 12 이하에서 가장 큰 값은 10입니다. 차량이 25·11·5·2.5·1톤이면 8 이상에서 가장 작은 값은 11입니다. MATCH의 결과는 각각 그 기준의 위치입니다.</p></div></section><section class="card"><div class="card-inner"><span class="kicker silgi">찾기와 참조</span><h2>행과 열이 만나는 입장 요금</h2><div class="cross"><table class="wrapfirst"><thead><tr><th>구분</th><th>주간권</th><th>야간권</th><th>종일권</th></tr></thead><tbody><tr><td>소인</td><td>8,000</td><td>6,000</td><td>11,000</td></tr><tr><td>대인</td><td>12,000</td><td>9,000</td><td>17,000</td></tr><tr><td>단체</td><td>9,000</td><td>7,000</td><td>13,000</td></tr></tbody></table></div><button type="button" class="redo">행·열 다시 보기</button><p>① 대인은 두 번째 행입니다. ② 종일권은 세 번째 열입니다. ③ 두 조건이 만나는 17,000원이 1인 요금입니다. 2명이면 34,000원입니다.</p><pre class="fx">=INDEX($B$6:$D$8,
+ MATCH(B12,$A$6:$A$8,0),
+ MATCH(C12,$B$5:$D$5,0))</pre><p>B12는 대인, C12는 종일권입니다. INDEX의 첫 인수에는 숫자 요금만 넣습니다.</p></div></section><section class="card"><div class="card-inner"><span class="kicker silgi">실기 응용</span><h2>출발지와 도착지의 코드 조회</h2><table class="wrapfirst"><thead><tr><th>지역</th><th>서울</th><th>대전</th><th>부산</th><th>광주</th></tr></thead><tbody><tr><td>코드</td><td>1</td><td>2</td><td>3</td><td>4</td></tr></tbody></table><p>부산에서 광주로 보낼 때 출발 코드는 3, 도착 코드는 4입니다. 각 HLOOKUP은 코드표의 두 번째 행에서 정확히 일치하는 지역의 코드를 읽습니다.</p><pre class="fx">=INDEX($B$7:$E$10,
+ HLOOKUP(B17,$B$13:$E$14,2,FALSE),
+ HLOOKUP(C17,$B$13:$E$14,2,FALSE))</pre><p>배송 요금표의 3행 4열은 16,000원입니다. 두 번째 HLOOKUP의 검색값을 도착지 C17로 바꾸세요.</p></div></section><section class="card"><div class="card-inner"><span class="kicker silgi">실기 응용</span><h2>두 번째로 매출이 큰 기사</h2><table class="wrapfirst"><thead><tr><th>안쪽 수식부터 확인</th><th>실습 결과</th></tr></thead><tbody><tr><td>LARGE(D6:D17,2)</td><td>5,310,000원</td></tr><tr><td>MATCH(매출,D6:D17,0)</td><td>3번째 위치</td></tr><tr><td>INDEX(A6:A17,3)</td><td>임지후</td></tr></tbody></table><pre class="fx">=INDEX(A6:A17,
+ MATCH(LARGE(D6:D17,2),D6:D17,0))</pre><p>같은 매출이 여러 번 있으면 정확히 일치하는 첫 위치를 돌려줍니다.</p></div></section><section class="card"><div class="card-inner"><span class="kicker silgi">실기 적용</span><h2>조건 평균·예치금·순위 표시</h2><table class="wrapfirst"><thead><tr><th>문제</th><th>풀이</th></tr></thead><tbody><tr><td>부산이면서 배송 100건 이상</td><td>조건표의 같은 행에 부산과 &gt;=100 입력</td></tr><tr><td>기타광역시 · 102㎡ 이하</td><td>지역 행과 면적 열 교차 → 400만원</td></tr><tr><td>배송 156건의 등수에 단위 붙이기</td><td>RANK.EQ 결과에 &amp;"위" 연결 → 1위</td></tr></tbody></table><pre class="fx">=DAVERAGE(A5:D17,D5,A20:B21)
+=RANK.EQ(C10,C6:C17,0)&amp;&quot;위&quot;</pre><p>DAVERAGE의 첫 범위에는 필드명 행을 포함하고, 두 번째 인수 D5는 평균을 구할 매출 필드입니다.</p></div></section><section class="card"><div class="card-inner">
+  <span class="kicker">미니 퀴즈</span>
+  <h2>7차시 복습 퀴즈</h2><figure class="fig concept"><svg viewBox="0 0 560 112" role="img" aria-label="퀴즈 진행" xmlns="http://www.w3.org/2000/svg"><text x="12" y="20" font-size="13" font-weight="700" fill="#1D4ED8">퀴즈 진행</text><g class="step" style="--d:0.0s"><rect x="12.0" y="34" width="170.7" height="60" rx="9" fill="#DBEAFE" stroke="#94A3B8"/><text x="97.3" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#1E3A5F">이름 입력</text><text x="97.3" y="79" text-anchor="middle" font-size="11" fill="#334155">본인 이름</text></g><g class="step" style="--d:0.2s"><rect x="194.7" y="34" width="170.7" height="60" rx="9" fill="#ECFDF5" stroke="#94A3B8"/><text x="280.0" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#1E3A5F">문제 풀이</text><text x="280.0" y="79" text-anchor="middle" font-size="11" fill="#334155">10문제</text></g><g class="step" style="--d:0.4s"><rect x="377.3" y="34" width="170.7" height="60" rx="9" fill="#DBEAFE" stroke="#94A3B8"/><text x="462.7" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#1E3A5F">채점</text><text x="462.7" y="79" text-anchor="middle" font-size="11" fill="#334155">결과 확인</text></g></svg><figcaption>이름 입력 후 문제를 풀고 채점합니다.</figcaption></figure>
+  <p class="lead">10문제가 한 화면에 나옵니다. 위에서부터 고르고 맨 아래에서 채점하세요.</p>
+  <div class="gate" id="nameGate">
+    <p style="margin:0;font-size:15px;">이름을 입력하면 시작합니다.</p>
+    <input type="text" id="studentName" placeholder="이름 (띄어쓰기 없이)" autocomplete="off">
+    <br><button class="btn" onclick="startQuiz()">퀴즈 시작하기</button>
+    <p class="mute" style="margin:14px 0 0;">채점 결과는 선생님께 전달되어 복습 확인에 쓰입니다.</p>
+  </div>
+</div></section>
+
+<div id="quizBody" style="display:none">
+<section class="card"><div class="card-inner" id="quiz">
+  <span class="kicker">미니 퀴즈 · 10문제</span>
+  <h2>복습 퀴즈 10문제</h2><figure class="fig concept"><svg viewBox="0 0 560 112" role="img" aria-label="풀이 순서" xmlns="http://www.w3.org/2000/svg"><text x="12" y="20" font-size="13" font-weight="700" fill="#1D4ED8">풀이 순서</text><g class="step" style="--d:0.0s"><rect x="12.0" y="34" width="170.7" height="60" rx="9" fill="#DBEAFE" stroke="#94A3B8"/><text x="97.3" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#1E3A5F">선택</text><text x="97.3" y="79" text-anchor="middle" font-size="11" fill="#334155">각 문제의 답</text></g><g class="step" style="--d:0.2s"><rect x="194.7" y="34" width="170.7" height="60" rx="9" fill="#ECFDF5" stroke="#94A3B8"/><text x="280.0" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#1E3A5F">채점</text><text x="280.0" y="79" text-anchor="middle" font-size="11" fill="#334155">맨 아래 버튼</text></g><g class="step" style="--d:0.4s"><rect x="377.3" y="34" width="170.7" height="60" rx="9" fill="#DBEAFE" stroke="#94A3B8"/><text x="462.7" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#1E3A5F">복습</text><text x="462.7" y="79" text-anchor="middle" font-size="11" fill="#334155">틀린 문제 확인</text></g></svg><figcaption>답을 고른 뒤 맨 아래의 채점 버튼을 누르세요.</figcaption></figure>
+      <div class="quiz-item"><p class="q"><span class="qn">1</span><span class="qt">기본 운임 10,000원에 20%를 할증할 때 청구액은?</span></p><button class="quiz-opt">2,000원</button><button class="quiz-opt" data-correct="true">12,000원</button><button class="quiz-opt">10,020원</button><div class="quiz-feedback"></div></div><div class="quiz-item"><p class="q"><span class="qn">2</span><span class="qt">G13의 값이 srl-busan일 때 MID로 지역명을 꺼낼 시작 위치는?</span></p><button class="quiz-opt" data-correct="true">SEARCH(&quot;-&quot;,G13)+1</button><button class="quiz-opt">SEARCH(&quot;-&quot;,G13)-1</button><button class="quiz-opt">SEARCH(&quot;-&quot;,G13)</button><div class="quiz-feedback"></div></div><div class="quiz-item"><p class="q"><span class="qn">3</span><span class="qt">SEARCH("kr","KR-17")의 결과는?</span></p><button class="quiz-opt">#VALUE!</button><button class="quiz-opt">2</button><button class="quiz-opt" data-correct="true">1</button><div class="quiz-feedback"></div></div><div class="quiz-item"><p class="q"><span class="qn">4</span><span class="qt">93, 91, 91, 74에서 RANK.EQ로 내림차순 순위를 구하면 74는 몇 위인가요?</span></p><button class="quiz-opt">3위</button><button class="quiz-opt" data-correct="true">4위</button><button class="quiz-opt">2위</button><div class="quiz-feedback"></div></div><div class="quiz-item"><p class="q"><span class="qn">5</span><span class="qt">점수 93, 91, 91, 74에서 LARGE(범위,3)의 결과는?</span></p><button class="quiz-opt" data-correct="true">91</button><button class="quiz-opt">74</button><button class="quiz-opt">93</button><div class="quiz-feedback"></div></div><div class="quiz-item"><p class="q"><span class="qn">6</span><span class="qt">차량 적재량이 25, 11, 5, 2.5, 1톤 순서일 때 8톤을 실을 가장 작은 차량을 찾는 MATCH 유형은?</span></p><button class="quiz-opt">1</button><button class="quiz-opt">0</button><button class="quiz-opt" data-correct="true">−1</button><div class="quiz-feedback"></div></div><div class="quiz-item"><p class="q"><span class="qn">7</span><span class="qt">기준 무게가 0, 5, 10, 20kg 순서일 때 MATCH(7,기준범위,1)의 결과는?</span></p><button class="quiz-opt">5</button><button class="quiz-opt" data-correct="true">2</button><button class="quiz-opt">7</button><div class="quiz-feedback"></div></div><div class="quiz-item"><p class="q"><span class="qn">8</span><span class="qt">요금표의 행 순서는 소인·대인·단체, 열 순서는 주간·야간·종일입니다. 대인 종일권에 맞는 INDEX 인수는?</span></p><button class="quiz-opt" data-correct="true">행 2, 열 3</button><button class="quiz-opt">행 3, 열 2</button><button class="quiz-opt">행 2, 열 2</button><div class="quiz-feedback"></div></div><div class="quiz-item"><p class="q"><span class="qn">9</span><span class="qt">지역코드표의 첫 행에 지역명, 둘째 행에 코드가 있습니다. 부산의 코드를 정확히 찾는 HLOOKUP의 마지막 두 인수는?</span></p><button class="quiz-opt">1,TRUE</button><button class="quiz-opt">2,TRUE</button><button class="quiz-opt" data-correct="true">2,FALSE</button><div class="quiz-feedback"></div></div><div class="quiz-item"><p class="q"><span class="qn">10</span><span class="qt">매출이 두 번째로 큰 기사의 이름을 찾을 때 LARGE 결과를 MATCH에 넣으면 무엇을 얻나요?</span></p><button class="quiz-opt">기사 이름</button><button class="quiz-opt" data-correct="true">매출 목록 안의 위치</button><button class="quiz-opt">매출 합계</button><div class="quiz-feedback"></div></div><div class="quiz-submit-box" style="text-align:center;margin:20px 0;">
+    <button class="btn" id="gradeBtn" onclick="gradeQuiz()">채점하기</button>
+    <p id="submitStatus"></p>
+    <div id="wrongList"></div>
+    <button class="btn ghost" id="retryAllBtn" onclick="retryQuiz()" style="display:none;margin-top:10px;">전체 다시 풀기</button>
+  </div>
+</div></section>
+</div>
+
+<section class="card"><div class="card-inner"><span class="kicker silgi">강사 음성 · 모션 복습</span><h2>요금표에서 행과 열 찾기</h2><video controls playsinline preload="metadata" src="video/2026-12-18-7cha.mp4" style="width:100%;border-radius:12px"></video><p>강사 설명만 듣기</p><audio controls preload="metadata" style="width:100%" src="audio/2026-12-18-7cha.mp3"></audio><p class="foot">우리컴퓨터학원 / &#128222; 052)258-3388 &#183; 컴퓨터활용능력2급 &#183; 김태희 강사</p></div></section></div>
+
+<script>
+/* ── 세로 스크롤: 진행 막대 + 보이는 카드 모션 ── */
+const deck = document.getElementById('deck');
+let cards = [];
+function visibleCards(){
+  return Array.prototype.filter.call(deck.querySelectorAll('.card'), function(c){ return c.offsetParent !== null; });
+}
+const io = ('IntersectionObserver' in window) ? new IntersectionObserver(function(es){
+  es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('active'); io.unobserve(e.target); } });
+}, { threshold: 0.12 }) : null;
+function refresh(){
+  cards = visibleCards();
+  cards.forEach(function(c){ if(io){ if(!c.classList.contains('active')) io.observe(c); } else { c.classList.add('active'); } });
+  sync();
+}
+function sync(){
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  document.getElementById('bar').style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 100) + '%';
+}
+window.addEventListener('scroll', sync, { passive: true });
+window.addEventListener('resize', sync);
+refresh();
+
+/* ── 퀴즈 ── */
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyHddiC823pPgZohkcL-oC2f6LLJUX8MhSIJGjjE9jhRuX7TE_lmPvBUGPWNwxjH8rj/exec';
+const SHEET_NAME = '2026-12 7차시';
+let studentName = '';
+
+// 수강생 확인용. 실명 대신 이름의 해시값만 둔다(공개 저장소이므로 명단 미게시).
+const NAME_HASHES = [
+  '43f6219126a38785',
+  '19b088b915d1a51a',
+  '8b0c502284228ff2',
+  'f4e48112eb0e3b09',
+  '1b983ef4143d5753',
+  '13dea98299d468f5',
+  '9e3ec3ec0be472cc',
+  '014a3819796e96ac',
+  '5987aab9919ba1f7',
+  '96f61215769e2847',
+  '70fa0164222d62ac',
+  'a25dbdf40b20b56a',
+  '64e7c94683d98bfe',
+  'e87e3049b21ed704'
+];
+
+function normName(s){ return s.replace(/\s/g, ''); }
+
+async function hashName(s){
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('').slice(0,16);
+}
+
+async function startQuiz(){
+  const val = normName(document.getElementById('studentName').value.trim());
+  if(!val){ alert('이름을 입력해주세요.'); return; }
+  let ok = false;
+  try {
+    ok = NAME_HASHES.includes(await hashName(val));
+  } catch(e) {
+    ok = true;   // 구형 브라우저 등으로 확인이 불가하면 막지 않는다
+  }
+  if(!ok){
+    alert('수강생 명단에서 이름을 찾지 못했어요.\n\n· 띄어쓰기 없이 본인 이름을 정확히 입력해주세요.\n· 그래도 안 되면 선생님께 알려주세요.');
+    return;
+  }
+  studentName = val;
+  document.getElementById('nameGate').style.display = 'none';
+  document.getElementById('quizBody').style.display = 'contents';
+  refresh();
+  setTimeout(function(){ const q = document.getElementById('quizBody'); const f = q && q.querySelector('.card'); if(f) f.scrollIntoView({behavior:'smooth', block:'start'}); }, 80);
+}
+
+const quizItems = document.querySelectorAll('.quiz-item');
+let attemptCount = 0;
+
+// 답 선택만 (채점 전에는 정답 공개 안 함, 자유롭게 다시 고를 수 있음)
+quizItems.forEach(item => {
+  const opts = item.querySelectorAll('.quiz-opt');
+  opts.forEach(opt => {
+    opt.addEventListener('click', () => {
+      if(item.dataset.graded === 'true') return;
+      opts.forEach(o => o.classList.remove('selected'));
+      opt.classList.add('selected');
+    });
+  });
+});
+
+// 채점하기: 정답 공개 + 점수 계산 + 구글시트에 기록 (누를 때마다 새 기록 추가)
+function gradeQuiz(){
+  if(!studentName){ alert('이름을 먼저 입력하고 퀴즈를 시작해주세요.'); return; }
+
+  let answered = 0;
+  quizItems.forEach(item => { if(item.querySelector('.quiz-opt.selected')) answered++; });
+  if(answered < quizItems.length){
+    if(!confirm('아직 안 고른 문제가 ' + (quizItems.length - answered) + '개 있어요. 그래도 채점할까요?')) return;
+  }
+
+  let score = 0;
+  const answers = [];
+  const wrongNos = [];
+  quizItems.forEach((item, idx) => {
+    const opts = item.querySelectorAll('.quiz-opt');
+    const selected = item.querySelector('.quiz-opt.selected');
+    const feedback = item.querySelector('.quiz-feedback');
+    let correctText = '';
+    opts.forEach(o => {
+      o.disabled = true;
+      o.classList.remove('selected');
+      if(o.dataset.correct === 'true'){ o.classList.add('correct'); correctText = o.textContent; }
+    });
+    if(selected){
+      const isCorrect = selected.dataset.correct === 'true';
+      if(!isCorrect){ selected.classList.add('wrong'); wrongNos.push(idx + 1); }
+      feedback.textContent = isCorrect ? '정답입니다! 🎉' : "오답입니다. 정답은 '" + correctText + "' 입니다.";
+      feedback.classList.add('show', isCorrect ? 'ok' : 'no');
+      answers.push(isCorrect ? 1 : 0);
+      if(isCorrect) score++;
+    } else {
+      feedback.textContent = "미응답입니다. 정답은 '" + correctText + "' 입니다.";
+      feedback.classList.add('show', 'no');
+      answers.push('');
+      wrongNos.push(idx + 1);
+    }
+    item.dataset.graded = 'true';
+  });
+
+  attemptCount++;
+  const payload = { sheetName: SHEET_NAME, name: studentName, score: score, answers: answers };
+  /* 스무날 동행 앱 연동 — 앱(iframe) 안에서 열렸을 때만 점수를 전달한다.
+     단독으로 열면(window.parent === window) 아무 동작도 하지 않는다. */
+  if (window.parent !== window) {
+    ['https://seumunal.vercel.app', 'http://localhost:5180'].forEach(function (o) {
+      try { window.parent.postMessage({ type: 'QUIZ_RESULT', score: score, total: quizItems.length }, o); } catch (e) {}
+    });
+  }
+  fetch(APPS_SCRIPT_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(payload)
+  }).catch(() => {});
+
+  document.getElementById('submitStatus').textContent =
+    studentName + '님, ' + attemptCount + '회차 채점 완료! 10문제 중 ' + score + '문제 정답 🎉';
+  document.getElementById('retryAllBtn').style.display = 'inline-block';
+  // 틀린 문제 번호를 누르면 그 문제로 바로 이동한다(한 화면에 10문제가 있으므로 카드를 되돌릴 필요가 없다)
+  const wl = document.getElementById('wrongList');
+  if(wrongNos.length){
+    wl.innerHTML = '<p class="msg">틀린 문제 — 눌러서 이동</p><div class="chips-w">' +
+      wrongNos.map(n => '<button type="button" onclick="jumpQ(' + n + ')">' + n + '번</button>').join('') + '</div>';
+  } else {
+    wl.innerHTML = '<p class="msg">전부 맞혔습니다 🎉</p>';
+  }
+}
+
+function jumpQ(n){
+  quizItems[n - 1].scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+// 다시 풀기: 화면만 초기화 (이전에 기록한 점수는 시트에 그대로 남음)
+function retryQuiz(){
+  quizItems.forEach(item => {
+    item.dataset.graded = '';
+    const opts = item.querySelectorAll('.quiz-opt');
+    opts.forEach(o => { o.disabled = false; o.classList.remove('selected', 'correct', 'wrong'); });
+    const feedback = item.querySelector('.quiz-feedback');
+    feedback.classList.remove('show', 'ok', 'no');
+    feedback.textContent = '';
+  });
+  document.getElementById('submitStatus').textContent = '';
+  document.getElementById('retryAllBtn').style.display = 'none';
+  document.getElementById('wrongList').innerHTML = '';
+  quizItems[0].closest('.card').scrollIntoView({ behavior: 'auto', block: 'start' });
+  sync();
+}
+</script>
+
+<script>const demo=document.querySelector('.cross');new IntersectionObserver(entries=>{if(entries[0].isIntersecting)demo.classList.add('play')}).observe(demo);document.querySelector('.redo').onclick=()=>{demo.classList.remove('play');void demo.offsetWidth;demo.classList.add('play')};for(const m of document.querySelectorAll('audio,video'))m.onplay=()=>{for(const other of document.querySelectorAll('audio,video'))if(other!==m)other.pause()};</script></body>
+</html>
