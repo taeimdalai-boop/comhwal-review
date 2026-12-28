@@ -373,12 +373,13 @@ body{background:
 
 <section class="card"><div class="card-inner">
   <span class="kicker">12차시 복습자료</span>
-  <h1>설정 · 프린터 · 네트워크,<br>자료 표현, 시나리오</h1>
-  <p class="lead">Windows 설정부터 문자 코드까지 배우고, 실기는 데이터 표 · 목표값 찾기 · 시나리오를 했습니다.</p>
+  <h1>설정 · 프린터 · 네트워크,<br>자료 표현,<br>분석 작업 · 매크로</h1>
+  <p class="lead">Windows 설정부터 문자 코드까지 배우고, 실기는 데이터 표 · 목표값 찾기 · 시나리오 · 통합 · 매크로를 했습니다.</p>
   <div class="panel">
     <div class="row"><span class="n">1</span><span class="b"><b>Windows</b> — 설정 · 접근성 · 프린터 · 디스크 · 명령 프롬프트</span></div>
     <div class="row"><span class="n">2</span><span class="b"><b>컴퓨터 일반</b> — 네트워크 · 컴퓨터 분류 · 자료 단위 · 문자 코드</span></div>
-    <div class="row"><span class="n">3</span><span class="b"><b>분석 작업</b> — 피벗 복습 · 데이터 표 · 목표값 찾기 · <b>시나리오</b></span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>분석 작업</b> — 피벗 복습 · 데이터 표 · 목표값 찾기 · <b>시나리오</b> · 통합</span></div>
+    <div class="row"><span class="n">4</span><span class="b"><b>매크로</b> — 기록 · 단추와 도형 연결</span></div>
   </div>
   <p class="mute">위에서 아래로 내려가며 보세요. 맨 아래에 미니 퀴즈 10문제가 있습니다.</p>
 </div></section>
@@ -693,6 +694,48 @@ body{background:
 </div></section>
 
 <section class="card"><div class="card-inner">
+  <span class="kicker silgi">분석 작업 · 통합</span>
+  <h2>여러 표를 하나로 모으기</h2>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>1</b> 결과가 시작될 <b>왼쪽 위 셀</b> 선택 › 데이터 › <b>통합</b></span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>2</b> 함수 선택 — 합계 · 평균 · 최대 등</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>3</b> 참조 영역에 표를 하나씩 선택하고 <b>추가</b></span></div>
+    <div class="row"><span class="n">4</span><span class="b"><b>4</b> 사용할 레이블 — 첫 행 · 왼쪽 열 (있는 것만 체크) › 확인</span></div>
+    <div class="row"><span class="n">5</span><span class="b"><b>원본 데이터에 연결</b> — 원본이 바뀌면 결과도 갱신. 원본과 결과가 같은 시트면 사용 불가</span></div>
+    <div class="row"><span class="n">6</span><span class="b"><b>와일드카드</b> — <code>현대*</code> 처럼 레이블을 먼저 입력해 두고 통합</span></div>
+  </div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">매크로 ①</span>
+  <h2>기록하기</h2>
+  <table class="wrapfirst">
+    <tr><th>항목</th><th>방법</th></tr>
+    <tr><td>셀 포인터</td><td>작업 영역 바깥에 두고 시작</td></tr>
+    <tr><td>시작</td><td>개발 도구 › 매크로 기록</td></tr>
+    <tr><td>매크로 이름</td><td>문제가 지정한 이름</td></tr>
+    <tr><td>바로 가기 키</td><td>소문자 = Ctrl + 문자<br>대문자 = Ctrl + Shift + 문자</td></tr>
+    <tr><td>저장 위치</td><td>현재 통합 문서(기본값)</td></tr>
+    <tr><td>파일 형식</td><td>매크로를 포함한 통합 문서(.xlsm)</td></tr>
+  </table>
+  <div class="callout note"><b>순서</b>바깥에서 시작 › 기록 › 문제의 동작 › <b>기록 중지</b> › 단추 · 도형 › 매크로 지정 › 검증</div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">매크로 ②</span>
+  <h2>단추 · 도형에 연결</h2>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>양식 컨트롤 단추</b> — 개발 도구 › 삽입 › 단추. 그리면 매크로 지정 창이 자동으로 뜸</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>도형</b> — 삽입 › 도형 › 그린 뒤 <b>오른쪽 단추 › 매크로 지정</b></span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>셀에 맞추기</b> — Alt 누른 채 드래그</span></div>
+    <div class="row"><span class="n">4</span><span class="b"><b>단추 글자 수정</b> — 오른쪽 단추 › 텍스트 편집</span></div>
+    <div class="row"><span class="n">5</span><span class="b"><b>검증</b> — 결과를 지우고 단추를 눌러 같은 결과가 나오는지 확인</span></div>
+    <div class="row"><span class="n">6</span><span class="b"><b>잘못 기록</b> — 개발 도구 › 매크로 › 삭제 후 다시 기록</span></div>
+  </div>
+  <div class="callout note"><b>주의</b>기록 중지 전에 단추 · 도형을 그리면 그 동작까지 기록됩니다.</div>
+</div></section>
+
+<section class="card"><div class="card-inner">
   <span class="kicker silgi">연습 · 숙제</span>
   <h2>다음 시간 전까지</h2>
   <div class="panel">
@@ -714,8 +757,9 @@ body{background:
     <div class="row"><span class="n">5</span><span class="b"><span class="trap-x">✕ 조각 모음으로 용량이 늘어난다고 생각</span><span class="trap-o">○ 속도 향상 · 용량은 디스크 정리</span></span></div>
     <div class="row"><span class="n">6</span><span class="b"><span class="trap-x">✕ 2bit = 1바이트</span><span class="trap-o">○ 8bit = 1바이트</span></span></div>
     <div class="row"><span class="n">7</span><span class="b"><span class="trap-x">✕ 해밍 코드를 문자 코드로 분류</span><span class="trap-o">○ 오류 검출 · 교정 코드</span></span></div>
-    <div class="row"><span class="n">8</span><span class="b"><span class="trap-x">✕ 데이터 표 결과의 일부만 지우려 함</span><span class="trap-o">○ 결과 범위 전체를 선택해 Delete</span></span></div>
-    <div class="row"><span class="n">9</span><span class="b"><span class="trap-x">✕ 요약 시트 문제에서 «표시»를 누름</span><span class="trap-o">○ «요약»으로 마무리</span></span></div>
+    <div class="row"><span class="n">8</span><span class="b"><span class="trap-x">✕ 기록 중지 전에 단추를 그림</span><span class="trap-o">○ 기록 중지를 먼저 누르고 그림</span></span></div>
+    <div class="row"><span class="n">9</span><span class="b"><span class="trap-x">✕ 데이터 표 결과의 일부만 지우려 함</span><span class="trap-o">○ 결과 범위 전체를 선택해 Delete</span></span></div>
+    <div class="row"><span class="n">10</span><span class="b"><span class="trap-x">✕ 요약 시트 문제에서 «표시»를 누름</span><span class="trap-o">○ «요약»으로 마무리</span></span></div>
   </div>
 </div></section>
 
@@ -829,6 +873,8 @@ body{background:
     <div class="row"><span class="n">&#10003;</span><span class="b">문자 코드 6 · 7 · 8 · 16을 외운다</span></div>
     <div class="row"><span class="n">&#10003;</span><span class="b">데이터 표와 목표값 찾기를 할 수 있다</span></div>
     <div class="row"><span class="n">&#10003;</span><span class="b">시나리오 요약을 지정한 위치에 만든다</span></div>
+    <div class="row"><span class="n">&#10003;</span><span class="b">통합에서 참조 영역을 추가하고 레이블을 고른다</span></div>
+    <div class="row"><span class="n">&#10003;</span><span class="b">매크로를 기록하고 단추 · 도형에 연결한다</span></div>
     <div class="row"><span class="n">&#10003;</span><span class="b">오늘 미니 퀴즈 10문제 다시 풀어보기</span></div>
   </div>
 </div></section>
