@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>컴활2급 엑셀 13차시 복습카드 (2026.12)</title>
+<style>
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css');
+:root{
+  --blue:#2563EB; --blue-d:#1D4ED8; --blue-l:#EFF4FF;
+  --red:#DC2626; --red-l:#FEF2F2;
+  --amber:#B45309; --amber-l:#FFFBEB;
+  --green:#047857; --green-l:#ECFDF5;
+  --ink:#111827; --mute:#6B7280; --line:#E5E7EB; --bg:#F3F6FB;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;height:100%;overflow:hidden;}
+body{
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,sans-serif;
+  color:var(--ink); line-height:1.6;
+  background:
+    radial-gradient(ellipse at 12% 58%, #d7f4e7 0%, transparent 60%),
+    radial-gradient(ellipse at 88% 12%, #e5d8f7 0%, transparent 62%),
+    linear-gradient(150deg, #f8faf9 0%, #edf7f5 70%, #f5f7fb 100%);
+  display:flex; flex-direction:column;
+}
+code,.mono{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;}
+
+/* ── 상단 바 ── */
+.topbar{
+  flex:0 0 auto; background:#fff; border-bottom:1px solid var(--line);
+  padding:10px 16px calc(10px + env(safe-area-inset-top)) 16px;
+  padding-top:calc(10px + env(safe-area-inset-top));
+  display:flex; align-items:center; gap:10px;
+}
+.topbar .t{font-size:14px; font-weight:700; letter-spacing:-0.3px;}
+.topbar .d{font-size:12px; color:var(--mute); margin-left:auto;}
+.progress{flex:0 0 auto; height:3px; background:var(--line);}
+.progress>i{display:block; height:100%; width:0; background:var(--blue); transition:width .25s;}
+
+/* ── 카드 덱 ── */
+.deck{
+  flex:1 1 auto; display:flex; overflow-x:auto; overflow-y:hidden;
+  scroll-snap-type:x mandatory; scroll-behavior:smooth;
+  -webkit-overflow-scrolling:touch; scrollbar-width:none;
+}
+.deck::-webkit-scrollbar{display:none;}
+.card{
+  flex:0 0 100%; width:100%; scroll-snap-align:center; scroll-snap-stop:always;
+  overflow-y:auto; -webkit-overflow-scrolling:touch;
+  padding:22px 18px calc(28px + env(safe-area-inset-bottom)) 18px;
+}
+.card-inner{max-width:620px; margin:0 auto;}
+
+.kicker{
+  display:inline-block; font-size:11px; font-weight:800; letter-spacing:0.08em;
+  color:var(--blue); background:var(--blue-l); border-radius:999px; padding:5px 11px; margin-bottom:12px;
+}
+.kicker.silgi{color:var(--green); background:var(--green-l);}
+.kicker.pilgi{color:var(--amber); background:var(--amber-l);}
+h1{font-size:30px; line-height:1.3; margin:0 0 12px; letter-spacing:-0.8px;}
+h2{font-size:23px; line-height:1.34; margin:0 0 14px; letter-spacing:-0.5px;}
+p{margin:0 0 12px; font-size:16px;}
+.lead{font-size:17px; color:#374151;}
+.mute{color:var(--mute); font-size:14px;}
+.trap-x{color:#8A93A3; font-size:14px; font-weight:400;}
+.trap-o{display:block; margin-top:5px; color:var(--blue-d); font-size:17px; font-weight:700; line-height:1.45;}
+.trap-o code{font-size:15px;}
+
+.panel{background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 16px 4px; margin:0 0 14px;}
+.panel.flat{padding-bottom:16px;}
+.row{display:flex; gap:11px; padding:10px 0; border-bottom:1px solid #F1F3F7;}
+.row:last-child{border-bottom:none;}
+.row .n{flex:0 0 auto; width:22px; height:22px; border-radius:7px; background:var(--blue); color:#fff;
+  font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center; margin-top:2px;}
+.row .b{flex:1 1 auto; font-size:15px;}
+.row .b b{color:var(--blue-d);}
+
+kbd{display:inline-block; font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:600;
+  background:#fff; border:1px solid #CBD5E1; border-bottom-width:2px; border-radius:6px; padding:2px 7px; color:#0F172A;}
+code{background:var(--blue-l); color:var(--blue-d); padding:2px 6px; border-radius:5px; font-size:14px; font-weight:600;}
+
+.callout{border-radius:12px; padding:14px 15px; margin:0 0 14px; font-size:15px;}
+.callout>b:first-child{display:block; margin-bottom:5px; font-size:14px;}  /* 제목용. 본문 속 <b>까지 블록이 되면 문장이 토막난다 */
+.callout.warn{background:var(--red-l); border:1px solid #FCA5A5;} .callout.warn b{color:var(--red);}
+.callout.tip{background:var(--green-l); border:1px solid #A7F3D0;} .callout.tip b{color:var(--green);}
+.callout.note{background:var(--amber-l); border:1px solid #FDE68A;} .callout.note b{color:var(--amber);}
+
+table{width:100%; border-collapse:collapse; font-size:14px; margin:0 0 14px; background:#fff;
+  border:1px solid var(--line); border-radius:12px; overflow:hidden;}
+th,td{border-bottom:1px solid var(--line); padding:10px 11px; text-align:left; vertical-align:middle;}
+tr:last-child th,tr:last-child td{border-bottom:none;}
+th{background:#F8FAFF; font-weight:700; font-size:13px; color:#334155;}
+td:first-child{font-weight:600; white-space:nowrap;}
+.wrapfirst td:first-child{white-space:normal; width:40%;}
+
+/* 비교 블록 */
+.vs{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0 0 14px;}
+.vs>div{background:#fff; border:1px solid var(--line); border-radius:12px; padding:13px;}
+.vs h4{margin:0 0 7px; font-size:14px;}
+.vs .l h4{color:var(--blue);} .vs .r h4{color:var(--amber);}
+.vs p{font-size:14px; margin:0;}
+
+/* 도해 */
+.fig{background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 10px 10px; margin:0 0 14px;}
+.svg-wrap{overflow-x:auto; -webkit-overflow-scrolling:touch;}
+.svg-wrap svg{display:block;}
+.fig figcaption{font-size:13px; color:var(--mute); text-align:center; margin-top:9px; padding:0 6px;}
+
+/* ── 퀴즈 ── */
+.gate{background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px 16px; text-align:center;}
+.gate input{width:100%; max-width:260px; font-size:17px; padding:12px 14px; margin:12px 0;
+  border:1px solid #CBD5E1; border-radius:10px; font-family:inherit; text-align:center;}
+.btn{font-family:inherit; font-size:16px; font-weight:700; border:none; border-radius:10px;
+  padding:13px 24px; cursor:pointer; background:var(--blue); color:#fff;}
+.btn:active{background:var(--blue-d);}
+.btn.ghost{background:#fff; color:var(--blue); border:1.5px solid var(--blue);}
+.quiz-item .q{font-size:17px; font-weight:700; line-height:1.45; margin:0 0 14px;}
+.quiz-opt{display:block; width:100%; text-align:left; font-family:inherit; font-size:15.5px; line-height:1.45;
+  background:#fff; border:1.5px solid var(--line); border-radius:11px; padding:13px 14px; margin-bottom:9px; cursor:pointer; color:var(--ink);}
+.quiz-opt.selected{border-color:var(--blue); background:var(--blue-l);}
+.quiz-opt.correct{border-color:var(--green); background:var(--green-l); font-weight:700;}
+.quiz-opt.wrong{border-color:var(--red); background:var(--red-l);}
+.quiz-opt:disabled{cursor:default;}
+.quiz-feedback{display:none; font-size:14.5px; font-weight:600; padding:11px 13px; border-radius:10px; margin-top:4px;}
+.quiz-feedback.show{display:block;}
+.quiz-feedback.ok{background:var(--green-l); color:var(--green);}
+.quiz-feedback.no{background:var(--red-l); color:var(--red);}
+#submitStatus{font-size:16px; font-weight:700; color:var(--blue-d); margin:14px 0 0; min-height:24px;}
+
+/* ── 하단 내비 ── */
+.nav{
+  flex:0 0 auto; background:#fff; border-top:1px solid var(--line);
+  padding:9px 14px calc(9px + env(safe-area-inset-bottom)) 14px;
+  display:flex; align-items:center; gap:12px;
+}
+.nav button{white-space:nowrap;font-family:inherit; font-size:14px; font-weight:700; border:1px solid var(--line);
+  background:#fff; color:var(--ink); border-radius:9px; padding:9px 15px; cursor:pointer;}
+.nav button:disabled{opacity:.35; cursor:default;}
+.dots{flex:1 1 auto; display:flex; gap:5px; justify-content:center; flex-wrap:wrap;}
+.dots i{width:6px; height:6px; border-radius:50%; background:#D1D5DB; cursor:pointer;}
+.dots i.on{background:var(--blue); transform:scale(1.4);}
+.counter{font-size:12px; color:var(--mute); font-variant-numeric:tabular-nums; min-width:42px; text-align:center;}
+
+.foot{text-align:center; font-size:13px; color:var(--mute); margin-top:22px; padding-top:16px; border-top:1px solid var(--line);}
+
+/* ── 모션 ──
+   원칙(CEO 지시 2026-10-13): «무슨 일이 일어나는지» 보여 줄 때만 움직인다.
+   글자만 나타나거나 깜박이는 효과는 쓰지 않는다. 움직이는 것은 글자가 아니라 «설명하는 대상»이다.
+   기본 상태 = 최종 상태. 애니메이션은 시작 상태(from)만 정의하고 both로 지연 구간에도 시작 상태를 유지한다.
+   보고 있는 카드(.active)에서만 재생된다. */
+/* 키보드 키가 차례로 눌리는 모습 */
+.keyseq{display:flex; gap:7px; align-items:center; flex-wrap:wrap; margin:0 0 14px;}
+.keyseq kbd{opacity:1;}
+.card.active .keyseq kbd{animation:press .5s ease-out both; animation-delay:calc(var(--i,0)*.45s + .5s);}
+@keyframes press{
+  0%{opacity:.35; transform:translateY(0) scale(1);}
+  35%{opacity:1; transform:translateY(3px) scale(.94); background:var(--blue); color:#fff; border-color:var(--blue-d);}
+  100%{opacity:1; transform:translateY(0) scale(1); background:var(--blue-l); color:var(--blue-d); border-color:#93B4F7;}
+}
+.keyseq .arw{color:var(--mute); font-size:13px;}
+.keyseq .res{font-size:14px; font-weight:700; color:var(--green);}
+.card.active .keyseq .res{animation:rise .4s ease-out both; animation-delay:2.4s;}
+
+/* 테두리가 그려지는 모습 */
+.card.active .draw{stroke-dasharray:var(--len,300); stroke-dashoffset:var(--len,300);
+  animation:drawline .9s ease-out forwards; animation-delay:var(--d,2.6s);}
+@keyframes drawline{to{stroke-dashoffset:0;}}
+
+
+/* 도해 안의 단계 모션 */
+.card.active .a-in{animation:a-in .45s ease-out both; animation-delay:var(--d,0s);}
+@keyframes a-in{from{opacity:0;}}
+.card.active .a-pop{transform-box:fill-box; transform-origin:center; animation:a-pop .45s cubic-bezier(.3,1.6,.5,1) both; animation-delay:var(--d,0s);}
+@keyframes a-pop{from{opacity:0; transform:scale(.4);}}
+.card.active .a-growx{transform-box:fill-box; transform-origin:left center; animation:a-growx .6s ease-out both; animation-delay:var(--d,0s);}
+@keyframes a-growx{from{transform:scaleX(0);}}
+.card.active .a-growy{transform-box:fill-box; transform-origin:center top; animation:a-growy .6s ease-out both; animation-delay:var(--d,0s);}
+@keyframes a-growy{from{transform:scaleY(0);}}
+/* 설명하는 대상(행·열)이 깜박이며 강조된다 — 끝나면 강조된 채로 남는다 */
+.card.active .a-flash{animation:a-flash 1.6s ease-in-out both; animation-delay:var(--d,0s);}
+@keyframes a-flash{0%{opacity:0;}12%{opacity:1;}30%{opacity:.2;}48%{opacity:1;}66%{opacity:.2;}84%{opacity:1;}100%{opacity:1;}}
+/* 입력한 값이 자기 자리(왼쪽·오른쪽)로 붙는다 */
+.card.active .a-fromr{animation:a-fromr .6s ease-out both; animation-delay:var(--d,0s);}
+@keyframes a-fromr{from{transform:translateX(100px); opacity:0;}}
+.card.active .a-froml{animation:a-froml .6s ease-out both; animation-delay:var(--d,0s);}
+@keyframes a-froml{from{transform:translateX(-100px); opacity:0;}}
+/* 열 너비를 좁히면 보이는 모습이 데이터마다 달라진다 */
+.card.active .a-shrinkb{transform-box:fill-box; transform-origin:left center; animation:a-shrinkb 1.1s ease-in-out both; animation-delay:var(--d,.9s);}
+@keyframes a-shrinkb{from{transform:scaleX(1.75);}}
+.card.active .a-shrinkn{transform-box:fill-box; transform-origin:left center; animation:a-shrinkn 1.1s ease-in-out both; animation-delay:var(--d,.9s);}
+@keyframes a-shrinkn{from{transform:scaleX(1.5);}}
+.card.active .a-slide60{animation:a-slide60 1.1s ease-in-out both; animation-delay:var(--d,.9s);}
+@keyframes a-slide60{from{transform:translateX(60px);}}
+.a-wideout{opacity:0;}
+.card.active .a-wideout{animation:a-wideout 1.1s ease-in-out both; animation-delay:var(--d,.9s);}
+@keyframes a-wideout{0%{opacity:1; transform:none;}60%{opacity:0;}100%{opacity:0; transform:translateX(-50px);}}
+.card.active .a-narrowin{animation:a-narrowin 1.1s ease-in-out both; animation-delay:var(--d,.9s);}
+@keyframes a-narrowin{0%{opacity:0; transform:translateX(50px);}55%{opacity:0;}100%{opacity:1; transform:none;}}
+
+/* 값이 다른 값으로 바뀌는 모습 (A가 사라지고 B가 나타난다) */
+.a-swapout{opacity:0;}
+.card.active .a-swapout{animation:a-swapout .5s ease-in-out both; animation-delay:var(--d,0s);}
+@keyframes a-swapout{0%{opacity:1;}100%{opacity:0;}}
+.card.active .a-swapin{animation:a-swapin .5s ease-in-out both; animation-delay:var(--d,0s);}
+@keyframes a-swapin{from{opacity:0;}}
+/* 셀 포인터가 움직인다 (--fx/--fy = 출발 위치와의 차이) */
+.card.active .a-move{animation:a-move .9s ease-in-out both; animation-delay:var(--d,0s);}
+@keyframes a-move{from{transform:translate(var(--fx,0px),var(--fy,0px));}}
+
+@media (prefers-reduced-motion: reduce){
+  .card.active .keyseq kbd,.card.active .keyseq .res,.card.active .draw,
+  .card.active [class*="a-"]{animation:none;}
+  .card.active .draw{stroke-dashoffset:0;}
+}
+
+/* 실제 Windows 엑셀 캡처 — 파일이 없으면 onerror로 자리째 사라진다 */
+.fig.shot{display:none;}  /* 사진이 실제로 뜬 뒤에만 보인다 — 없으면 학생 화면에 빈 자리가 생기지 않는다 */
+.shot .svg-wrap{overflow-x:auto;}
+.shot a{display:block;}
+.shot img{display:block; width:100%; height:auto; border-radius:8px; border:1px solid var(--line);}
+
+.quiz-item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 14px 8px;margin:0 0 14px;}
+.quiz-item .q{display:flex;gap:9px;align-items:flex-start;}
+.qt{flex:1 1 auto;min-width:0;}
+.qn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:var(--blue);color:#fff;font-size:13px;font-weight:800;margin-top:-1px;}
+#wrongList{margin:12px 0 0;}
+#wrongList .msg{font-size:14px;font-weight:700;color:var(--ink);margin:0 0 8px;}
+#wrongList .chips-w{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;}
+#wrongList button{font-family:inherit;font-size:14px;font-weight:800;border:1.5px solid var(--red);background:var(--red-l);color:var(--red);border-radius:999px;padding:7px 15px;cursor:pointer;}
+@media (min-width:700px){
+  h1{font-size:36px;} h2{font-size:26px;}
+  .card{padding:34px 24px;}
+}
+
+/* ── 마지막 장: 영상 + 음성 복습 ── */
+.video-review{margin:0 0 14px;background:#111827;border-radius:16px;overflow:hidden;box-shadow:0 12px 30px rgba(17,24,39,.18)}
+.review-video{display:block;width:100%;aspect-ratio:16/9;background:#111827}
+.video-copy{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 13px;color:#E5E7EB;font-size:12px;font-weight:750}
+.video-copy b{color:#FCD34D}.audio-review{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 10px 30px rgba(37,99,235,.08)}
+.player-controls{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center}.player-controls button{min-height:42px;border:1px solid #CBD5E1;border-radius:10px;background:#fff;color:var(--ink);padding:8px 11px;font:750 13px inherit;cursor:pointer}.player-controls .main-play{background:var(--blue);border-color:var(--blue);color:#fff}.speed-wrap{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:40px;border:1px solid #CBD5E1;border-radius:10px;font-size:13px;font-weight:750}.speed-wrap select{border:0;background:transparent;color:var(--blue-d);font:inherit;outline:none}.timeline{position:relative;margin-top:15px;padding-top:8px}.seek-bar{display:block;width:100%;margin:0;accent-color:var(--blue);cursor:pointer}.chapter-marks{position:absolute;left:7px;right:7px;top:13px;height:8px;pointer-events:none}.chapter-marks i{position:absolute;width:3px;height:11px;border-radius:3px;background:#F59E0B;transform:translateX(-1px)}.time-row{display:flex;justify-content:space-between;margin-top:3px;color:var(--mute);font-size:12px;font-variant-numeric:tabular-nums}.chapter-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:14px}.chapter-btn{display:flex;align-items:center;gap:8px;border:1px solid #CBD5E1;border-radius:9px;background:#fff;color:var(--ink);padding:9px 10px;text-align:left;font:750 12px/1.25 inherit;cursor:pointer}.chapter-btn time{flex:0 0 auto;color:var(--blue-d);font-family:'JetBrains Mono',monospace}.chapter-btn.active{border-color:#93C5FD;background:#EFF6FF;color:var(--blue-d)}.audio-note{margin:12px 0 0;color:var(--mute);font-size:12px;text-align:center}@media(max-width:560px){.chapter-grid{grid-template-columns:1fr}}
+
+.fig.shot{display:block;padding:12px;text-align:center}.shot img{display:block;max-width:100%;max-height:360px;width:auto;height:auto;margin:auto;object-fit:contain}.shot a{display:block}.shot a:focus-visible{outline:3px solid #2563eb;outline-offset:3px}.fig svg{max-width:100%;height:auto}.card.active .draw{stroke-dasharray:var(--len,240);stroke-dashoffset:var(--len,240);animation:drawline .9s ease-out forwards;animation-delay:var(--d,0s)}
+@media(prefers-reduced-motion:reduce){.card.active .draw{animation:none;stroke-dashoffset:0}.card.active [class*="a-"]{animation:none}.card.active .a-swapout{display:none}.card.active .a-swapin{opacity:1}}
+
+.summary-list{margin:0 0 16px;border-top:2px solid #315ea8;background:#fff}.summary-row{display:grid;grid-template-columns:minmax(100px,29%) 1fr;gap:12px;padding:12px 10px;border-bottom:1px solid #e2e8f0;line-height:1.5;font-size:15px}.summary-row strong{color:#164287}.summary-row span{min-width:0;color:#1f2937}.concept svg{display:block;width:100%;height:auto}.card.active .concept .step{animation:step-in .45s ease-out both;animation-delay:var(--d)}@keyframes step-in{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}@media(max-width:400px){.summary-row{grid-template-columns:95px 1fr;gap:8px;font-size:14px}}@media(prefers-reduced-motion:reduce){.card.active .concept .step{animation:none}}
+
+/* 학습 카드 주변 장식: 본문과 조작 영역을 가리지 않도록 배치 */
+.ambient-stickers{position:fixed;inset:48px 0 58px;z-index:0;pointer-events:none;overflow:hidden;}
+.ambient-stickers i,.card-inner::before,.card-inner::after{background-image:url('assets/review-stickers.png');background-repeat:no-repeat;background-size:200% 200%;pointer-events:none;}
+.ambient-stickers i{position:absolute;width:clamp(82px,10vw,135px);aspect-ratio:1;filter:drop-shadow(0 10px 12px rgba(78,82,110,.10));}
+.ambient-stickers .laptop{left:2%;top:8%;background-position:0 0;}
+.ambient-stickers .book{right:2%;top:12%;background-position:100% 0;}
+.ambient-stickers .list{left:3%;bottom:9%;background-position:0 100%;}
+.ambient-stickers .star{right:3%;bottom:8%;background-position:100% 100%;}
+.deck{position:relative;z-index:1;}
+@media(max-width:900px){
+  .ambient-stickers{display:none;}
+  .card-inner{position:relative;padding-top:72px;}
+  .card-inner::before,.card-inner::after{content:"";position:absolute;top:0;width:68px;height:68px;}
+  .card-inner::before{right:73px;background-position:0 0;}
+  .card-inner::after{right:0;background-position:100% 0;}
+  .card:nth-of-type(4n+2) .card-inner::before,.card:nth-of-type(4n+3) .card-inner::before{background-position:0 100%;}
+  .card:nth-of-type(4n+2) .card-inner::after,.card:nth-of-type(4n+3) .card-inner::after{background-position:100% 100%;}
+}
+
+/* 세로 스크롤 */
+html,body{height:auto;overflow:visible;}
+body{display:block;}
+.topbar{position:sticky;top:0;z-index:30;}
+.progress{position:fixed;top:0;left:0;right:0;z-index:40;height:3px;}
+.deck{display:block;overflow:visible;scroll-snap-type:none;scroll-behavior:auto;}
+.card{width:auto;overflow:visible;scroll-snap-align:none;scroll-snap-stop:normal;padding:36px 18px 40px 18px;}
+.card + .card{border-top:10px solid #E9EDF4;}
+.nav{display:none !important;}
+/* 학습 카드 주변 장식: 본문과 조작 영역을 가리지 않도록 배치 */
+.ambient-stickers{position:fixed;inset:48px 0 0;z-index:0;pointer-events:none;overflow:hidden;}
+.ambient-stickers i,.card-inner::before,.card-inner::after{background-image:url('assets/review-stickers.png');background-repeat:no-repeat;background-size:200% 200%;pointer-events:none;}
+.ambient-stickers i{position:absolute;width:clamp(82px,10vw,135px);aspect-ratio:1;filter:drop-shadow(0 10px 12px rgba(78,82,110,.10));}
+.ambient-stickers .laptop{left:2%;top:8%;background-position:0 0;}
+.ambient-stickers .book{right:2%;top:12%;background-position:100% 0;}
+.ambient-stickers .list{left:3%;bottom:9%;background-position:0 100%;}
+.ambient-stickers .star{right:3%;bottom:8%;background-position:100% 100%;}
+.deck{position:relative;z-index:1;}
+@media(max-width:900px){
+  .ambient-stickers{display:none;}
+  .card-inner{position:relative;padding-top:72px;}
+  .card-inner::before,.card-inner::after{content:"";position:absolute;top:0;width:68px;height:68px;}
+  .card-inner::before{right:73px;background-position:0 0;}
+  .card-inner::after{right:0;background-position:100% 0;}
+  .card:nth-of-type(4n+2) .card-inner::before,.card:nth-of-type(4n+3) .card-inner::before{background-position:0 100%;}
+  .card:nth-of-type(4n+2) .card-inner::after,.card:nth-of-type(4n+3) .card-inner::after{background-position:100% 100%;}
+}
+body{background:
+    radial-gradient(ellipse at 12% 58%, #d7f4e7 0%, transparent 60%),
+    radial-gradient(ellipse at 88% 12%, #e5d8f7 0%, transparent 62%),
+    linear-gradient(150deg, #f8faf9 0%, #edf7f5 70%, #f5f7fb 100%);
+  background-attachment:fixed;}
+.card + .card{border-top:1px solid rgba(37,99,235,.14);}
+</style>
+<style>code{overflow-wrap:anywhere;word-break:break-all;white-space:normal}.row .b{min-width:0;overflow-wrap:anywhere}.card-inner td,.card-inner th{overflow-wrap:anywhere}.fx{white-space:pre-wrap;overflow-wrap:anywhere;background:#eff6ff;color:#17365a;padding:14px;border-radius:10px;font:600 14px/1.55 monospace;margin:0 0 14px}</style><style>.wi1{opacity:0}@media (prefers-reduced-motion:no-preference){.wi1{animation:wi1 18s linear infinite}}@keyframes wi1{0%,16%{opacity:1}17%,100%{opacity:0}}@media (prefers-reduced-motion:no-preference){.wi2{animation:wi2 18s linear infinite}}@keyframes wi2{0%,100%{opacity:1}}.wi3{opacity:0}@media (prefers-reduced-motion:no-preference){.wi3{animation:wi3 18s linear infinite}}@keyframes wi3{0%,16%{opacity:0}17%,32%{opacity:1}33%,100%{opacity:0}}@media (prefers-reduced-motion:no-preference){.wi4{animation:wi4 18s linear infinite}}@keyframes wi4{0%,16%{opacity:0}17%,100%{opacity:1}}.wi5{opacity:0}@media (prefers-reduced-motion:no-preference){.wi5{animation:wi5 18s linear infinite}}@keyframes wi5{0%,32%{opacity:0}33%,48%{opacity:1}49%,100%{opacity:0}}@media (prefers-reduced-motion:no-preference){.wi6{animation:wi6 18s linear infinite}}@keyframes wi6{0%,32%{opacity:0}33%,100%{opacity:1}}.wi7{opacity:0}@media (prefers-reduced-motion:no-preference){.wi7{animation:wi7 18s linear infinite}}@keyframes wi7{0%,48%{opacity:0}49%,64%{opacity:1}65%,100%{opacity:0}}@media (prefers-reduced-motion:no-preference){.wi8{animation:wi8 18s linear infinite}}@keyframes wi8{0%,48%{opacity:0}49%,100%{opacity:1}}.wi9{opacity:0}@media (prefers-reduced-motion:no-preference){.wi9{animation:wi9 18s linear infinite}}@keyframes wi9{0%,64%{opacity:0}65%,78%{opacity:1}79%,100%{opacity:0}}@media (prefers-reduced-motion:no-preference){.wi10{animation:wi10 18s linear infinite}}@keyframes wi10{0%,64%{opacity:0}65%,100%{opacity:1}}.wi11{opacity:0}@media (prefers-reduced-motion:no-preference){.wi11{animation:wi11 18s linear infinite}}@keyframes wi11{0%,78%{opacity:0}79%,99%{opacity:1}100%,100%{opacity:0}}@media (prefers-reduced-motion:no-preference){.wi12{animation:wi12 18s linear infinite}}@keyframes wi12{0%,78%{opacity:0}79%,100%{opacity:1}}.wi13{opacity:0}@media (prefers-reduced-motion:no-preference){.wi13{animation:wi13 18s linear infinite}}@keyframes wi13{0%,24%{opacity:0}25%,48%{opacity:1}49%,100%{opacity:0}}.wi14{opacity:0}@media (prefers-reduced-motion:no-preference){.wi14{animation:wi14 18s linear infinite}}@keyframes wi14{0%,16%{opacity:1}17%,100%{opacity:0}}.wi15{opacity:0}@media (prefers-reduced-motion:no-preference){.wi15{animation:wi15 18s linear infinite}}@keyframes wi15{0%,16%{opacity:0}17%,32%{opacity:1}33%,100%{opacity:0}}.wi16{opacity:0}@media (prefers-reduced-motion:no-preference){.wi16{animation:wi16 18s linear infinite}}@keyframes wi16{0%,32%{opacity:0}33%,48%{opacity:1}49%,100%{opacity:0}}.wi17{opacity:0}@media (prefers-reduced-motion:no-preference){.wi17{animation:wi17 18s linear infinite}}@keyframes wi17{0%,48%{opacity:0}49%,64%{opacity:1}65%,100%{opacity:0}}.wi18{opacity:0}@media (prefers-reduced-motion:no-preference){.wi18{animation:wi18 18s linear infinite}}@keyframes wi18{0%,64%{opacity:0}65%,78%{opacity:1}79%,100%{opacity:0}}@media (prefers-reduced-motion:no-preference){.wi19{animation:wi19 18s linear infinite}}@keyframes wi19{0%,78%{opacity:0}79%,100%{opacity:1}}@keyframes par{0%{transform:translateX(-118px)}70%,100%{transform:translateX(118px)}}@keyframes ser{0%{transform:translateX(-262px)}100%{transform:translateX(262px)}}@media (prefers-reduced-motion:no-preference){.mv-par{animation:par 5s linear infinite}.mv-ser{animation:ser 5s linear infinite}}.wi20{opacity:0}@media (prefers-reduced-motion:no-preference){.wi20{animation:wi20 18s linear infinite}}@keyframes wi20{0%,50%{opacity:1}51%,100%{opacity:0}}.wi21{opacity:0}@media (prefers-reduced-motion:no-preference){.wi21{animation:wi21 18s linear infinite}}@keyframes wi21{0%,26%{opacity:0}27%,44%{opacity:1}45%,100%{opacity:0}}.wi22{opacity:0}@media (prefers-reduced-motion:no-preference){.wi22{animation:wi22 18s linear infinite}}@keyframes wi22{0%,32%{opacity:0}33%,44%{opacity:1}45%,100%{opacity:0}}.wi23{opacity:0}@media (prefers-reduced-motion:no-preference){.wi23{animation:wi23 18s linear infinite}}@keyframes wi23{0%,50%{opacity:0}51%,66%{opacity:1}67%,100%{opacity:0}}@media (prefers-reduced-motion:no-preference){.wi24{animation:wi24 18s linear infinite}}@keyframes wi24{0%,66%{opacity:0}67%,100%{opacity:1}}@media (prefers-reduced-motion:no-preference){.wi25{animation:wi25 18s linear infinite}}@keyframes wi25{0%,72%{opacity:0}73%,100%{opacity:1}}.wi26{opacity:0}@media (prefers-reduced-motion:no-preference){.wi26{animation:wi26 18s linear infinite}}@keyframes wi26{0%,16%{opacity:1}17%,100%{opacity:0}}.wi27{opacity:0}@media (prefers-reduced-motion:no-preference){.wi27{animation:wi27 18s linear infinite}}@keyframes wi27{0%,16%{opacity:0}17%,50%{opacity:1}51%,100%{opacity:0}}.wi28{opacity:0}@media (prefers-reduced-motion:no-preference){.wi28{animation:wi28 18s linear infinite}}@keyframes wi28{0%,26%{opacity:0}27%,44%{opacity:1}45%,100%{opacity:0}}.wi29{opacity:0}@media (prefers-reduced-motion:no-preference){.wi29{animation:wi29 18s linear infinite}}@keyframes wi29{0%,32%{opacity:0}33%,44%{opacity:1}45%,100%{opacity:0}}.wi30{opacity:0}@media (prefers-reduced-motion:no-preference){.wi30{animation:wi30 18s linear infinite}}@keyframes wi30{0%,50%{opacity:0}51%,66%{opacity:1}67%,100%{opacity:0}}@media (prefers-reduced-motion:no-preference){.wi31{animation:wi31 18s linear infinite}}@keyframes wi31{0%,66%{opacity:0}67%,100%{opacity:1}}@media (prefers-reduced-motion:no-preference){.wi32{animation:wi32 18s linear infinite}}@keyframes wi32{0%,72%{opacity:0}73%,100%{opacity:1}}@media (prefers-reduced-motion:no-preference){.wi33{animation:wi33 18s linear infinite}}@keyframes wi33{0%,76%{opacity:0}77%,100%{opacity:1}}.wi34{opacity:0}@media (prefers-reduced-motion:no-preference){.wi34{animation:wi34 18s linear infinite}}@keyframes wi34{0%,16%{opacity:1}17%,100%{opacity:0}}.wi35{opacity:0}@media (prefers-reduced-motion:no-preference){.wi35{animation:wi35 18s linear infinite}}@keyframes wi35{0%,16%{opacity:0}17%,44%{opacity:1}45%,100%{opacity:0}}.wi36{opacity:0}@media (prefers-reduced-motion:no-preference){.wi36{animation:wi36 18s linear infinite}}@keyframes wi36{0%,44%{opacity:0}45%,66%{opacity:1}67%,100%{opacity:0}}@media (prefers-reduced-motion:no-preference){.wi37{animation:wi37 18s linear infinite}}@keyframes wi37{0%,66%{opacity:0}67%,100%{opacity:1}}.wi38{opacity:0}@media (prefers-reduced-motion:no-preference){.wi38{animation:wi38 18s linear infinite}}@keyframes wi38{0%,25%{opacity:1}26%,100%{opacity:0}}.wi39{opacity:0}@media (prefers-reduced-motion:no-preference){.wi39{animation:wi39 18s linear infinite}}@keyframes wi39{0%,25%{opacity:0}26%,50%{opacity:1}51%,100%{opacity:0}}.wi40{opacity:0}@media (prefers-reduced-motion:no-preference){.wi40{animation:wi40 18s linear infinite}}@keyframes wi40{0%,50%{opacity:0}51%,72%{opacity:1}73%,100%{opacity:0}}@media (prefers-reduced-motion:no-preference){.wi41{animation:wi41 18s linear infinite}}@keyframes wi41{0%,72%{opacity:0}73%,100%{opacity:1}}.wi42{opacity:0}@media (prefers-reduced-motion:no-preference){.wi42{animation:wi42 18s linear infinite}}@keyframes wi42{0%,25%{opacity:1}26%,100%{opacity:0}}.wi43{opacity:0}@media (prefers-reduced-motion:no-preference){.wi43{animation:wi43 18s linear infinite}}@keyframes wi43{0%,25%{opacity:0}26%,50%{opacity:1}51%,100%{opacity:0}}.wi44{opacity:0}@media (prefers-reduced-motion:no-preference){.wi44{animation:wi44 18s linear infinite}}@keyframes wi44{0%,50%{opacity:0}51%,72%{opacity:1}73%,100%{opacity:0}}@media (prefers-reduced-motion:no-preference){.wi45{animation:wi45 18s linear infinite}}@keyframes wi45{0%,72%{opacity:0}73%,100%{opacity:1}}.wi46{opacity:0}@media (prefers-reduced-motion:no-preference){.wi46{animation:wi46 18s linear infinite}}@keyframes wi46{0%,40%{opacity:1}41%,100%{opacity:0}}@media (prefers-reduced-motion:no-preference){.wi47{animation:wi47 18s linear infinite}}@keyframes wi47{0%,48%{opacity:0}49%,100%{opacity:1}}.wi48{opacity:0}@media (prefers-reduced-motion:no-preference){.wi48{animation:wi48 18s linear infinite}}@keyframes wi48{0%,40%{opacity:1}41%,100%{opacity:0}}@media (prefers-reduced-motion:no-preference){.wi49{animation:wi49 18s linear infinite}}@keyframes wi49{0%,48%{opacity:0}49%,100%{opacity:1}}</style><style>.audio-review{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 10px 30px rgba(37,99,235,.08)}
+.player-controls{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center}.player-controls button{min-height:42px;border:1px solid #CBD5E1;border-radius:10px;background:#fff;color:var(--ink);padding:8px 11px;font:750 13px inherit;cursor:pointer}.player-controls .main-play{background:var(--blue);border-color:var(--blue);color:#fff}.speed-wrap{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:40px;border:1px solid #CBD5E1;border-radius:10px;font-size:13px;font-weight:750}.speed-wrap select{border:0;background:transparent;color:var(--blue-d);font:inherit;outline:none}.timeline{position:relative;margin-top:15px;padding-top:8px}.seek-bar{display:block;width:100%;margin:0;accent-color:var(--blue);cursor:pointer}.chapter-marks{position:absolute;left:7px;right:7px;top:13px;height:8px;pointer-events:none}.chapter-marks i{position:absolute;width:3px;height:11px;border-radius:3px;background:#F59E0B;transform:translateX(-1px)}.time-row{display:flex;justify-content:space-between;margin-top:3px;color:var(--mute);font-size:12px;font-variant-numeric:tabular-nums}.chapter-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:14px}.chapter-btn{display:flex;align-items:center;gap:8px;border:1px solid #CBD5E1;border-radius:9px;background:#fff;color:var(--ink);padding:9px 10px;text-align:left;font:750 12px/1.25 inherit;cursor:pointer}.chapter-btn time{flex:0 0 auto;color:var(--blue-d);font-family:'JetBrains Mono',monospace}.chapter-btn.active{border-color:#93C5FD;background:#EFF6FF;color:var(--blue-d)}.audio-note{margin:12px 0 0;color:var(--mute);font-size:12px;text-align:center}@media(max-width:560px){.chapter-grid{grid-template-columns:1fr}}
+
+.fig.shot{display:block;padding:12px;text-align:center}.shot img{display:block;max-width:100%;max-height:360px;width:auto;height:auto;margin:auto;object-fit:contain}.shot a{display:block}.shot a:focus-visible{outline:3px solid #2563eb;outline-offset:3px}.fig svg{max-width:100%;height:auto}.card.active .draw{stroke-dasharray:var(--len,240);stroke-dashoffset:var(--len,240);animation:drawline .9s ease-out forwards;animation-delay:var(--d,0s)}
+@media(prefers-reduced-motion:reduce){.card.active .draw{animation:none;stroke-dashoffset:0}.card.active [class*="a-"]{animation:none}.card.active .a-swapout{display:none}.card.active .a-swapin{opacity:1}}
+
+.summary-list{margin:0 0 16px;border-top:2px solid #315ea8;background:#fff}.summary-row{display:grid;grid-template-columns:minmax(100px,29%) 1fr;gap:12px;padding:12px 10px;border-bottom:1px solid #e2e8f0;line-height:1.5;font-size:15px}.summary-row strong{color:#164287}.summary-row span{min-width:0;color:#1f2937}.concept svg{display:block;width:100%;height:auto}.card.active .concept .step{animation:step-in .45s ease-out both;animation-delay:var(--d)}@keyframes step-in{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}@media(max-width:400px){.summary-row{grid-template-columns:95px 1fr;gap:8px;font-size:14px}}@media(prefers-reduced-motion:reduce){.card.active .concept .step{animation:none}}
+
+/* 학습 카드 주변 장식: 본문과 조작 영역을 가리지 않도록 배치 */
+.ambient-stickers{position:fixed;inset:48px 0 58px;z-index:0;pointer-events:none;overflow:hidden;}
+.ambient-stickers i,.card-inner::before,.card-inner::after{background-image:url('assets/review-stickers.png');background-repeat:no-repeat;background-size:200% 200%;pointer-events:none;}
+.ambient-stickers i{position:absolute;width:clamp(82px,10vw,135px);aspect-ratio:1;filter:drop-shadow(0 10px 12px rgba(78,82,110,.10));}
+.ambient-stickers .laptop{left:2%;top:8%;background-position:0 0;}
+.ambient-stickers .book{right:2%;top:12%;background-position:100% 0;}
+.ambient-stickers .list{left:3%;bottom:9%;background-position:0 100%;}
+.ambient-stickers .star{right:3%;bottom:8%;background-position:100% 100%;}
+.deck{position:relative;z-index:1;}
+@media(max-width:900px){
+  .ambient-stickers{display:none;}
+  .card-inner{position:relative;padding-top:72px;}
+  .card-inner::before,.card-inner::after{content:"";position:absolute;top:0;width:68px;height:68px;}
+  .card-inner::before{right:73px;background-position:0 0;}
+  .card-inner::after{right:0;background-position:100% 0;}
+  .card:nth-of-type(4n+2) .card-inner::before,.card:nth-of-type(4n+3) .card-inner::before{background-position:0 100%;}
+  .card:nth-of-type(4n+2) .card-inner::after,.card:nth-of-type(4n+3) .card-inner::after{background-position:100% 100%;}
+}
+
+/* 세로 스크롤 */
+html,body{height:auto;overflow:visible;}
+body{display:block;}
+.topbar{position:sticky;top:0;z-index:30;}
+.progress{position:fixed;top:0;left:0;right:0;z-index:40;height:3px;}
+.deck{display:block;overflow:visible;scroll-snap-type:none;scroll-behavior:auto;}
+.card{width:auto;overflow:visible;scroll-snap-align:none;scroll-snap-stop:normal;padding:36px 18px 40px 18px;}
+.card + .card{border-top:10px solid #E9EDF4;}
+.nav{display:none !important;}
+/* 학습 카드 주변 장식: 본문과 조작 영역을 가리지 않도록 배치 */
+.ambient-stickers{position:fixed;inset:48px 0 0;z-index:0;pointer-events:none;overflow:hidden;}
+.ambient-stickers i,.card-inner::before,.card-inner::after{background-image:url('assets/review-stickers.png');background-repeat:no-repeat;background-size:200% 200%;pointer-events:none;}
+.ambient-stickers i{position:absolute;width:clamp(82px,10vw,135px);aspect-ratio:1;filter:drop-shadow(0 10px 12px rgba(78,82,110,.10));}
+.ambient-stickers .laptop{left:2%;top:8%;background-position:0 0;}
+.ambient-stickers .book{right:2%;top:12%;background-position:100% 0;}
+.ambient-stickers .list{left:3%;bottom:9%;background-position:0 100%;}
+.ambient-stickers .star{right:3%;bottom:8%;background-position:100% 100%;}
+.deck{position:relative;z-index:1;}
+@media(max-width:900px){
+  .ambient-stickers{display:none;}
+  .card-inner{position:relative;padding-top:72px;}
+  .card-inner::before,.card-inner::after{content:"";position:absolute;top:0;width:68px;height:68px;}
+  .card-inner::before{right:73px;background-position:0 0;}
+  .card-inner::after{right:0;background-position:100% 0;}
+  .card:nth-of-type(4n+2) .card-inner::before,.card:nth-of-type(4n+3) .card-inner::before{background-position:0 100%;}
+  .card:nth-of-type(4n+2) .card-inner::after,.card:nth-of-type(4n+3) .card-inner::after{background-position:100% 100%;}
+}
+body{background:
+    radial-gradient(ellipse at 12% 58%, #d7f4e7 0%, transparent 60%),
+    radial-gradient(ellipse at 88% 12%, #e5d8f7 0%, transparent 62%),
+    linear-gradient(150deg, #f8faf9 0%, #edf7f5 70%, #f5f7fb 100%);
+  background-attachment:fixed;}
+.card + .card{border-top:1px solid rgba(37,99,235,.14);}
+@media(max-width:400px){.audio-review{padding:10px}.player-controls button{padding:6px 4px;font-size:12px}}</style></head>
+<body>
+
+<div class="topbar">
+  <span class="t">컴활2급 엑셀 · 13차시</span>
+  <span class="d">2026.12.29 (화)</span>
+</div>
+<div class="progress"><i id="bar"></i></div>
+
+<div class="ambient-stickers" aria-hidden="true"><i class="laptop"></i><i class="book"></i><i class="list"></i><i class="star"></i></div>
+
+<div class="deck" id="deck">
+
+<section class="card"><div class="card-inner">
+  <span class="kicker">13차시 복습자료</span>
+  <h1>컴퓨터 하드웨어,<br>소프트웨어 종류,<br>매크로 · 차트</h1>
+  <p class="lead">필기는 4장 하드웨어를 끝내고 5장 소프트웨어까지, 실기는 매크로 문제 풀이와 차트 편집을 했습니다.</p>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>복습</b> — Windows 설정 문제 · 보안 용어</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>4장 하드웨어</b> — CPU · 기억 장치 · 입출력 · 포트 · CMOS · PC 관리</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>5장 소프트웨어</b> — 사용권 · 버전 이름</span></div>
+    <div class="row"><span class="n">4</span><span class="b"><b>실기</b> — 시나리오 · 통합 복습 · <b>매크로</b> · <b>차트 편집</b></span></div>
+  </div>
+  <p class="mute">위에서 아래로 내려가며 보세요. 맨 아래에 미니 퀴즈 10문제가 있습니다.</p>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">지난 시간 다시 짚기</span>
+  <h2>12차시 퀴즈에서 많이 틀린 4문제</h2>
+  <table class="wrapfirst">
+    <tr><th>문제</th><th>답</th></tr>
+    <tr><td>합계로 요약한 피벗에서 <b>맨 아래 줄</b>만 없애기</td><td><b>열 총합계</b>를 끔 (오른쪽 끝 열은 행 총합계)</td></tr>
+    <tr><td><b>5행</b>부터 시작하는 표의 짝수 번째 레코드(6·8·10행)</td><td><code>=MOD(ROW(),2)=0</code> — 행 번호가 짝수</td></tr>
+    <tr><td><b>기본 프린터</b></td><td>로컬 · 네트워크 상관없이 <b>한 대만</b></td></tr>
+    <tr><td><b>조각 모음</b>의 효과</td><td><b>접근 속도</b> 향상. 용량 확보는 디스크 정리</td></tr>
+  </table>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker pilgi">필기 ① 설정 문제 풀이</span>
+  <h2>이 기능은 설정의 어디에 있나</h2>
+  <table class="wrapfirst">
+    <tr><th>기능</th><th>위치</th></tr>
+    <tr><td>알림 · 해상도 · 방향 · 야간 모드 · 다중 디스플레이</td><td><b>시스템</b></td></tr>
+    <tr><td>컴퓨터 이름 · Windows 버전 · 설치된 RAM</td><td>시스템 › 정보</td></tr>
+    <tr><td>배경 · 색 · 테마 · 잠금 화면 · 화면 보호기</td><td><b>개인 설정</b></td></tr>
+    <tr><td>내레이터 · 돋보기 · 화상 키보드</td><td><b>접근성</b></td></tr>
+    <tr><td>시작 프로그램 · 기본 앱</td><td>앱</td></tr>
+    <tr><td>자녀 보호(가족)</td><td>계정 쪽 — 개인 설정이 아님</td></tr>
+    <tr><td>사운드 카드 · 그래픽 카드 상태</td><td><b>장치 관리자</b></td></tr>
+  </table>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>개인 설정 문제의 오답</b> — 알림 · 해상도 · 야간 모드가 자주 섞임</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>해상도를 높이면</b> — 선명해지고 글자 · 아이콘은 작아짐</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>주 모니터</b> — 왼쪽으로 고정된 것이 아니라 사용자가 지정</span></div>
+    <div class="row"><span class="n">4</span><span class="b"><b>한 번에 스크롤할 줄 수</b> — 1~100줄 (Bluetooth 및 장치 › 마우스)</span></div>
+  </div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker pilgi">필기 ② 보안 · 명령</span>
+  <h2>보안 용어와 확인 명령</h2>
+  <table class="wrapfirst">
+    <tr><th>용어</th><th>하는 일</th></tr>
+    <tr><td>사용자 계정 컨트롤</td><td>앱이 컴퓨터 설정을 바꾸려 할 때 알림</td></tr>
+    <tr><td>Windows 방화벽</td><td><b>외부</b>의 불법 접근 차단</td></tr>
+    <tr><td>BitLocker</td><td>드라이브 <b>암호화</b></td></tr>
+    <tr><td>시스템 복원</td><td>복원 지점을 만든 시점으로 되돌림</td></tr>
+    <tr><td>동적 잠금</td><td>Windows 보안 › <b>계정 보호</b></td></tr>
+    <tr><td>코어 격리 · 메모리 무결성</td><td>Windows 보안 › <b>장치 보안</b></td></tr>
+    <tr><td>맬웨어</td><td>바이러스를 포함한 악성 소프트웨어</td></tr>
+  </table>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><code>ipconfig</code> — 내 IP 주소 확인</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><code>ping IP주소</code> — 상대와 연결되는지 확인</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>SSD</b> — 조각 모음 대신 TRIM으로 최적화</span></div>
+    <div class="row"><span class="n">4</span><span class="b"><b>디스크 정리 대상이 아닌 것</b> — 사용하지 않는 글꼴</span></div>
+  </div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker pilgi">필기 ③ 중앙 처리 장치</span>
+  <h2>제어 장치 — 둘씩 짝지어 외우기</h2>
+  <p class="lead">CPU = <b>제어 장치 + 연산 장치 + 레지스터</b></p>
+  <table class="wrapfirst">
+    <tr><th>짝</th><th>역할</th></tr>
+    <tr><td><b>PC</b> 프로그램 카운터</td><td><b>다음</b>에 실행할 명령어의 <b>주소</b></td></tr>
+    <tr><td><b>IR</b> 명령 레지스터</td><td><b>현재</b> 실행 중인 <b>명령어</b></td></tr>
+    <tr><td><b>해독기</b> (디코더)</td><td>명령어를 해독</td></tr>
+    <tr><td><b>부호기</b> (인코더)</td><td>각 장치로 보낼 제어 신호 생성</td></tr>
+    <tr><td><b>MAR</b></td><td>접근할 메모리의 <b>주소</b>를 잠시 저장</td></tr>
+    <tr><td><b>MBR</b></td><td>메모리와 주고받는 <b>내용</b>을 잠시 저장</td></tr>
+  </table>
+  <div class="callout note"><b>시험</b>CPU 구성 요소가 아닌 것을 고르는 문제 — SSD 같은 저장 장치가 답입니다.</div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">움직이는 그림</span>
+  <h2>명령어 하나를 가져와 실행하기까지</h2>
+  <figure class="fig"><svg viewBox="0 0 340 254" role="img" aria-label="명령어 주소가 PC에서 MAR로 가고 내용이 MBR을 거쳐 IR로 들어가는 과정" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;display:block;margin:0 auto"><rect class="" x="2" y="2" width="216" height="212" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/><text class="" x="12" y="20" text-anchor="start" font-size="12" font-weight="700" fill="#64748B">CPU</text><rect class="" x="240" y="2" width="98" height="212" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/><text class="" x="289" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#64748B">메모리</text><line class="" x1="100" y1="54" x2="118" y2="54" stroke="#94A3B8" stroke-width="2" /><line class="" x1="210" y1="54" x2="246" y2="54" stroke="#94A3B8" stroke-width="2" /><line class="" x1="246" y1="70" x2="229" y2="70" stroke="#94A3B8" stroke-width="2" /><line class="" x1="229" y1="70" x2="229" y2="116" stroke="#94A3B8" stroke-width="2" /><line class="" x1="229" y1="116" x2="210" y2="116" stroke="#94A3B8" stroke-width="2" /><line class="" x1="118" y1="116" x2="100" y2="116" stroke="#94A3B8" stroke-width="2" /><line class="" x1="55" y1="140" x2="55" y2="152" stroke="#94A3B8" stroke-width="2" /><line class="" x1="100" y1="178" x2="118" y2="178" stroke="#94A3B8" stroke-width="2" /><rect class="" x="10" y="30" width="90" height="48" rx="6" fill="#fff" stroke="#94A3B8" stroke-width="1"/><rect class="wi1" x="10" y="30" width="90" height="48" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/><text class="" x="55" y="49" text-anchor="middle" font-size="12" font-weight="700" fill="#64748B">PC</text><text class="wi2" x="55" y="68" text-anchor="middle" font-size="14" font-weight="700" fill="#1D4ED8">100</text><rect class="" x="120" y="30" width="90" height="48" rx="6" fill="#fff" stroke="#94A3B8" stroke-width="1"/><rect class="wi3" x="120" y="30" width="90" height="48" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/><text class="" x="165" y="49" text-anchor="middle" font-size="12" font-weight="700" fill="#64748B">MAR</text><text class="wi4" x="165" y="68" text-anchor="middle" font-size="14" font-weight="700" fill="#1D4ED8">100</text><rect class="" x="120" y="92" width="90" height="48" rx="6" fill="#fff" stroke="#94A3B8" stroke-width="1"/><rect class="wi5" x="120" y="92" width="90" height="48" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/><text class="" x="165" y="111" text-anchor="middle" font-size="12" font-weight="700" fill="#64748B">MBR</text><text class="wi6" x="165" y="130" text-anchor="middle" font-size="14" font-weight="700" fill="#1D4ED8">ADD</text><rect class="" x="10" y="92" width="90" height="48" rx="6" fill="#fff" stroke="#94A3B8" stroke-width="1"/><rect class="wi7" x="10" y="92" width="90" height="48" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/><text class="" x="55" y="111" text-anchor="middle" font-size="12" font-weight="700" fill="#64748B">IR</text><text class="wi8" x="55" y="130" text-anchor="middle" font-size="14" font-weight="700" fill="#1D4ED8">ADD</text><rect class="" x="10" y="154" width="90" height="48" rx="6" fill="#fff" stroke="#94A3B8" stroke-width="1"/><rect class="wi9" x="10" y="154" width="90" height="48" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/><text class="" x="55" y="173" text-anchor="middle" font-size="12" font-weight="700" fill="#64748B">해독기</text><text class="wi10" x="55" y="192" text-anchor="middle" font-size="14" font-weight="700" fill="#1D4ED8">해독</text><rect class="" x="120" y="154" width="90" height="48" rx="6" fill="#fff" stroke="#94A3B8" stroke-width="1"/><rect class="wi11" x="120" y="154" width="90" height="48" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/><text class="" x="165" y="173" text-anchor="middle" font-size="12" font-weight="700" fill="#64748B">부호기</text><text class="wi12" x="165" y="192" text-anchor="middle" font-size="14" font-weight="700" fill="#1D4ED8">제어 신호</text><rect class="" x="246" y="34" width="86" height="44" rx="6" fill="#fff" stroke="#94A3B8" stroke-width="1"/><text class="" x="289" y="51" text-anchor="middle" font-size="11" font-weight="700" fill="#64748B">100번지</text><text class="" x="289" y="70" text-anchor="middle" font-size="14" font-weight="700" fill="#17365a">ADD</text><rect class="" x="246" y="86" width="86" height="44" rx="6" fill="#fff" stroke="#94A3B8" stroke-width="1"/><text class="" x="289" y="103" text-anchor="middle" font-size="11" font-weight="700" fill="#64748B">101번지</text><text class="" x="289" y="122" text-anchor="middle" font-size="14" font-weight="700" fill="#17365a">SUB</text><rect class="" x="246" y="138" width="86" height="44" rx="6" fill="#fff" stroke="#94A3B8" stroke-width="1"/><text class="" x="289" y="155" text-anchor="middle" font-size="11" font-weight="700" fill="#64748B">102번지</text><text class="" x="289" y="174" text-anchor="middle" font-size="14" font-weight="700" fill="#17365a">MUL</text><rect class="wi13" x="246" y="34" width="86" height="44" rx="6" fill="none" stroke="#D97706" stroke-width="3"/><text class="wi14" x="170" y="240" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">① PC — 다음 명령어의 주소 100</text><text class="wi15" x="170" y="240" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">② MAR — 주소를 받아 100번지를 찾음</text><text class="wi16" x="170" y="240" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">③ MBR — 100번지의 내용을 가져옴</text><text class="wi17" x="170" y="240" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">④ IR — 실행할 명령어 저장</text><text class="wi18" x="170" y="240" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">⑤ 해독기 — 명령어 해독</text><text class="wi19" x="170" y="240" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">⑥ 부호기 — 제어 신호를 보냄</text></svg><figcaption>예시 주소와 명령어입니다. <b>주소</b>는 PC → MAR, <b>내용</b>은 MBR → IR로 움직입니다.</figcaption></figure>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker pilgi">필기 ④ 중앙 처리 장치</span>
+  <h2>연산 장치(ALU)</h2>
+  <table class="wrapfirst">
+    <tr><th>이름</th><th>역할</th></tr>
+    <tr><td><b>가산기</b></td><td>덧셈</td></tr>
+    <tr><td><b>보수기</b></td><td><b>뺄셈</b> — 보수를 만들어 가산기로 더함</td></tr>
+    <tr><td><b>누산기(AC)</b></td><td>연산 <b>결과</b>를 잠시 저장</td></tr>
+    <tr><td>데이터 레지스터</td><td>연산에 쓸 데이터 저장</td></tr>
+    <tr><td><b>상태 레지스터(PSW)</b></td><td>오버플로 · 언더플로 · 자리 올림 · 인터럽트 상태</td></tr>
+    <tr><td>인덱스 레지스터</td><td>주소 변경에 사용</td></tr>
+    <tr><td>범용 레지스터</td><td>여러 용도</td></tr>
+  </table>
+  <div class="callout note"><b>함정</b>«누산기는 오버플로 상태를 기억한다» → 틀림. 상태 레지스터의 설명입니다.</div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker pilgi">필기 ⑤ 교재에 없는 내용</span>
+  <h2>RISC와 CISC</h2>
+  <table class="wrapfirst">
+    <tr><th>항목</th><th>RISC</th><th>CISC</th></tr>
+    <tr><td>명령어 종류</td><td>적음</td><td>많음</td></tr>
+    <tr><td>명령어 길이</td><td>고정</td><td>가변</td></tr>
+    <tr><td>레지스터</td><td>많음</td><td>적음</td></tr>
+    <tr><td>처리 속도</td><td>빠름</td><td>느림</td></tr>
+    <tr><td>전력 소모</td><td>적음</td><td>많음</td></tr>
+    <tr><td>프로그래밍</td><td>복잡</td><td>쉬움</td></tr>
+    <tr><td>주 용도</td><td>서버 · 스마트폰</td><td>개인용 컴퓨터</td></tr>
+  </table>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>R = Reduced</b> 명령어를 줄임 → 단순하고 빠름</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>C = Complex</b> 명령어가 많고 복잡함</span></div>
+    <div class="row"><span class="n">3</span><span class="b">위 표는 시험용 비교 기준</span></div>
+  </div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker pilgi">필기 ⑥ 주기억 장치</span>
+  <h2>ROM과 RAM</h2>
+  <table class="wrapfirst">
+    <tr><th>항목</th><th>ROM</th><th>RAM</th></tr>
+    <tr><td>읽기 · 쓰기</td><td>기본은 읽기 전용</td><td>읽기 · 쓰기</td></tr>
+    <tr><td>전원을 끄면</td><td>유지 (<b>비휘발성</b>)</td><td>사라짐 (<b>휘발성</b>)</td></tr>
+    <tr><td>들어 있는 것</td><td>BIOS · POST · 글꼴</td><td>실행 중인 프로그램 · 데이터</td></tr>
+  </table>
+  <table class="wrapfirst">
+    <tr><th>항목</th><th>DRAM</th><th>SRAM</th></tr>
+    <tr><td>속도</td><td>느림</td><td><b>빠름</b></td></tr>
+    <tr><td>재충전</td><td><b>필요</b></td><td>필요 없음</td></tr>
+    <tr><td>가격</td><td>저렴</td><td>비쌈</td></tr>
+    <tr><td>쓰는 곳</td><td>주기억 장치</td><td><b>캐시 메모리</b></td></tr>
+  </table>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>POST</b> — 전원을 켰을 때 장치를 스스로 검사</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>EEPROM</b> — 전기로 지우고 다시 씀. 플래시 메모리가 이 계열</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>DRAM</b> — D라인, 뚱뚱해서 느리고 간식(재충전)이 필요</span></div>
+  </div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker pilgi">필기 ⑦ 기타 메모리</span>
+  <h2>설명을 보고 이름 말하기</h2>
+  <table class="wrapfirst">
+    <tr><th>이름</th><th>설명</th></tr>
+    <tr><td><b>캐시</b></td><td>CPU와 주기억 장치 사이. <b>속도 차이</b>를 줄임</td></tr>
+    <tr><td><b>가상</b></td><td><b>보조 기억 장치의 일부</b>를 주기억 장치처럼 사용</td></tr>
+    <tr><td><b>연관(연상)</b></td><td>주소가 아니라 <b>내용의 일부</b>로 찾음</td></tr>
+    <tr><td><b>버퍼</b></td><td>데이터가 잠시 머무는 곳</td></tr>
+    <tr><td><b>플래시</b></td><td>비휘발성 · 전력 소모 적음 · <b>블록</b> 단위(교재 기준)</td></tr>
+  </table>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>가상 메모리의 장점</b> — 주기억 장치보다 큰 프로그램 실행, 여러 프로그램 동시 실행</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>가상 메모리로 속도 향상</b> — 틀린 설명. 느려질 수 있음</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>트랙</b> — 하드디스크 원판의 동심원. 플래시 메모리에는 없음</span></div>
+  </div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker pilgi">필기 ⑧ 보조 기억 장치</span>
+  <h2>HDD와 SSD</h2>
+  <table class="wrapfirst">
+    <tr><th>항목</th><th>HDD</th><th>SSD</th></tr>
+    <tr><td>저장</td><td>자성 물질을 입힌 원판</td><td>반도체</td></tr>
+    <tr><td>속도</td><td>느림</td><td><b>빠름</b></td></tr>
+    <tr><td>충격</td><td>약함</td><td>강함</td></tr>
+    <tr><td>소음 · 발열</td><td>있음</td><td>적음</td></tr>
+    <tr><td>가격</td><td>저렴</td><td>비쌈</td></tr>
+  </table>
+  <div class="callout note"><b>함정</b>전원이 꺼지면 내용이 사라진다 → 보조 기억 장치의 설명이 아닙니다.</div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker pilgi">필기 ⑨ 단위</span>
+  <h2>용량 · 접근 속도 · 처리 속도</h2>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>용량</b> — KB › MB › GB › TB › PB › <b>EB</b>. 1,024배씩 커짐</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>접근 속도</b> — <b>레지스터 › 캐시 › 주기억 › 보조 기억</b> 순으로 빠름</span></div>
+  </div>
+  <table class="wrapfirst">
+    <tr><th>처리 속도</th><th>초</th></tr>
+    <tr><td><b>밀</b>리 ms</td><td>10<sup>−3</sup></td></tr>
+    <tr><td><b>마</b>이크로 μs</td><td>10<sup>−6</sup></td></tr>
+    <tr><td><b>나</b>노 ns</td><td>10<sup>−9</sup></td></tr>
+    <tr><td><b>피</b>코 ps</td><td>10<sup>−12</sup></td></tr>
+    <tr><td><b>펨</b>토 fs</td><td>10<sup>−15</sup></td></tr>
+    <tr><td><b>아</b>토 as</td><td>10<sup>−18</sup> 가장 빠름</td></tr>
+  </table>
+  <div class="callout note"><b>푸는 순서</b>보기에 아토초 · 펨토초가 없으면 피코초가 가장 빠릅니다.</div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker pilgi">필기 ⑩ 입력 장치</span>
+  <h2>판독기와 키오스크</h2>
+  <table class="wrapfirst">
+    <tr><th>장치</th><th>읽는 것 · 쓰는 곳</th></tr>
+    <tr><td><b>OMR</b></td><td><b>마크</b> — 시험 답안 카드</td></tr>
+    <tr><td><b>OCR</b></td><td><b>문자</b> — 공과금 고지서</td></tr>
+    <tr><td><b>MICR</b></td><td><b>자기 잉크</b> 문자 — 수표</td></tr>
+    <tr><td>바코드 · QR 판독기</td><td>바코드 · QR 코드</td></tr>
+    <tr><td>디지타이저</td><td>좌표로 도면 입력</td></tr>
+    <tr><td><b>키오스크</b></td><td>터치 화면 무인 단말기 — 주문 · 안내</td></tr>
+  </table>
+  <div class="callout note"><b>함정</b>UPS는 입력 장치가 아니라 전원 장치입니다.</div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker pilgi">필기 ⑪ 출력 장치</span>
+  <h2>프린터 종류와 단위</h2>
+  <table class="wrapfirst">
+    <tr><th>프린터</th><th>특징</th></tr>
+    <tr><td>도트 매트릭스</td><td>핀으로 때림(충격식)</td></tr>
+    <tr><td>잉크젯</td><td><b>노즐</b>로 잉크 분사. 노즐 청소 필요</td></tr>
+    <tr><td><b>레이저</b></td><td><b>토너</b> · 복사기 원리 · 빠르고 소음 적음</td></tr>
+    <tr><td>감열식</td><td>열에 반응하는 용지 — 영수증</td></tr>
+    <tr><td>열전사</td><td>열로 잉크를 녹임 — 유통 기한 표시</td></tr>
+  </table>
+  <table class="wrapfirst">
+    <tr><th>단위</th><th>뜻</th></tr>
+    <tr><td>CPS</td><td>1초에 찍는 문자 수</td></tr>
+    <tr><td>LPM</td><td>1분에 찍는 줄 수</td></tr>
+    <tr><td>PPM</td><td>1분에 찍는 페이지 수</td></tr>
+    <tr><td><b>IPM</b></td><td>1분에 찍는 <b>이미지</b> 수 — <b>국제 표준화 기구(ISO)</b></td></tr>
+    <tr><td>DPI</td><td>1인치에 찍는 점의 수 — 해상도</td></tr>
+  </table>
+  <div class="callout note"><b>시험</b>«국제 표준화 기구»가 보이면 IPM입니다. 픽셀은 화면을 이루는 점입니다.</div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker pilgi">필기 ⑫ 시험 출제</span>
+  <h2>채널과 인터럽트</h2>
+  <table class="wrapfirst">
+    <tr><th>용어</th><th>핵심</th></tr>
+    <tr><td><b>채널</b></td><td><b>입출력 장치</b>의 제어권을 CPU에서 넘겨받아 처리</td></tr>
+    <tr><td><b>인터럽트</b></td><td>처리가 필요한 일을 CPU에 알리는 <b>신호</b> — 예: 입출력 완료</td></tr>
+    <tr><td>채널 종류</td><td>셀렉터 · 멀티플렉서 · 블록 멀티플렉서</td></tr>
+  </table>
+  <div class="callout note"><b>함정</b>CPU와 주기억 장치의 <b>속도 차이</b> 해결 → 채널이 아니라 캐시 메모리</div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker pilgi">필기 ⑬ 포트</span>
+  <h2>USB · HDMI</h2>
+  <table class="wrapfirst">
+    <tr><th>포트</th><th>핵심</th></tr>
+    <tr><td>직렬 포트</td><td>한 번에 <b>1bit</b>씩</td></tr>
+    <tr><td>병렬 포트</td><td>한 번에 <b>8bit</b>씩 — 예전 프린터</td></tr>
+    <tr><td>PS/2</td><td>예전 키보드 · 마우스</td></tr>
+    <tr><td><b>USB</b></td><td><b>직렬</b> · 최대 <b>127개</b> · 핫 플러그인 · 플러그 앤 플레이</td></tr>
+    <tr><td><b>HDMI</b></td><td><b>영상 + 음향</b>을 압축하지 않고 한 케이블로</td></tr>
+  </table>
+  <table class="wrapfirst">
+    <tr><th>USB</th><th>단자 색(교재)</th></tr>
+    <tr><td>2.0</td><td>검정 · 흰색</td></tr>
+    <tr><td>3.0</td><td><b>파랑</b></td></tr>
+    <tr><td>3.1</td><td><b>하늘색 · 빨강</b></td></tr>
+  </table>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>핫 플러그인</b> — 전원이 켜진 상태에서 꽂고 뺌</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>플러그 앤 플레이</b> — 꽂으면 자동으로 인식</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>USB는 8bit씩 병렬 전송</b> — 틀린 설명</span></div>
+  </div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">움직이는 그림</span>
+  <h2>직렬과 병렬의 차이</h2>
+  <figure class="fig"><svg viewBox="0 0 340 244" role="img" aria-label="병렬은 8비트를 한꺼번에 직렬은 1비트씩 보내는 모습" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;display:block;margin:0 auto"><defs><clipPath id="serclip"><rect x="40" y="200" width="260" height="40"/></clipPath></defs><text class="" x="4" y="16" text-anchor="start" font-size="13" font-weight="700" fill="#0F172A">병렬 — 8bit가 한꺼번에</text><line class="" x1="40" y1="36" x2="300" y2="36" stroke="#E2E8F0" stroke-width="2" /><line class="" x1="40" y1="53" x2="300" y2="53" stroke="#E2E8F0" stroke-width="2" /><line class="" x1="40" y1="70" x2="300" y2="70" stroke="#E2E8F0" stroke-width="2" /><line class="" x1="40" y1="87" x2="300" y2="87" stroke="#E2E8F0" stroke-width="2" /><line class="" x1="40" y1="104" x2="300" y2="104" stroke="#E2E8F0" stroke-width="2" /><line class="" x1="40" y1="121" x2="300" y2="121" stroke="#E2E8F0" stroke-width="2" /><line class="" x1="40" y1="138" x2="300" y2="138" stroke="#E2E8F0" stroke-width="2" /><line class="" x1="40" y1="155" x2="300" y2="155" stroke="#E2E8F0" stroke-width="2" /><g class="mv-par"><circle cx="170" cy="36" r="7.5" fill="#94A3B8"/><text class="" x="170" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">1</text><circle cx="170" cy="53" r="7.5" fill="#94A3B8"/><text class="" x="170" y="57" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">0</text><circle cx="170" cy="70" r="7.5" fill="#94A3B8"/><text class="" x="170" y="74" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">1</text><circle cx="170" cy="87" r="7.5" fill="#94A3B8"/><text class="" x="170" y="91" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">1</text><circle cx="170" cy="104" r="7.5" fill="#94A3B8"/><text class="" x="170" y="108" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">0</text><circle cx="170" cy="121" r="7.5" fill="#94A3B8"/><text class="" x="170" y="125" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">0</text><circle cx="170" cy="138" r="7.5" fill="#94A3B8"/><text class="" x="170" y="142" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">1</text><circle cx="170" cy="155" r="7.5" fill="#94A3B8"/><text class="" x="170" y="159" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">0</text></g><text class="" x="4" y="194" text-anchor="start" font-size="13" font-weight="700" fill="#0F172A">직렬 — 1bit씩 차례로 (USB · SATA)</text><line class="" x1="40" y1="220" x2="300" y2="220" stroke="#BFDBFE" stroke-width="4" /><g clip-path="url(#serclip)"><g class="mv-ser"><circle cx="58" cy="220" r="11" fill="#2563EB"/><text class="" x="58" y="225" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">1</text><circle cx="90" cy="220" r="11" fill="#2563EB"/><text class="" x="90" y="225" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">0</text><circle cx="122" cy="220" r="11" fill="#2563EB"/><text class="" x="122" y="225" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">1</text><circle cx="154" cy="220" r="11" fill="#2563EB"/><text class="" x="154" y="225" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">1</text><circle cx="186" cy="220" r="11" fill="#2563EB"/><text class="" x="186" y="225" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">0</text><circle cx="218" cy="220" r="11" fill="#2563EB"/><text class="" x="218" y="225" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">0</text><circle cx="250" cy="220" r="11" fill="#2563EB"/><text class="" x="250" y="225" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">1</text><circle cx="282" cy="220" r="11" fill="#2563EB"/><text class="" x="282" y="225" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">0</text></g></g><rect class="" x="2" y="26" width="34" height="140" rx="6" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1"/><text class="" x="19" y="100.0" text-anchor="middle" font-size="11" font-weight="700" fill="#17365a">PC</text><rect class="" x="304" y="26" width="34" height="140" rx="6" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1"/><text class="" x="321" y="100.0" text-anchor="middle" font-size="11" font-weight="700" fill="#17365a">장치</text><rect class="" x="2" y="204" width="34" height="32" rx="6" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1"/><text class="" x="19" y="224.0" text-anchor="middle" font-size="11" font-weight="700" fill="#17365a">PC</text><rect class="" x="304" y="204" width="34" height="32" rx="6" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1"/><text class="" x="321" y="224.0" text-anchor="middle" font-size="11" font-weight="700" fill="#17365a">장치</text></svg><figcaption>한 번에 보내는 bit 수의 차이를 나타낸 그림이며 실제 전송 속도 비교는 아닙니다.</figcaption></figure>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker pilgi">필기 ⑭ 암기</span>
+  <h2>BIOS · CMOS · 펌웨어</h2>
+  <table class="wrapfirst">
+    <tr><th>용어</th><th>핵심</th></tr>
+    <tr><td><b>BIOS</b></td><td>기본 입출력 시스템. 부팅과 입출력을 담당하며 <b>ROM</b>에 저장</td></tr>
+    <tr><td><b>CMOS 셋업</b></td><td>부팅 순서 · 날짜와 시간 · 하드디스크 종류 · 전원 관리 · 시스템 암호 설정</td></tr>
+    <tr><td><b>펌웨어</b></td><td>ROM · 플래시 메모리에 저장된 하드웨어 제어용 프로그램. 하드웨어 교체 없이 <b>업그레이드</b>로 성능 향상</td></tr>
+  </table>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>CMOS에서 설정하는 것</b> — 컴퓨터를 켤 때 필요한 값</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>CMOS에서 설정하지 않는 것</b> — Windows 로그인 암호 · 바탕 화면</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>펌웨어</b> — 하드웨어와 소프트웨어의 중간 성격</span></div>
+  </div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker pilgi">필기 ⑮ 하드디스크 연결</span>
+  <h2>IDE · SATA · SCSI · RAID</h2>
+  <table class="wrapfirst">
+    <tr><th>방식</th><th>핵심</th></tr>
+    <tr><td>IDE (PATA)</td><td><b>병렬</b> · 넓은 케이블 · 예전 방식</td></tr>
+    <tr><td><b>SATA</b></td><td><b>직렬</b>(Serial) · 케이블이 얇아 통풍에 유리 · 핫 플러그인</td></tr>
+    <tr><td>SCSI</td><td>여러 주변 장치를 연결하는 방식</td></tr>
+    <tr><td>마스터 · 슬레이브</td><td>한 케이블에 하드디스크 2개를 연결할 때 구분</td></tr>
+    <tr><td><b>RAID</b></td><td><b>여러 하드디스크를 하나처럼</b> 묶어 쓰는 기술 — 속도 · 안정성 향상</td></tr>
+  </table>
+  <div class="callout note"><b>시험</b>S = Serial = 직렬. «SATA는 병렬 인터페이스» → 틀림. RAID는 교재에 없지만 최근 시험에 나왔습니다.</div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker pilgi">필기 ⑯ PC 관리</span>
+  <h2>전원 장치 · 관리 방법</h2>
+  <table class="wrapfirst">
+    <tr><th>장치</th><th>역할</th></tr>
+    <tr><td><b>UPS</b></td><td><b>정전</b> 때 일정 시간 전원 공급(배터리)</td></tr>
+    <tr><td>AVR</td><td><b>전압</b>을 일정하게</td></tr>
+    <tr><td>CVCF</td><td><b>전압 · 주파수</b>를 일정하게</td></tr>
+    <tr><td>서지 보호기</td><td><b>갑자기 튀는</b> 전압 · 전류 차단</td></tr>
+    <tr><td>항온 항습 장치</td><td>온도 · 습도 유지</td></tr>
+  </table>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>부품 교체 · 이동</b> — 전원을 끄고</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>하드디스크</b> — 강한 자석을 멀리, 주기적으로 백업</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>문제가 생기면 모든 파티션 제거</b> — 틀린 방법</span></div>
+  </div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker pilgi">필기 ⑰ 업그레이드</span>
+  <h2>수치 비교 · 파티션 · 용량 부족</h2>
+  <table class="wrapfirst">
+    <tr><th>수치가</th><th>항목</th></tr>
+    <tr><td><b>클수록</b> 좋음</td><td>CPU 클럭 · RAM 용량 · 하드디스크 회전 수 · 전송 속도</td></tr>
+    <tr><td><b>작을수록</b> 좋음</td><td><b>접근 시간</b> · 처리 시간(ms · μs · ns)</td></tr>
+  </table>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>파티션</b> — 하드디스크 하나를 논리적으로 여러 개로 나눔</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>나눈 뒤</b> — 포맷(파일 시스템 지정)해야 사용</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>운영체제</b> — 파티션마다 다르게 설치 가능</span></div>
+    <div class="row"><span class="n">4</span><span class="b"><b>용량 부족</b> — 휴지통 비우기 · 디스크 정리 · 안 쓰는 Windows 기능 제거</span></div>
+  </div>
+  <div class="callout note"><b>함정</b>USB에 있는 파일을 지워도 하드디스크 용량은 늘지 않습니다.</div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker pilgi">필기 ⑱ 5장 소프트웨어</span>
+  <h2>시스템과 응용 · 사용권</h2>
+  <table class="wrapfirst">
+    <tr><th>구분</th><th>예</th></tr>
+    <tr><td><b>시스템</b> 소프트웨어</td><td><b>운영체제</b> · 언어 번역 · 서비스 프로그램</td></tr>
+    <tr><td><b>응용</b> 소프트웨어</td><td>엑셀 · 한글</td></tr>
+  </table>
+  <table class="wrapfirst">
+    <tr><th>사용권</th><th>핵심</th></tr>
+    <tr><td><b>상용</b></td><td>돈을 내고 구입</td></tr>
+    <tr><td><b>셰어웨어</b></td><td><b>기능 · 기간 제한</b>, 써 보고 구입</td></tr>
+    <tr><td><b>트라이얼</b></td><td><b>일부 기능만</b> 체험</td></tr>
+    <tr><td><b>프리웨어</b></td><td>무료</td></tr>
+    <tr><td><b>공개</b></td><td><b>소스 코드</b>까지 공개 — 리눅스</td></tr>
+  </table>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker pilgi">필기 ⑲ 5장 소프트웨어</span>
+  <h2>버전 이름은 단서로 구분</h2>
+  <table class="wrapfirst">
+    <tr><th>이름</th><th>단서</th></tr>
+    <tr><td>데모</td><td><b>홍보</b>용</td></tr>
+    <tr><td><b>알파</b></td><td><b>회사 안</b>에서 테스트</td></tr>
+    <tr><td><b>베타</b></td><td><b>일반 사용자</b>가 테스트 — 게임 베타 테스터</td></tr>
+    <tr><td>패치</td><td>배포한 프로그램의 <b>오류 수정</b></td></tr>
+    <tr><td><b>벤치마크</b></td><td>실제 조건에서 <b>성능 검사</b> — AI 모델 성능 비교</td></tr>
+    <tr><td>번들</td><td>다른 제품을 살 때 <b>끼워 줌</b></td></tr>
+  </table>
+  <div class="callout note"><b>시험</b>«개발자의 장소에서» → 알파. «구매하면 무료로 끼워 주는» → 공개가 아니라 번들.</div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">실기 ① 이름 정의</span>
+  <h2>이름 규칙 — 필기에도 출제</h2>
+  <table class="wrapfirst">
+    <tr><th>항목</th><th>규칙</th></tr>
+    <tr><td>참조</td><td>범위가 <b>절대 참조</b>로 등록</td></tr>
+    <tr><td>첫 글자</td><td><b>문자</b> · 밑줄(_) · 역슬래시(\)</td></tr>
+    <tr><td>쓸 수 없는 것</td><td><b>공백</b> · <code>A1</code>처럼 셀 주소와 같은 이름</td></tr>
+    <tr><td>숫자</td><td>첫 글자로 쓸 수 없음</td></tr>
+    <tr><td>대소문자</td><td>구분하지 않음</td></tr>
+    <tr><td>중복</td><td>통합 문서 범위에서 같은 이름은 하나</td></tr>
+    <tr><td>수정 · 삭제</td><td>수식 › <b>이름 관리자</b></td></tr>
+  </table>
+  <div class="callout note"><b>주의</b>이름표가 병합된 셀이면 «선택 영역에서 만들기» 대신 셀을 고르고 이름 상자에 직접 입력합니다. 예: H14 → 매출액합계</div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">실기 ② 시나리오</span>
+  <h2>필기에서 묻는 부분</h2>
+  <table class="wrapfirst">
+    <tr><th>항목</th><th>핵심</th></tr>
+    <tr><td>변경 금지</td><td>처음부터 체크되어 있음</td></tr>
+    <tr><td>숨기기</td><td>체크하면 목록에서 숨김</td></tr>
+    <tr><td><b>적용되는 때</b></td><td><b>검토 › 시트 보호</b>를 한 뒤</td></tr>
+    <tr><td>시트 보호 후</td><td>변경 금지 시나리오 → 편집 · 삭제 안 됨 / 숨기기 시나리오 → 안 보임</td></tr>
+  </table>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>요약 시트의 «현재 값»</b> — 시나리오가 아님. 현재 값 · 증가 · 감소가 보이면 시나리오는 <b>2개</b></span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>셀 주소 대신 글자가 보임</b> — 이름을 정의했다는 뜻</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>표시</b> — 시트 값이 바뀌므로 누르지 않고 <b>요약</b>으로 마무리</span></div>
+  </div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">실기 ③ 통합</span>
+  <h2>레이블과 원본 연결</h2>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>먼저 선택</b> — 결과가 들어갈 범위를 <b>머리글 · 왼쪽 열까지</b></span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>참조 영역</b> — 같은 모양으로 선택하고 <b>추가</b></span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>레이블</b> — 첫 행 · 왼쪽 열 체크</span></div>
+    <div class="row"><span class="n">4</span><span class="b"><b>함수</b> — 합계 · 평균 · 최대 · 표준 편차 · 분산 등</span></div>
+    <div class="row"><span class="n">5</span><span class="b"><b>묶어서 계산</b> — <code>현대*</code>(현대로 시작) · <code>*코리아</code>(코리아로 끝남)을 왼쪽 열에 미리 입력</span></div>
+  </div>
+  <div class="callout note"><b>필기</b>«원본 데이터에 연결»은 결과와 원본이 <b>같은 시트</b>에 있으면 쓸 수 없습니다.</div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">실기 ④ 매크로</span>
+  <h2>이름 규칙과 기록 대화 상자</h2>
+  <table class="wrapfirst">
+    <tr><th>칸</th><th>규칙</th></tr>
+    <tr><td><b>매크로 이름</b></td><td>첫 글자는 <b>문자</b>. 공백 · 특수 문자 안 됨, 밑줄(_)은 가능</td></tr>
+    <tr><td><b>바로 가기 키</b></td><td>영문자만. 소문자 → <b>Ctrl</b>, 대문자 → <b>Ctrl + Shift</b></td></tr>
+    <tr><td><b>저장 위치</b></td><td>현재 통합 문서 · 새 통합 문서 · 개인용 매크로 통합 문서</td></tr>
+    <tr><td><b>설명</b></td><td>코드에 <b>주석</b>으로 들어감</td></tr>
+  </table>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>개인용 매크로 통합 문서</b> — 엑셀을 열 때마다 어느 문서에서나 사용 (Personal.xlsb)</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>Alt</b> — 바로 가기 키 조합으로 지정할 수 없음</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>엑셀 단축키와 겹치면</b> — 매크로가 먼저 실행</span></div>
+    <div class="row"><span class="n">4</span><span class="b"><b>Alt + F8</b> — 매크로 대화 상자(실행 · 편집 · 삭제 · 옵션)</span></div>
+    <div class="row"><span class="n">5</span><span class="b"><b>옵션에서 바꾸는 것</b> — 바로 가기 키 · 설명. 이름은 못 바꿈</span></div>
+    <div class="row"><span class="n">6</span><span class="b"><b>실기</b> — 이름만 넣고 확인. 나머지 칸은 그대로</span></div>
+  </div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">실기 ⑤ 매크로</span>
+  <h2>기록 순서 6단계</h2>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>셀 포인터</b> — 데이터가 없는 바깥 셀에 두기</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>매크로 기록</b> — 이름 입력 › 확인. «상대 참조로 기록»은 꺼 둠</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>작업</b> — 셀 선택부터 채우기까지</span></div>
+    <div class="row"><span class="n">4</span><span class="b"><b>기록 중지</b> — 단추를 그리기 <b>전에</b></span></div>
+    <div class="row"><span class="n">5</span><span class="b"><b>단추 · 도형</b> — Alt를 누른 채 셀에 맞춰 그리고 매크로 지정</span></div>
+    <div class="row"><span class="n">6</span><span class="b"><b>검증</b> — 결과를 지우고 아무 셀에서 눌러 보기</span></div>
+  </div>
+  <div class="callout note"><b>어디까지 기록하나</b>문제의 <b>첫 줄</b> «…계산하는 매크로를 생성하여 실행하시오»까지가 기록입니다. 단추 · 도형은 기록 중지 뒤에 만듭니다.</div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">움직이는 그림</span>
+  <h2>셀 포인터를 바깥에 두는 이유</h2>
+  <figure class="fig"><svg viewBox="0 0 340 264" role="img" aria-label="합계 셀에서 기록을 시작한 매크로와 바깥 셀에서 시작한 매크로의 실행 결과 비교" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;display:block;margin:0 auto"><text class="" x="4" y="14" text-anchor="start" font-size="13" font-weight="700" fill="#64748B">✕ 합계 셀에 두고 기록 시작</text><rect class="" x="2" y="22" width="56" height="26" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><text class="" x="30" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#17365a">국어</text><rect class="" x="58" y="22" width="56" height="26" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><text class="" x="86" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#17365a">영어</text><rect class="" x="114" y="22" width="56" height="26" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><text class="" x="142" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#17365a">정보</text><rect class="" x="170" y="22" width="56" height="26" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><text class="" x="198" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#17365a">합계</text><rect class="" x="226" y="22" width="56" height="26" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><text class="" x="254" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#17365a"></text><rect class="" x="282" y="22" width="56" height="26" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><text class="" x="310" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#17365a"></text><rect class="" x="2" y="48" width="56" height="28" rx="6" fill="#fff" stroke="#CBD5E1" stroke-width="1"/><text class="" x="30" y="67" text-anchor="middle" font-size="13" font-weight="700" fill="#17365a">80</text><rect class="" x="58" y="48" width="56" height="28" rx="6" fill="#fff" stroke="#CBD5E1" stroke-width="1"/><text class="" x="86" y="67" text-anchor="middle" font-size="13" font-weight="700" fill="#17365a">70</text><rect class="" x="114" y="48" width="56" height="28" rx="6" fill="#fff" stroke="#CBD5E1" stroke-width="1"/><text class="" x="142" y="67" text-anchor="middle" font-size="13" font-weight="700" fill="#17365a">90</text><rect class="" x="170" y="48" width="56" height="28" rx="6" fill="#fff" stroke="#CBD5E1" stroke-width="1"/><rect class="" x="226" y="48" width="56" height="28" rx="6" fill="#fff" stroke="#CBD5E1" stroke-width="1"/><rect class="" x="282" y="48" width="56" height="28" rx="6" fill="#fff" stroke="#CBD5E1" stroke-width="1"/><rect class="" x="2" y="76" width="56" height="28" rx="6" fill="#fff" stroke="#CBD5E1" stroke-width="1"/><text class="" x="30" y="95" text-anchor="middle" font-size="13" font-weight="700" fill="#17365a">60</text><rect class="" x="58" y="76" width="56" height="28" rx="6" fill="#fff" stroke="#CBD5E1" stroke-width="1"/><text class="" x="86" y="95" text-anchor="middle" font-size="13" font-weight="700" fill="#17365a">90</text><rect class="" x="114" y="76" width="56" height="28" rx="6" fill="#fff" stroke="#CBD5E1" stroke-width="1"/><text class="" x="142" y="95" text-anchor="middle" font-size="13" font-weight="700" fill="#17365a">70</text><rect class="" x="170" y="76" width="56" height="28" rx="6" fill="#fff" stroke="#CBD5E1" stroke-width="1"/><rect class="" x="226" y="76" width="56" height="28" rx="6" fill="#fff" stroke="#CBD5E1" stroke-width="1"/><rect class="" x="282" y="76" width="56" height="28" rx="6" fill="#fff" stroke="#CBD5E1" stroke-width="1"/><rect class="wi20" x="171" y="49" width="54" height="26" rx="3" fill="none" stroke="#15803D" stroke-width="3"/><text class="wi21" x="198" y="67" text-anchor="middle" font-size="13" font-weight="700" fill="#1D4ED8">240</text><text class="wi22" x="198" y="95" text-anchor="middle" font-size="13" font-weight="700" fill="#1D4ED8">220</text><rect class="wi23" x="227" y="77" width="54" height="26" rx="3" fill="none" stroke="#15803D" stroke-width="3"/><rect class="wi24" x="227" y="77" width="54" height="26" rx="3" fill="none" stroke="#15803D" stroke-width="3"/><text class="wi25" x="254" y="95" text-anchor="middle" font-size="17" font-weight="700" fill="#B45309">?</text><text class="" x="4" y="132" text-anchor="start" font-size="13" font-weight="700" fill="#1D4ED8">○ 빈 바깥 셀에 두고 기록 시작</text><rect class="" x="2" y="140" width="56" height="26" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><text class="" x="30" y="158" text-anchor="middle" font-size="12" font-weight="700" fill="#17365a">국어</text><rect class="" x="58" y="140" width="56" height="26" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><text class="" x="86" y="158" text-anchor="middle" font-size="12" font-weight="700" fill="#17365a">영어</text><rect class="" x="114" y="140" width="56" height="26" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><text class="" x="142" y="158" text-anchor="middle" font-size="12" font-weight="700" fill="#17365a">정보</text><rect class="" x="170" y="140" width="56" height="26" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><text class="" x="198" y="158" text-anchor="middle" font-size="12" font-weight="700" fill="#17365a">합계</text><rect class="" x="226" y="140" width="56" height="26" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><text class="" x="254" y="158" text-anchor="middle" font-size="12" font-weight="700" fill="#17365a"></text><rect class="" x="282" y="140" width="56" height="26" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><text class="" x="310" y="158" text-anchor="middle" font-size="12" font-weight="700" fill="#17365a"></text><rect class="" x="2" y="166" width="56" height="28" rx="6" fill="#fff" stroke="#CBD5E1" stroke-width="1"/><text class="" x="30" y="185" text-anchor="middle" font-size="13" font-weight="700" fill="#17365a">80</text><rect class="" x="58" y="166" width="56" height="28" rx="6" fill="#fff" stroke="#CBD5E1" stroke-width="1"/><text class="" x="86" y="185" text-anchor="middle" font-size="13" font-weight="700" fill="#17365a">70</text><rect class="" x="114" y="166" width="56" height="28" rx="6" fill="#fff" stroke="#CBD5E1" stroke-width="1"/><text class="" x="142" y="185" text-anchor="middle" font-size="13" font-weight="700" fill="#17365a">90</text><rect class="" x="170" y="166" width="56" height="28" rx="6" fill="#fff" stroke="#CBD5E1" stroke-width="1"/><rect class="" x="226" y="166" width="56" height="28" rx="6" fill="#fff" stroke="#CBD5E1" stroke-width="1"/><rect class="" x="282" y="166" width="56" height="28" rx="6" fill="#fff" stroke="#CBD5E1" stroke-width="1"/><rect class="" x="2" y="194" width="56" height="28" rx="6" fill="#fff" stroke="#CBD5E1" stroke-width="1"/><text class="" x="30" y="213" text-anchor="middle" font-size="13" font-weight="700" fill="#17365a">60</text><rect class="" x="58" y="194" width="56" height="28" rx="6" fill="#fff" stroke="#CBD5E1" stroke-width="1"/><text class="" x="86" y="213" text-anchor="middle" font-size="13" font-weight="700" fill="#17365a">90</text><rect class="" x="114" y="194" width="56" height="28" rx="6" fill="#fff" stroke="#CBD5E1" stroke-width="1"/><text class="" x="142" y="213" text-anchor="middle" font-size="13" font-weight="700" fill="#17365a">70</text><rect class="" x="170" y="194" width="56" height="28" rx="6" fill="#fff" stroke="#CBD5E1" stroke-width="1"/><rect class="" x="226" y="194" width="56" height="28" rx="6" fill="#fff" stroke="#CBD5E1" stroke-width="1"/><rect class="" x="282" y="194" width="56" height="28" rx="6" fill="#fff" stroke="#CBD5E1" stroke-width="1"/><rect class="wi26" x="283" y="195" width="54" height="26" rx="3" fill="none" stroke="#15803D" stroke-width="3"/><rect class="wi27" x="171" y="167" width="54" height="26" rx="3" fill="none" stroke="#15803D" stroke-width="3"/><text class="wi28" x="198" y="185" text-anchor="middle" font-size="13" font-weight="700" fill="#1D4ED8">240</text><text class="wi29" x="198" y="213" text-anchor="middle" font-size="13" font-weight="700" fill="#1D4ED8">220</text><rect class="wi30" x="227" y="195" width="54" height="26" rx="3" fill="none" stroke="#15803D" stroke-width="3"/><rect class="wi31" x="171" y="167" width="54" height="26" rx="3" fill="none" stroke="#15803D" stroke-width="3"/><text class="wi32" x="198" y="185" text-anchor="middle" font-size="13" font-weight="700" fill="#1D4ED8">240</text><text class="wi33" x="198" y="213" text-anchor="middle" font-size="13" font-weight="700" fill="#1D4ED8">220</text><text class="wi34" x="170" y="250" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">① 기록 시작 — 초록 테두리가 셀 포인터</text><text class="wi35" x="170" y="250" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">② 합계 입력 › 채우기 › 기록 중지</text><text class="wi36" x="170" y="250" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">③ 결과를 지우고 다른 셀에서 실행</text><text class="wi37" x="170" y="250" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">④ 셀 선택이 기록된 쪽만 합계 셀로 이동</text></svg><figcaption><b>합계 셀을 선택하는 동작</b>이 기록되어야 합니다. 바깥에서 시작하면 이 동작을 빠뜨리지 않습니다.</figcaption></figure>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">실기 ⑥ 매크로</span>
+  <h2>오늘 푼 문제 네 가지</h2>
+  <table class="wrapfirst">
+    <tr><th>매크로</th><th>기록할 동작</th></tr>
+    <tr><td><b>수령액</b></td><td>F4 = 기본급 + 수당 − 세금 › F12까지 채우기</td></tr>
+    <tr><td><b>테두리</b></td><td>A3:F12 선택 › 홈 › <b>모든 테두리</b></td></tr>
+    <tr><td><b>평균</b></td><td><code>AVERAGE</code> 입력 › 오른쪽으로 채우기</td></tr>
+    <tr><td><b>쉼표</b></td><td>숫자 범위 선택 › 홈 › 표시 형식 › <b>쉼표 스타일</b></td></tr>
+  </table>
+  <table class="wrapfirst">
+    <tr><th>연결</th><th>방법</th></tr>
+    <tr><td>양식 컨트롤 <b>단추</b></td><td>그리면 매크로 지정 창이 열림</td></tr>
+    <tr><td><b>도형</b>(빗면 · 육각형)</td><td>오른쪽 클릭 › <b>매크로 지정</b></td></tr>
+    <tr><td>도형 글자 가운데</td><td>홈 › 맞춤 › <b>가로 · 세로</b> 모두 가운데</td></tr>
+  </table>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>테두리 검증</b> — 테두리 없음으로 바꾸고 도형 클릭</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>쉼표 검증</b> — 표시 형식을 일반으로 바꾸고 도형 클릭</span></div>
+  </div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">실기 ⑦ 매크로 필기</span>
+  <h2>Visual Basic Editor</h2>
+  <table class="wrapfirst">
+    <tr><th>항목</th><th>핵심</th></tr>
+    <tr><td>여는 키</td><td><b>Alt + F11</b></td></tr>
+    <tr><td>매크로 위치</td><td>프로젝트 › <b>모듈</b></td></tr>
+    <tr><td><b>주석</b></td><td>코드 설명. 실행되지 않음 · <b>초록색</b></td></tr>
+    <tr><td>주석 기호</td><td><b>작은따옴표( ' )</b></td></tr>
+    <tr><td>기록할 때 쓴 설명</td><td>주석으로 들어감</td></tr>
+  </table>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">실기 ⑧ 차트</span>
+  <h2>구성 요소 이름</h2>
+  <table class="wrapfirst">
+    <tr><th>요소</th><th>뜻</th></tr>
+    <tr><td><b>차트 영역</b></td><td>차트 <b>전체</b></td></tr>
+    <tr><td><b>그림 영역</b></td><td>막대가 그려지는 <b>안쪽</b></td></tr>
+    <tr><td>데이터 계열</td><td>같은 색 막대 묶음</td></tr>
+    <tr><td>범례</td><td>계열의 이름</td></tr>
+    <tr><td>데이터 레이블</td><td>막대 옆에 적는 값</td></tr>
+    <tr><td>세로(값) 축 · 가로(항목) 축</td><td>세로 막대형 기준</td></tr>
+    <tr><td>눈금선</td><td>주 · 보조 / 가로 · 세로</td></tr>
+    <tr><td>추세선</td><td>값이 변하는 흐름</td></tr>
+    <tr><td>데이터 표</td><td>차트 아래에 붙는 원본 값</td></tr>
+  </table>
+  <div class="callout note"><b>확인</b>차트 선택 › <b>서식 탭 › 현재 선택 영역</b>에 지금 고른 요소의 이름이 나옵니다.</div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">실기 ⑨ 차트</span>
+  <h2>만들기 · 옮기기</h2>
+  <table class="wrapfirst">
+    <tr><th>조작</th><th>결과</th></tr>
+    <tr><td><b>Alt + F1</b></td><td>현재 시트에 차트</td></tr>
+    <tr><td><b>F11</b></td><td>새 <b>차트 시트</b></td></tr>
+    <tr><td>차트 디자인 › <b>차트 이동</b></td><td>시트 안 차트 ↔ 차트 시트</td></tr>
+  </table>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>실기 차트</b> — 5문제 × 2점 = 10점, 부분 점수 있음</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>주어진 차트를 고치는 문제</b> — 새로 만들지 않음</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>Alt + F1 · F11</b> — 필기에서 묻는 키</span></div>
+  </div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">실기 ⑩ 차트</span>
+  <h2>필요 없는 데이터 빼기</h2>
+  <table class="wrapfirst">
+    <tr><th>뺄 것</th><th>방법</th></tr>
+    <tr><td>이어진 범위의 끝</td><td>원본의 범위 테두리를 드래그</td></tr>
+    <tr><td><b>계열</b> (예: 원가)</td><td>계열 선택 › <b>Delete</b></td></tr>
+    <tr><td>너무 작아 안 잡히는 계열</td><td>서식 › <b>현재 선택 영역</b> 목록에서 선택 › Delete</td></tr>
+    <tr><td><b>항목</b> (예: 커터칼)</td><td><b>행/열 전환</b> › 계열 선택 › Delete › <b>행/열 전환</b></td></tr>
+  </table>
+  <div class="callout note"><b>주의</b>데이터 선택에서 체크만 해제하면 삭제가 아니라 숨김입니다. 수업에서는 계열을 선택하고 Delete로 지웁니다.</div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">움직이는 그림</span>
+  <h2>항목 하나를 빼는 과정</h2>
+  <figure class="fig"><svg viewBox="0 0 340 236" role="img" aria-label="행 열 전환으로 커터칼 항목을 계열로 바꿔 삭제하고 되돌리는 과정" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;display:block;margin:0 auto"><line class="" x1="20" y1="150" x2="326" y2="150" stroke="#64748B" stroke-width="2" /><g class="wi38"><rect x="40.7" y="33.0" width="30.3" height="117.0" fill="#2563EB"/><rect x="74.0" y="72.0" width="30.3" height="78.0" fill="#F59E0B"/><text class="" x="74" y="168" text-anchor="middle" font-size="13" font-weight="700" fill="#17365a">볼펜</text><rect x="140.7" y="85.0" width="30.3" height="65.0" fill="#2563EB"/><rect x="174.0" y="104.5" width="30.3" height="45.5" fill="#F59E0B"/><text class="" x="174" y="168" text-anchor="middle" font-size="13" font-weight="700" fill="#17365a">커터칼</text><rect x="240.7" y="59.0" width="30.3" height="91.0" fill="#2563EB"/><rect x="274.0" y="91.5" width="30.3" height="58.5" fill="#F59E0B"/><text class="" x="274" y="168" text-anchor="middle" font-size="13" font-weight="700" fill="#17365a">가위</text><rect x="94" y="184" width="11" height="11" fill="#2563EB"/><text class="" x="110" y="194" text-anchor="start" font-size="12" font-weight="700" fill="#17365a">생산량</text><rect x="170" y="184" width="11" height="11" fill="#F59E0B"/><text class="" x="186" y="194" text-anchor="start" font-size="12" font-weight="700" fill="#17365a">원가</text></g><g class="wi39"><rect x="48.0" y="33.0" width="31.0" height="117.0" fill="#0D9488"/><rect x="82.0" y="85.0" width="31.0" height="65.0" fill="#94A3B8"/><rect x="116.0" y="59.0" width="31.0" height="91.0" fill="#7C3AED"/><text class="" x="99" y="168" text-anchor="middle" font-size="13" font-weight="700" fill="#17365a">생산량</text><rect x="198.0" y="72.0" width="31.0" height="78.0" fill="#0D9488"/><rect x="232.0" y="104.5" width="31.0" height="45.5" fill="#94A3B8"/><rect x="266.0" y="91.5" width="31.0" height="58.5" fill="#7C3AED"/><text class="" x="249" y="168" text-anchor="middle" font-size="13" font-weight="700" fill="#17365a">원가</text><rect x="56" y="184" width="11" height="11" fill="#0D9488"/><text class="" x="72" y="194" text-anchor="start" font-size="12" font-weight="700" fill="#17365a">볼펜</text><rect x="132" y="184" width="11" height="11" fill="#94A3B8"/><text class="" x="148" y="194" text-anchor="start" font-size="12" font-weight="700" fill="#17365a">커터칼</text><rect x="208" y="184" width="11" height="11" fill="#7C3AED"/><text class="" x="224" y="194" text-anchor="start" font-size="12" font-weight="700" fill="#17365a">가위</text></g><g class="wi40"><rect x="65.0" y="33.0" width="31.0" height="117.0" fill="#0D9488"/><rect x="99.0" y="59.0" width="31.0" height="91.0" fill="#7C3AED"/><text class="" x="99" y="168" text-anchor="middle" font-size="13" font-weight="700" fill="#17365a">생산량</text><rect x="215.0" y="72.0" width="31.0" height="78.0" fill="#0D9488"/><rect x="249.0" y="91.5" width="31.0" height="58.5" fill="#7C3AED"/><text class="" x="249" y="168" text-anchor="middle" font-size="13" font-weight="700" fill="#17365a">원가</text><rect x="94" y="184" width="11" height="11" fill="#0D9488"/><text class="" x="110" y="194" text-anchor="start" font-size="12" font-weight="700" fill="#17365a">볼펜</text><rect x="170" y="184" width="11" height="11" fill="#7C3AED"/><text class="" x="186" y="194" text-anchor="start" font-size="12" font-weight="700" fill="#17365a">가위</text></g><g class="wi41"><rect x="65.0" y="33.0" width="31.0" height="117.0" fill="#2563EB"/><rect x="99.0" y="72.0" width="31.0" height="78.0" fill="#F59E0B"/><text class="" x="99" y="168" text-anchor="middle" font-size="13" font-weight="700" fill="#17365a">볼펜</text><rect x="215.0" y="59.0" width="31.0" height="91.0" fill="#2563EB"/><rect x="249.0" y="91.5" width="31.0" height="58.5" fill="#F59E0B"/><text class="" x="249" y="168" text-anchor="middle" font-size="13" font-weight="700" fill="#17365a">가위</text><rect x="94" y="184" width="11" height="11" fill="#2563EB"/><text class="" x="110" y="194" text-anchor="start" font-size="12" font-weight="700" fill="#17365a">생산량</text><rect x="170" y="184" width="11" height="11" fill="#F59E0B"/><text class="" x="186" y="194" text-anchor="start" font-size="12" font-weight="700" fill="#17365a">원가</text></g><text class="wi42" x="170" y="222" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">① 커터칼은 가로 축 항목 — 바로 못 지움</text><text class="wi43" x="170" y="222" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">② 행/열 전환 → 커터칼이 계열(범례)이 됨</text><text class="wi44" x="170" y="222" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">③ 커터칼 계열 선택 › Delete</text><text class="wi45" x="170" y="222" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">④ 다시 행/열 전환 → 원래 모양</text></svg><figcaption>예시 숫자입니다. 원리를 나타낸 그림입니다.</figcaption></figure>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">실기 ⑪ 차트</span>
+  <h2>제목 연결 · 요소 추가</h2>
+  <p class="lead">차트 제목을 A1 셀과 연결하는 순서</p>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>차트 제목</b> 테두리를 선택</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>수식 입력줄</b>에 <code>=</code></span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>A1 셀</b> 클릭 › Enter</span></div>
+  </div>
+  <table class="wrapfirst">
+    <tr><th>요소</th><th>기억할 것</th></tr>
+    <tr><td>데이터 레이블</td><td>계열을 고르면 계열 전체, <b>한 번 더</b> 누르면 막대 하나</td></tr>
+    <tr><td>눈금선</td><td>기본 주 가로 / 기본 주 세로</td></tr>
+    <tr><td>추세선</td><td>계열 선택 › 선형</td></tr>
+    <tr><td>데이터 표</td><td>범례 표지 있음 · 없음</td></tr>
+  </table>
+  <div class="callout note"><b>위치</b>차트 디자인 › <b>차트 요소 추가</b>, 또는 차트 오른쪽 <b>+</b> 단추. 제목 연결 순서는 필기에도 나옵니다.</div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">실기 ⑫ 차트</span>
+  <h2>혼합 차트와 보조 축</h2>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>계열 하나 선택</b> › 차트 디자인 › 차트 종류 변경</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>혼합</b>(콤보) 선택</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>불량률</b> — 표식이 있는 꺾은선형</span></div>
+    <div class="row"><span class="n">4</span><span class="b"><b>보조 축</b> 체크 › 확인</span></div>
+  </div>
+  <table class="wrapfirst">
+    <tr><th>축 옵션</th><th>예</th></tr>
+    <tr><td>여는 법</td><td>축을 더블 클릭 › 축 옵션</td></tr>
+    <tr><td>최댓값</td><td><code>0.05</code></td></tr>
+    <tr><td>기본(주) 단위</td><td><code>0.01</code> → 0%, 1%, … 5%</td></tr>
+  </table>
+  <div class="callout note"><b>언제 쓰나</b>생산량과 불량률처럼 값의 크기 차이가 커서 한쪽이 안 보일 때</div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">움직이는 그림</span>
+  <h2>보조 축이 필요한 이유</h2>
+  <figure class="fig"><svg viewBox="0 0 340 210" role="img" aria-label="불량률을 보조 축으로 옮기면 꺾은선이 보이는 과정" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;display:block;margin:0 auto"><line class="" x1="48" y1="150" x2="290" y2="150" stroke="#64748B" stroke-width="2" /><text class="" x="42" y="154" text-anchor="end" font-size="11" font-weight="700" fill="#64748B">0</text><text class="" x="42" y="34" text-anchor="end" font-size="11" font-weight="700" fill="#64748B">1,000</text><text class="" x="44" y="14" text-anchor="middle" font-size="12" font-weight="700" fill="#2563EB">생산량</text><rect x="68" y="42" width="40" height="108" fill="#93C5FD"/><text class="" x="88" y="168" text-anchor="middle" font-size="13" font-weight="700" fill="#17365a">볼펜</text><rect x="148" y="78" width="40" height="72" fill="#93C5FD"/><text class="" x="168" y="168" text-anchor="middle" font-size="13" font-weight="700" fill="#17365a">가위</text><rect x="228" y="60" width="40" height="90" fill="#93C5FD"/><text class="" x="248" y="168" text-anchor="middle" font-size="13" font-weight="700" fill="#17365a">풀</text><g class="wi46"><polyline points="88,149 168,149 248,149" fill="none" stroke="#D97706" stroke-width="3"/></g><g class="wi47"><polyline points="88,102 168,54 248,78" fill="none" stroke="#D97706" stroke-width="3"/><circle cx="88" cy="102" r="5" fill="#D97706"/><circle cx="168" cy="54" r="5" fill="#D97706"/><circle cx="248" cy="78" r="5" fill="#D97706"/><line class="" x1="290" y1="30" x2="290" y2="150" stroke="#D97706" stroke-width="2" /><text class="" x="296" y="154" text-anchor="start" font-size="11" font-weight="700" fill="#B45309">0%</text><text class="" x="296" y="34" text-anchor="start" font-size="11" font-weight="700" fill="#B45309">5%</text><text class="" x="296" y="14" text-anchor="middle" font-size="12" font-weight="700" fill="#B45309">불량률</text></g><text class="wi48" x="170" y="198" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">불량률 2~4%는 0에 붙어 안 보임</text><text class="wi49" x="170" y="198" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">불량률을 꺾은선 + 보조 축으로 → 보임</text></svg><figcaption>예시 숫자입니다. 왼쪽 축은 생산량, 오른쪽 <b>보조 축</b>은 불량률입니다.</figcaption></figure>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">실기 ⑬ 차트</span>
+  <h2>서식 바꾸기</h2>
+  <table class="wrapfirst">
+    <tr><th>바꿀 것</th><th>위치</th></tr>
+    <tr><td>레이아웃</td><td>차트 디자인 › 빠른 레이아웃</td></tr>
+    <tr><td>색</td><td>차트 디자인 › 색 변경</td></tr>
+    <tr><td>스타일 번호</td><td>차트 디자인 › 차트 스타일</td></tr>
+    <tr><td>도형 스타일(미세 효과 · 강한 효과)</td><td>서식 › <b>도형 스타일</b></td></tr>
+    <tr><td>채우기 · 테두리</td><td>요소 더블 클릭 › 작업 창</td></tr>
+  </table>
+  <div class="callout note"><b>순서</b>서식을 바꾸기 전에 차트 영역인지 그림 영역인지 먼저 확인합니다.</div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">연습 · 숙제</span>
+  <h2>다음 시간 전까지</h2>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>차트 연습</b> — 실기 교재 193 · 205 · 206쪽</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>필기 암기</b> — 제어 · 연산 장치 표, 기타 메모리, 처리 속도</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>오늘 꼭</b> — BIOS · CMOS · 펌웨어 · SATA · 채널 · 포트 · 소프트웨어 종류</span></div>
+    <div class="row"><span class="n">4</span><span class="b"><b>필기 외우는 법</b> — 이름을 가리고 설명만 보고 말하기</span></div>
+  </div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker">오늘의 함정</span>
+  <h2>자주 틀리는 부분</h2>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><span class="trap-x">✕ 누산기가 오버플로 상태를 기억</span><span class="trap-o">○ 누산기 = 연산 결과 / 상태 레지스터 = 오버플로</span></span></div>
+    <div class="row"><span class="n">2</span><span class="b"><span class="trap-x">✕ 보수기를 진수 표현 장치로 고름</span><span class="trap-o">○ 보수기 = 뺄셈</span></span></div>
+    <div class="row"><span class="n">3</span><span class="b"><span class="trap-x">✕ 가상 메모리를 쓰면 속도가 빨라짐</span><span class="trap-o">○ 큰 프로그램 실행 가능, 속도는 느려질 수 있음</span></span></div>
+    <div class="row"><span class="n">4</span><span class="b"><span class="trap-x">✕ 채널이 CPU와 주기억 장치의 속도 차이를 해결</span><span class="trap-o">○ 속도 차이 = 캐시 / 채널 = 입출력 장치</span></span></div>
+    <div class="row"><span class="n">5</span><span class="b"><span class="trap-x">✕ USB · SATA를 병렬로 고름</span><span class="trap-o">○ 둘 다 <b>직렬</b></span></span></div>
+    <div class="row"><span class="n">6</span><span class="b"><span class="trap-x">✕ 접근 시간은 클수록 좋음</span><span class="trap-o">○ 접근 시간은 작을수록 좋음</span></span></div>
+    <div class="row"><span class="n">7</span><span class="b"><span class="trap-x">✕ 알파 테스트를 일반 사용자가 함</span><span class="trap-o">○ 알파 = 회사 안 / 베타 = 일반 사용자</span></span></div>
+    <div class="row"><span class="n">8</span><span class="b"><span class="trap-x">✕ 요약 시트의 «현재 값»을 시나리오로 셈</span><span class="trap-o">○ 현재 값은 빼고 셈</span></span></div>
+    <div class="row"><span class="n">9</span><span class="b"><span class="trap-x">✕ 결과가 들어갈 셀에 포인터를 두고 매크로 기록 시작</span><span class="trap-o">○ 빈 바깥 셀에서 시작 › 결과 셀 클릭부터 기록</span></span></div>
+    <div class="row"><span class="n">10</span><span class="b"><span class="trap-x">✕ 차트 항목(커터칼)을 바로 Delete</span><span class="trap-o">○ 행/열 전환 › Delete › 행/열 전환</span></span></div>
+  </div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker">미니 퀴즈</span>
+  <h2>13차시 복습 퀴즈</h2><figure class="fig concept"><svg viewBox="0 0 560 112" role="img" aria-label="퀴즈 진행" xmlns="http://www.w3.org/2000/svg"><text x="12" y="20" font-size="13" font-weight="700" fill="#1D4ED8">퀴즈 진행</text><g class="step" style="--d:0.0s"><rect x="12.0" y="34" width="170.7" height="60" rx="9" fill="#DBEAFE" stroke="#94A3B8"/><text x="97.3" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#1E3A5F">이름 입력</text><text x="97.3" y="79" text-anchor="middle" font-size="11" fill="#334155">본인 이름</text></g><g class="step" style="--d:0.2s"><rect x="194.7" y="34" width="170.7" height="60" rx="9" fill="#ECFDF5" stroke="#94A3B8"/><text x="280.0" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#1E3A5F">문제 풀이</text><text x="280.0" y="79" text-anchor="middle" font-size="11" fill="#334155">10문제</text></g><g class="step" style="--d:0.4s"><rect x="377.3" y="34" width="170.7" height="60" rx="9" fill="#DBEAFE" stroke="#94A3B8"/><text x="462.7" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#1E3A5F">채점</text><text x="462.7" y="79" text-anchor="middle" font-size="11" fill="#334155">결과 확인</text></g></svg><figcaption>이름 입력 후 문제를 풀고 채점합니다.</figcaption></figure>
+  <p class="lead">10문제가 한 화면에 나옵니다. 위에서부터 고르고 맨 아래에서 채점하세요.</p>
+  <div class="gate" id="nameGate">
+    <p style="margin:0;font-size:15px;">이름을 입력하면 시작합니다.</p>
+    <input type="text" id="studentName" placeholder="이름 (띄어쓰기 없이)" autocomplete="off">
+    <br><button class="btn" onclick="startQuiz()">퀴즈 시작하기</button>
+    <p class="mute" style="margin:14px 0 0;">채점 결과는 선생님께 전달되어 복습 확인에 쓰입니다.</p>
+  </div>
+</div></section>
+
+<div id="quizBody" style="display:none">
+<section class="card"><div class="card-inner" id="quiz">
+  <span class="kicker">미니 퀴즈 · 10문제</span>
+  <h2>복습 퀴즈 10문제</h2><figure class="fig concept"><svg viewBox="0 0 560 112" role="img" aria-label="풀이 순서" xmlns="http://www.w3.org/2000/svg"><text x="12" y="20" font-size="13" font-weight="700" fill="#1D4ED8">풀이 순서</text><g class="step" style="--d:0.0s"><rect x="12.0" y="34" width="170.7" height="60" rx="9" fill="#DBEAFE" stroke="#94A3B8"/><text x="97.3" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#1E3A5F">선택</text><text x="97.3" y="79" text-anchor="middle" font-size="11" fill="#334155">각 문제의 답</text></g><g class="step" style="--d:0.2s"><rect x="194.7" y="34" width="170.7" height="60" rx="9" fill="#ECFDF5" stroke="#94A3B8"/><text x="280.0" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#1E3A5F">채점</text><text x="280.0" y="79" text-anchor="middle" font-size="11" fill="#334155">맨 아래 버튼</text></g><g class="step" style="--d:0.4s"><rect x="377.3" y="34" width="170.7" height="60" rx="9" fill="#DBEAFE" stroke="#94A3B8"/><text x="462.7" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#1E3A5F">복습</text><text x="462.7" y="79" text-anchor="middle" font-size="11" fill="#334155">틀린 문제 확인</text></g></svg><figcaption>답을 고른 뒤 맨 아래의 채점 버튼을 누르세요.</figcaption></figure>
+        <div class="quiz-item">
+    <p class="q"><span class="qn">1</span><span class="qt">합계로 요약한 피벗 테이블에서 <b>오른쪽 끝 열</b>(각 행의 합)만 없애려면 끄는 것은?</span></p>
+      <button class="quiz-opt">열 총합계</button>
+      <button class="quiz-opt" data-correct="true">행 총합계</button>
+      <button class="quiz-opt">부분합</button>
+      <div class="quiz-feedback"></div>
+  </div>
+  <div class="quiz-item">
+    <p class="q"><span class="qn">2</span><span class="qt">레코드가 <b>4행</b>부터 시작할 때 <b>홀수 번째 레코드</b>(4·6·8행)에 서식을 주는 조건식은?</span></p>
+      <button class="quiz-opt">=MOD(ROW(),2)=1</button>
+      <button class="quiz-opt">=MOD(ROW(),2)=2</button>
+      <button class="quiz-opt" data-correct="true">=MOD(ROW(),2)=0</button>
+      <div class="quiz-feedback"></div>
+  </div>
+  <div class="quiz-item">
+    <p class="q"><span class="qn">3</span><span class="qt">CPU의 제어 장치에서 <b>다음에 실행할 명령어의 주소</b>를 기억하는 것은?</span></p>
+      <button class="quiz-opt" data-correct="true">프로그램 카운터(PC)</button>
+      <button class="quiz-opt">명령 레지스터(IR)</button>
+      <button class="quiz-opt">누산기(AC)</button>
+      <div class="quiz-feedback"></div>
+  </div>
+  <div class="quiz-item">
+    <p class="q"><span class="qn">4</span><span class="qt"><b>가상 메모리</b>에 대한 설명으로 <b>옳지 않은</b> 것은?</span></p>
+      <button class="quiz-opt">보조 기억 장치의 일부를 주기억 장치처럼 사용한다</button>
+      <button class="quiz-opt">주기억 장치보다 큰 프로그램을 실행할 수 있다</button>
+      <button class="quiz-opt" data-correct="true">개별 프로그램의 수행 속도가 빨라진다</button>
+      <div class="quiz-feedback"></div>
+  </div>
+  <div class="quiz-item">
+    <p class="q"><span class="qn">5</span><span class="qt">프린터 속도 단위 중 <b>국제 표준화 기구(ISO)</b>가 정한 것은?</span></p>
+      <button class="quiz-opt">PPM</button>
+      <button class="quiz-opt" data-correct="true">IPM</button>
+      <button class="quiz-opt">DPI</button>
+      <div class="quiz-feedback"></div>
+  </div>
+  <div class="quiz-item">
+    <p class="q"><span class="qn">6</span><span class="qt"><b>SATA</b>에 대한 설명으로 옳은 것은?</span></p>
+      <button class="quiz-opt" data-correct="true">직렬 인터페이스 방식이다</button>
+      <button class="quiz-opt">병렬 인터페이스 방식이다</button>
+      <button class="quiz-opt">여러 하드디스크를 하나처럼 묶는 기술이다</button>
+      <div class="quiz-feedback"></div>
+  </div>
+  <div class="quiz-item">
+    <p class="q"><span class="qn">7</span><span class="qt"><b>펌웨어</b>에 대한 설명으로 옳은 것은?</span></p>
+      <button class="quiz-opt">하드웨어를 교체해야만 성능이 바뀐다</button>
+      <button class="quiz-opt">전원을 끄면 지워지는 응용 프로그램이다</button>
+      <button class="quiz-opt" data-correct="true">ROM 등에 저장되어 하드웨어를 제어한다</button>
+      <div class="quiz-feedback"></div>
+  </div>
+  <div class="quiz-item">
+    <p class="q"><span class="qn">8</span><span class="qt">기능이나 사용 기간에 제한을 두고 배포하여 <b>써 본 뒤 구입</b>하게 하는 소프트웨어는?</span></p>
+      <button class="quiz-opt">프리웨어</button>
+      <button class="quiz-opt" data-correct="true">셰어웨어</button>
+      <button class="quiz-opt">공개 소프트웨어</button>
+      <div class="quiz-feedback"></div>
+  </div>
+  <div class="quiz-item">
+    <p class="q"><span class="qn">9</span><span class="qt">어느 셀에서 실행해도 <b>지정한 합계 셀</b>에 결과가 들어가게 하려면, 매크로 기록에 포함해야 할 동작은?</span></p>
+      <button class="quiz-opt" data-correct="true">합계가 들어갈 셀 선택</button>
+      <button class="quiz-opt">실행용 단추 그리기</button>
+      <button class="quiz-opt">구한 합계 지우기</button>
+      <div class="quiz-feedback"></div>
+  </div>
+  <div class="quiz-item">
+    <p class="q"><span class="qn">10</span><span class="qt">차트에서 <b>가로 축 항목</b> 하나(커터칼)를 뺄 때 <b>가장 먼저</b> 누르는 것은?</span></p>
+      <button class="quiz-opt">차트 이동</button>
+      <button class="quiz-opt">빠른 레이아웃</button>
+      <button class="quiz-opt" data-correct="true">행/열 전환</button>
+      <div class="quiz-feedback"></div>
+  </div>
+  <div class="quiz-submit-box" style="text-align:center;margin:20px 0;">
+    <button class="btn" id="gradeBtn" onclick="gradeQuiz()">채점하기</button>
+    <p id="submitStatus"></p>
+    <div id="wrongList"></div>
+    <button class="btn ghost" id="retryAllBtn" onclick="retryQuiz()" style="display:none;margin-top:10px;">전체 다시 풀기</button>
+  </div>
+</div></section>
+</div>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker">복습 체크리스트</span>
+  <h2>복습<br>체크리스트</h2>
+  <div class="panel">
+    <div class="row"><span class="n">&#10003;</span><span class="b">PC · IR, 해독기 · 부호기, MAR · MBR을 짝지어 말한다</span></div>
+    <div class="row"><span class="n">&#10003;</span><span class="b">누산기와 상태 레지스터를 구분한다</span></div>
+    <div class="row"><span class="n">&#10003;</span><span class="b">RISC와 CISC를 비교한다</span></div>
+    <div class="row"><span class="n">&#10003;</span><span class="b">캐시 · 가상 · 연관 · 플래시 메모리를 구분한다</span></div>
+    <div class="row"><span class="n">&#10003;</span><span class="b">밀 · 마 · 나 · 피 · 펨 · 아를 순서대로 쓴다</span></div>
+    <div class="row"><span class="n">&#10003;</span><span class="b">IPM · DPI의 뜻을 안다</span></div>
+    <div class="row"><span class="n">&#10003;</span><span class="b">USB · SATA가 직렬임을 안다</span></div>
+    <div class="row"><span class="n">&#10003;</span><span class="b">BIOS · CMOS · 펌웨어를 설명한다</span></div>
+    <div class="row"><span class="n">&#10003;</span><span class="b">셰어웨어 · 트라이얼 · 알파 · 베타를 구분한다</span></div>
+    <div class="row"><span class="n">&#10003;</span><span class="b">매크로를 빈 셀에서 시작하고 기록 중지 뒤 단추를 그린다</span></div>
+    <div class="row"><span class="n">&#10003;</span><span class="b">차트 영역과 그림 영역을 구분한다</span></div>
+    <div class="row"><span class="n">&#10003;</span><span class="b">계열과 항목을 빼는 방법을 안다</span></div>
+    <div class="row"><span class="n">&#10003;</span><span class="b">보조 축으로 혼합 차트를 만든다</span></div>
+    <div class="row"><span class="n">&#10003;</span><span class="b">오늘 미니 퀴즈 10문제 다시 풀어보기</span></div>
+  </div>
+</div></section>
+</div>
+
+<section class="card" id="audioReviewCard"><div class="card-inner">
+<span class="kicker pilgi">음성 복습</span><h2>13차시 음성 복습</h2><p class="lead">강사 음성 합성으로 만든 복습 음성입니다. 전체를 듣거나 원하는 주제를 눌러 들을 수 있습니다.</p>
+<div class="audio-review"><audio id="reviewAudio" preload="metadata" src="audio/2026-12-29-13cha-qwen.mp3"></audio>
+<div class="player-controls"><button type="button" class="main-play" id="audioToggle">▶ 전체 듣기</button><button type="button" id="audioBack">−10초</button><button type="button" id="audioForward">+10초</button><label class="speed-wrap">재생 속도 <select id="audioRate" aria-label="재생 속도"><option value="0.8">0.8×</option><option value="1">1.0×</option><option value="1.2" selected>1.2×</option><option value="1.5">1.5×</option><option value="2">2.0×</option></select></label></div>
+<div class="timeline"><input class="seek-bar" id="audioSeek" type="range" min="0" max="1" step="0.1" value="0" aria-label="재생 위치"><div class="chapter-marks" id="chapterMarks" aria-hidden="true"></div><div class="time-row"><span id="audioNow">0:00</span><span id="audioDuration">0:00</span></div></div><div class="chapter-grid" id="chapterGrid"></div><p class="audio-note">강사 음성 합성으로 제작한 복습 음성입니다.</p></div><p class="foot">우리컴퓨터학원 / &#128222; 052)258-3388 &#183; 컴퓨터활용능력2급 &#183; 김태희 강사</p></div></section>
+
+<script>window.REVIEW_AUDIO={"titles": ["12차시 다시 짚기", "중앙 처리 장치", "기억 장치", "단위", "입출력 장치와 채널", "포트와 바이오스", "하드디스크와 피씨 관리", "소프트웨어 종류", "시나리오와 통합", "매크로", "차트 편집"], "starts": [0.0, 22.689999999999998, 48.58, 72.71, 89.72, 111.45, 135.98, 156.10999999999999, 177.99999999999997, 192.76999999999995, 212.01999999999995], "duration": 233.54};</script>
+<script>(function(){
+  const config = window.REVIEW_AUDIO;
+  if(!config) return;
+
+  const audio = document.getElementById('reviewAudio');
+  const toggle = document.getElementById('audioToggle');
+  const seek = document.getElementById('audioSeek');
+  const now = document.getElementById('audioNow');
+  const duration = document.getElementById('audioDuration');
+  const grid = document.getElementById('chapterGrid');
+  const marks = document.getElementById('chapterMarks');
+  const rate = document.getElementById('audioRate');
+  const video = document.getElementById('reviewVideo');
+  let current = audio;
+  function formatTime(seconds){
+    if(!Number.isFinite(seconds)) return '0:00';
+    return Math.floor(seconds / 60) + ':' + Math.floor(seconds % 60).toString().padStart(2, '0');
+  }
+  function activeChapterIndex(){
+    let active = 0;
+    config.starts.forEach(function(start, index){ if(current.currentTime >= start) active = index; });
+    return active;
+  }
+  function syncChapter(){
+    const active = activeChapterIndex();
+    Array.from(grid.children).forEach(function(button, index){ button.classList.toggle('active', index === active); });
+  }
+  function renderChapters(){
+    seek.max = config.duration;
+    duration.textContent = formatTime(config.duration);
+    grid.innerHTML = '';
+    marks.innerHTML = '';
+    config.titles.forEach(function(title, index){
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'chapter-btn' + (index === 0 ? ' active' : '');
+      const time = document.createElement('time');
+      time.textContent = formatTime(config.starts[index]);
+      button.append(time, document.createTextNode(' ' + title));
+      button.addEventListener('click', function(){
+        const playChapter = function(){ current.currentTime = config.starts[index]; current.play(); };
+        if(current.readyState >= 1) playChapter();
+        else current.addEventListener('loadedmetadata', playChapter, {once:true});
+      });
+      grid.appendChild(button);
+      const mark = document.createElement('i');
+      mark.style.left = (config.starts[index] / config.duration * 100) + '%';
+      marks.appendChild(mark);
+    });
+  }
+  toggle.addEventListener('click', function(){ if(audio.paused){ if(current===video) audio.currentTime=video.currentTime; audio.play(); } else audio.pause(); });
+  document.getElementById('audioBack').addEventListener('click', function(){ current.currentTime = Math.max(0, current.currentTime - 10); });
+  document.getElementById('audioForward').addEventListener('click', function(){ current.currentTime = Math.min(current.duration || config.duration, current.currentTime + 10); });
+  audio.playbackRate = Number(rate.value);
+  if(video) video.playbackRate = Number(rate.value);
+  rate.addEventListener('change', function(event){
+    audio.playbackRate = Number(event.target.value);
+    if(video) video.playbackRate = Number(event.target.value);
+  });
+  seek.addEventListener('input', function(){ current.currentTime = Number(seek.value); });
+  audio.addEventListener('loadedmetadata', function(){ seek.max = audio.duration; duration.textContent = formatTime(audio.duration); });
+  audio.addEventListener('play', function(){ current = audio; if(video && !video.paused) video.pause(); toggle.textContent = '⏸ 일시정지'; });
+  audio.addEventListener('pause', function(){ if(!audio.ended) toggle.textContent = current.currentTime > 0 ? '▶ 이어 듣기' : '▶ 전체 듣기'; });
+  audio.addEventListener('ended', function(){ toggle.textContent = '▶ 처음부터 듣기'; });
+  for(const media of [audio,video].filter(Boolean)) media.addEventListener('timeupdate', function(){ if(media!==current) return; seek.value = current.currentTime; now.textContent = formatTime(current.currentTime); syncChapter(); });
+  audio.addEventListener('error', function(){ toggle.textContent = '음원을 불러올 수 없습니다'; toggle.disabled = true; });
+  if(video) video.addEventListener('play', function(){ current = video; if(!audio.paused) audio.pause(); });
+  renderChapters();
+})();
+</script>
+<script>
+/* ── 세로 스크롤: 진행 막대 + 보이는 카드 모션 ── */
+const deck = document.getElementById('deck');
+let cards = [];
+function visibleCards(){
+  return Array.prototype.filter.call(deck.querySelectorAll('.card'), function(c){ return c.offsetParent !== null; });
+}
+const io = ('IntersectionObserver' in window) ? new IntersectionObserver(function(es){
+  es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('active'); io.unobserve(e.target); } });
+}, { threshold: 0.12 }) : null;
+function refresh(){
+  cards = visibleCards();
+  cards.forEach(function(c){ if(io){ if(!c.classList.contains('active')) io.observe(c); } else { c.classList.add('active'); } });
+  sync();
+}
+function sync(){
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  document.getElementById('bar').style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 100) + '%';
+}
+window.addEventListener('scroll', sync, { passive: true });
+window.addEventListener('resize', sync);
+refresh();
+
+/* ── 퀴즈 ── */
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyHddiC823pPgZohkcL-oC2f6LLJUX8MhSIJGjjE9jhRuX7TE_lmPvBUGPWNwxjH8rj/exec';
+const SHEET_NAME = '2026-12 13차시';
+let studentName = '';
+
+// 수강생 확인용. 실명 대신 이름의 해시값만 둔다(공개 저장소이므로 명단 미게시).
+const NAME_HASHES = [
+  '43f6219126a38785',
+  '19b088b915d1a51a',
+  '8b0c502284228ff2',
+  'f4e48112eb0e3b09',
+  '1b983ef4143d5753',
+  '13dea98299d468f5',
+  '9e3ec3ec0be472cc',
+  '014a3819796e96ac',
+  '5987aab9919ba1f7',
+  '96f61215769e2847',
+  '70fa0164222d62ac',
+  'a25dbdf40b20b56a',
+  '64e7c94683d98bfe',
+  'e87e3049b21ed704'
+];
+
+function normName(s){ return s.replace(/\s/g, ''); }
+
+async function hashName(s){
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('').slice(0,16);
+}
+
+async function startQuiz(){
+  const val = normName(document.getElementById('studentName').value.trim());
+  if(!val){ alert('이름을 입력해주세요.'); return; }
+  let ok = false;
+  try {
+    ok = NAME_HASHES.includes(await hashName(val));
+  } catch(e) {
+    ok = true;   // 구형 브라우저 등으로 확인이 불가하면 막지 않는다
+  }
+  if(!ok){
+    alert('수강생 명단에서 이름을 찾지 못했어요.\n\n· 띄어쓰기 없이 본인 이름을 정확히 입력해주세요.\n· 그래도 안 되면 선생님께 알려주세요.');
+    return;
+  }
+  studentName = val;
+  document.getElementById('nameGate').style.display = 'none';
+  document.getElementById('quizBody').style.display = 'contents';
+  refresh();
+  setTimeout(function(){ const q = document.getElementById('quizBody'); const f = q && q.querySelector('.card'); if(f) f.scrollIntoView({behavior:'smooth', block:'start'}); }, 80);
+}
+
+const quizItems = document.querySelectorAll('.quiz-item');
+let attemptCount = 0;
+
+// 답 선택만 (채점 전에는 정답 공개 안 함, 자유롭게 다시 고를 수 있음)
+quizItems.forEach(item => {
+  const opts = item.querySelectorAll('.quiz-opt');
+  opts.forEach(opt => {
+    opt.addEventListener('click', () => {
+      if(item.dataset.graded === 'true') return;
+      opts.forEach(o => o.classList.remove('selected'));
+      opt.classList.add('selected');
+    });
+  });
+});
+
+// 채점하기: 정답 공개 + 점수 계산 + 구글시트에 기록 (누를 때마다 새 기록 추가)
+function gradeQuiz(){
+  if(!studentName){ alert('이름을 먼저 입력하고 퀴즈를 시작해주세요.'); return; }
+
+  let answered = 0;
+  quizItems.forEach(item => { if(item.querySelector('.quiz-opt.selected')) answered++; });
+  if(answered < quizItems.length){
+    if(!confirm('아직 안 고른 문제가 ' + (quizItems.length - answered) + '개 있어요. 그래도 채점할까요?')) return;
+  }
+
+  let score = 0;
+  const answers = [];
+  const wrongNos = [];
+  quizItems.forEach((item, idx) => {
+    const opts = item.querySelectorAll('.quiz-opt');
+    const selected = item.querySelector('.quiz-opt.selected');
+    const feedback = item.querySelector('.quiz-feedback');
+    let correctText = '';
+    opts.forEach(o => {
+      o.disabled = true;
+      o.classList.remove('selected');
+      if(o.dataset.correct === 'true'){ o.classList.add('correct'); correctText = o.textContent; }
+    });
+    if(selected){
+      const isCorrect = selected.dataset.correct === 'true';
+      if(!isCorrect){ selected.classList.add('wrong'); wrongNos.push(idx + 1); }
+      feedback.textContent = isCorrect ? '정답입니다! 🎉' : "오답입니다. 정답은 '" + correctText + "' 입니다.";
+      feedback.classList.add('show', isCorrect ? 'ok' : 'no');
+      answers.push(isCorrect ? 1 : 0);
+      if(isCorrect) score++;
+    } else {
+      feedback.textContent = "미응답입니다. 정답은 '" + correctText + "' 입니다.";
+      feedback.classList.add('show', 'no');
+      answers.push('');
+      wrongNos.push(idx + 1);
+    }
+    item.dataset.graded = 'true';
+  });
+
+  attemptCount++;
+  const payload = { sheetName: SHEET_NAME, name: studentName, score: score, answers: answers };
+  /* 스무날 동행 앱 연동 — 앱(iframe) 안에서 열렸을 때만 점수를 전달한다.
+     단독으로 열면(window.parent === window) 아무 동작도 하지 않는다. */
+  if (window.parent !== window) {
+    ['https://seumunal.vercel.app', 'http://localhost:5180'].forEach(function (o) {
+      try { window.parent.postMessage({ type: 'QUIZ_RESULT', score: score, total: quizItems.length }, o); } catch (e) {}
+    });
+  }
+  fetch(APPS_SCRIPT_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(payload)
+  }).catch(() => {});
+
+  document.getElementById('submitStatus').textContent =
+    studentName + '님, ' + attemptCount + '회차 채점 완료! 10문제 중 ' + score + '문제 정답 🎉';
+  document.getElementById('retryAllBtn').style.display = 'inline-block';
+  // 틀린 문제 번호를 누르면 그 문제로 바로 이동한다(한 화면에 10문제가 있으므로 카드를 되돌릴 필요가 없다)
+  const wl = document.getElementById('wrongList');
+  if(wrongNos.length){
+    wl.innerHTML = '<p class="msg">틀린 문제 — 눌러서 이동</p><div class="chips-w">' +
+      wrongNos.map(n => '<button type="button" onclick="jumpQ(' + n + ')">' + n + '번</button>').join('') + '</div>';
+  } else {
+    wl.innerHTML = '<p class="msg">전부 맞혔습니다 🎉</p>';
+  }
+}
+
+function jumpQ(n){
+  quizItems[n - 1].scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+// 다시 풀기: 화면만 초기화 (이전에 기록한 점수는 시트에 그대로 남음)
+function retryQuiz(){
+  quizItems.forEach(item => {
+    item.dataset.graded = '';
+    const opts = item.querySelectorAll('.quiz-opt');
+    opts.forEach(o => { o.disabled = false; o.classList.remove('selected', 'correct', 'wrong'); });
+    const feedback = item.querySelector('.quiz-feedback');
+    feedback.classList.remove('show', 'ok', 'no');
+    feedback.textContent = '';
+  });
+  document.getElementById('submitStatus').textContent = '';
+  document.getElementById('retryAllBtn').style.display = 'none';
+  document.getElementById('wrongList').innerHTML = '';
+  quizItems[0].closest('.card').scrollIntoView({ behavior: 'auto', block: 'start' });
+  sync();
+}
+</script>
+
+</body>
+</html>
