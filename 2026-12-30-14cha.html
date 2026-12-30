@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>컴활2급 엑셀 14차시 복습카드 (2026.12)</title>
+<style>
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css');
+:root{
+  --blue:#2563EB; --blue-d:#1D4ED8; --blue-l:#EFF4FF;
+  --red:#DC2626; --red-l:#FEF2F2;
+  --amber:#B45309; --amber-l:#FFFBEB;
+  --green:#047857; --green-l:#ECFDF5;
+  --ink:#111827; --mute:#6B7280; --line:#E5E7EB; --bg:#F3F6FB;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;height:100%;overflow:hidden;}
+body{
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,sans-serif;
+  color:var(--ink); line-height:1.6;
+  background:
+    radial-gradient(ellipse at 12% 58%, #d7f4e7 0%, transparent 60%),
+    radial-gradient(ellipse at 88% 12%, #e5d8f7 0%, transparent 62%),
+    linear-gradient(150deg, #f8faf9 0%, #edf7f5 70%, #f5f7fb 100%);
+  display:flex; flex-direction:column;
+}
+code,.mono{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;}
+
+/* ── 상단 바 ── */
+.topbar{
+  flex:0 0 auto; background:#fff; border-bottom:1px solid var(--line);
+  padding:10px 16px calc(10px + env(safe-area-inset-top)) 16px;
+  padding-top:calc(10px + env(safe-area-inset-top));
+  display:flex; align-items:center; gap:10px;
+}
+.topbar .t{font-size:14px; font-weight:700; letter-spacing:-0.3px;}
+.topbar .d{font-size:12px; color:var(--mute); margin-left:auto;}
+.progress{flex:0 0 auto; height:3px; background:var(--line);}
+.progress>i{display:block; height:100%; width:0; background:var(--blue); transition:width .25s;}
+
+/* ── 카드 덱 ── */
+.deck{
+  flex:1 1 auto; display:flex; overflow-x:auto; overflow-y:hidden;
+  scroll-snap-type:x mandatory; scroll-behavior:smooth;
+  -webkit-overflow-scrolling:touch; scrollbar-width:none;
+}
+.deck::-webkit-scrollbar{display:none;}
+.card{
+  flex:0 0 100%; width:100%; scroll-snap-align:center; scroll-snap-stop:always;
+  overflow-y:auto; -webkit-overflow-scrolling:touch;
+  padding:22px 18px calc(28px + env(safe-area-inset-bottom)) 18px;
+}
+.card-inner{max-width:620px; margin:0 auto;}
+
+.kicker{
+  display:inline-block; font-size:11px; font-weight:800; letter-spacing:0.08em;
+  color:var(--blue); background:var(--blue-l); border-radius:999px; padding:5px 11px; margin-bottom:12px;
+}
+.kicker.silgi{color:var(--green); background:var(--green-l);}
+.kicker.pilgi{color:var(--amber); background:var(--amber-l);}
+h1{font-size:30px; line-height:1.3; margin:0 0 12px; letter-spacing:-0.8px;}
+h2{font-size:23px; line-height:1.34; margin:0 0 14px; letter-spacing:-0.5px;}
+p{margin:0 0 12px; font-size:16px;}
+.lead{font-size:17px; color:#374151;}
+.mute{color:var(--mute); font-size:14px;}
+.trap-x{color:#8A93A3; font-size:14px; font-weight:400;}
+.trap-o{display:block; margin-top:5px; color:var(--blue-d); font-size:17px; font-weight:700; line-height:1.45;}
+.trap-o code{font-size:15px;}
+
+.panel{background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 16px 4px; margin:0 0 14px;}
+.panel.flat{padding-bottom:16px;}
+.row{display:flex; gap:11px; padding:10px 0; border-bottom:1px solid #F1F3F7;}
+.row:last-child{border-bottom:none;}
+.row .n{flex:0 0 auto; width:22px; height:22px; border-radius:7px; background:var(--blue); color:#fff;
+  font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center; margin-top:2px;}
+.row .b{flex:1 1 auto; font-size:15px;}
+.row .b b{color:var(--blue-d);}
+
+kbd{display:inline-block; font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:600;
+  background:#fff; border:1px solid #CBD5E1; border-bottom-width:2px; border-radius:6px; padding:2px 7px; color:#0F172A;}
+code{background:var(--blue-l); color:var(--blue-d); padding:2px 6px; border-radius:5px; font-size:14px; font-weight:600;}
+
+.callout{border-radius:12px; padding:14px 15px; margin:0 0 14px; font-size:15px;}
+.callout>b:first-child{display:block; margin-bottom:5px; font-size:14px;}  /* 제목용. 본문 속 <b>까지 블록이 되면 문장이 토막난다 */
+.callout.warn{background:var(--red-l); border:1px solid #FCA5A5;} .callout.warn b{color:var(--red);}
+.callout.tip{background:var(--green-l); border:1px solid #A7F3D0;} .callout.tip b{color:var(--green);}
+.callout.note{background:var(--amber-l); border:1px solid #FDE68A;} .callout.note b{color:var(--amber);}
+
+table{width:100%; border-collapse:collapse; font-size:14px; margin:0 0 14px; background:#fff;
+  border:1px solid var(--line); border-radius:12px; overflow:hidden;}
+th,td{border-bottom:1px solid var(--line); padding:10px 11px; text-align:left; vertical-align:middle;}
+tr:last-child th,tr:last-child td{border-bottom:none;}
+th{background:#F8FAFF; font-weight:700; font-size:13px; color:#334155;}
+td:first-child{font-weight:600; white-space:nowrap;}
+.wrapfirst td:first-child{white-space:normal; width:40%;}
+
+/* 비교 블록 */
+.vs{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0 0 14px;}
+.vs>div{background:#fff; border:1px solid var(--line); border-radius:12px; padding:13px;}
+.vs h4{margin:0 0 7px; font-size:14px;}
+.vs .l h4{color:var(--blue);} .vs .r h4{color:var(--amber);}
+.vs p{font-size:14px; margin:0;}
+
+/* 도해 */
+.fig{background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 10px 10px; margin:0 0 14px;}
+.svg-wrap{overflow-x:auto; -webkit-overflow-scrolling:touch;}
+.svg-wrap svg{display:block;}
+.fig figcaption{font-size:13px; color:var(--mute); text-align:center; margin-top:9px; padding:0 6px;}
+
+/* ── 퀴즈 ── */
+.gate{background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px 16px; text-align:center;}
+.gate input{width:100%; max-width:260px; font-size:17px; padding:12px 14px; margin:12px 0;
+  border:1px solid #CBD5E1; border-radius:10px; font-family:inherit; text-align:center;}
+.btn{font-family:inherit; font-size:16px; font-weight:700; border:none; border-radius:10px;
+  padding:13px 24px; cursor:pointer; background:var(--blue); color:#fff;}
+.btn:active{background:var(--blue-d);}
+.btn.ghost{background:#fff; color:var(--blue); border:1.5px solid var(--blue);}
+.quiz-item .q{font-size:17px; font-weight:700; line-height:1.45; margin:0 0 14px;}
+.quiz-opt{display:block; width:100%; text-align:left; font-family:inherit; font-size:15.5px; line-height:1.45;
+  background:#fff; border:1.5px solid var(--line); border-radius:11px; padding:13px 14px; margin-bottom:9px; cursor:pointer; color:var(--ink);}
+.quiz-opt.selected{border-color:var(--blue); background:var(--blue-l);}
+.quiz-opt.correct{border-color:var(--green); background:var(--green-l); font-weight:700;}
+.quiz-opt.wrong{border-color:var(--red); background:var(--red-l);}
+.quiz-opt:disabled{cursor:default;}
+.quiz-feedback{display:none; font-size:14.5px; font-weight:600; padding:11px 13px; border-radius:10px; margin-top:4px;}
+.quiz-feedback.show{display:block;}
+.quiz-feedback.ok{background:var(--green-l); color:var(--green);}
+.quiz-feedback.no{background:var(--red-l); color:var(--red);}
+#submitStatus{font-size:16px; font-weight:700; color:var(--blue-d); margin:14px 0 0; min-height:24px;}
+
+/* ── 하단 내비 ── */
+.nav{
+  flex:0 0 auto; background:#fff; border-top:1px solid var(--line);
+  padding:9px 14px calc(9px + env(safe-area-inset-bottom)) 14px;
+  display:flex; align-items:center; gap:12px;
+}
+.nav button{white-space:nowrap;font-family:inherit; font-size:14px; font-weight:700; border:1px solid var(--line);
+  background:#fff; color:var(--ink); border-radius:9px; padding:9px 15px; cursor:pointer;}
+.nav button:disabled{opacity:.35; cursor:default;}
+.dots{flex:1 1 auto; display:flex; gap:5px; justify-content:center; flex-wrap:wrap;}
+.dots i{width:6px; height:6px; border-radius:50%; background:#D1D5DB; cursor:pointer;}
+.dots i.on{background:var(--blue); transform:scale(1.4);}
+.counter{font-size:12px; color:var(--mute); font-variant-numeric:tabular-nums; min-width:42px; text-align:center;}
+
+.foot{text-align:center; font-size:13px; color:var(--mute); margin-top:22px; padding-top:16px; border-top:1px solid var(--line);}
+
+/* ── 모션 ──
+   원칙(CEO 지시 2026-10-13): «무슨 일이 일어나는지» 보여 줄 때만 움직인다.
+   글자만 나타나거나 깜박이는 효과는 쓰지 않는다. 움직이는 것은 글자가 아니라 «설명하는 대상»이다.
+   기본 상태 = 최종 상태. 애니메이션은 시작 상태(from)만 정의하고 both로 지연 구간에도 시작 상태를 유지한다.
+   보고 있는 카드(.active)에서만 재생된다. */
+/* 키보드 키가 차례로 눌리는 모습 */
+.keyseq{display:flex; gap:7px; align-items:center; flex-wrap:wrap; margin:0 0 14px;}
+.keyseq kbd{opacity:1;}
+.card.active .keyseq kbd{animation:press .5s ease-out both; animation-delay:calc(var(--i,0)*.45s + .5s);}
+@keyframes press{
+  0%{opacity:.35; transform:translateY(0) scale(1);}
+  35%{opacity:1; transform:translateY(3px) scale(.94); background:var(--blue); color:#fff; border-color:var(--blue-d);}
+  100%{opacity:1; transform:translateY(0) scale(1); background:var(--blue-l); color:var(--blue-d); border-color:#93B4F7;}
+}
+.keyseq .arw{color:var(--mute); font-size:13px;}
+.keyseq .res{font-size:14px; font-weight:700; color:var(--green);}
+.card.active .keyseq .res{animation:rise .4s ease-out both; animation-delay:2.4s;}
+
+/* 테두리가 그려지는 모습 */
+.card.active .draw{stroke-dasharray:var(--len,300); stroke-dashoffset:var(--len,300);
+  animation:drawline .9s ease-out forwards; animation-delay:var(--d,2.6s);}
+@keyframes drawline{to{stroke-dashoffset:0;}}
+
+
+/* 도해 안의 단계 모션 */
+.card.active .a-in{animation:a-in .45s ease-out both; animation-delay:var(--d,0s);}
+@keyframes a-in{from{opacity:0;}}
+.card.active .a-pop{transform-box:fill-box; transform-origin:center; animation:a-pop .45s cubic-bezier(.3,1.6,.5,1) both; animation-delay:var(--d,0s);}
+@keyframes a-pop{from{opacity:0; transform:scale(.4);}}
+.card.active .a-growx{transform-box:fill-box; transform-origin:left center; animation:a-growx .6s ease-out both; animation-delay:var(--d,0s);}
+@keyframes a-growx{from{transform:scaleX(0);}}
+.card.active .a-growy{transform-box:fill-box; transform-origin:center top; animation:a-growy .6s ease-out both; animation-delay:var(--d,0s);}
+@keyframes a-growy{from{transform:scaleY(0);}}
+/* 설명하는 대상(행·열)이 깜박이며 강조된다 — 끝나면 강조된 채로 남는다 */
+.card.active .a-flash{animation:a-flash 1.6s ease-in-out both; animation-delay:var(--d,0s);}
+@keyframes a-flash{0%{opacity:0;}12%{opacity:1;}30%{opacity:.2;}48%{opacity:1;}66%{opacity:.2;}84%{opacity:1;}100%{opacity:1;}}
+/* 입력한 값이 자기 자리(왼쪽·오른쪽)로 붙는다 */
+.card.active .a-fromr{animation:a-fromr .6s ease-out both; animation-delay:var(--d,0s);}
+@keyframes a-fromr{from{transform:translateX(100px); opacity:0;}}
+.card.active .a-froml{animation:a-froml .6s ease-out both; animation-delay:var(--d,0s);}
+@keyframes a-froml{from{transform:translateX(-100px); opacity:0;}}
+/* 열 너비를 좁히면 보이는 모습이 데이터마다 달라진다 */
+.card.active .a-shrinkb{transform-box:fill-box; transform-origin:left center; animation:a-shrinkb 1.1s ease-in-out both; animation-delay:var(--d,.9s);}
+@keyframes a-shrinkb{from{transform:scaleX(1.75);}}
+.card.active .a-shrinkn{transform-box:fill-box; transform-origin:left center; animation:a-shrinkn 1.1s ease-in-out both; animation-delay:var(--d,.9s);}
+@keyframes a-shrinkn{from{transform:scaleX(1.5);}}
+.card.active .a-slide60{animation:a-slide60 1.1s ease-in-out both; animation-delay:var(--d,.9s);}
+@keyframes a-slide60{from{transform:translateX(60px);}}
+.a-wideout{opacity:0;}
+.card.active .a-wideout{animation:a-wideout 1.1s ease-in-out both; animation-delay:var(--d,.9s);}
+@keyframes a-wideout{0%{opacity:1; transform:none;}60%{opacity:0;}100%{opacity:0; transform:translateX(-50px);}}
+.card.active .a-narrowin{animation:a-narrowin 1.1s ease-in-out both; animation-delay:var(--d,.9s);}
+@keyframes a-narrowin{0%{opacity:0; transform:translateX(50px);}55%{opacity:0;}100%{opacity:1; transform:none;}}
+
+/* 값이 다른 값으로 바뀌는 모습 (A가 사라지고 B가 나타난다) */
+.a-swapout{opacity:0;}
+.card.active .a-swapout{animation:a-swapout .5s ease-in-out both; animation-delay:var(--d,0s);}
+@keyframes a-swapout{0%{opacity:1;}100%{opacity:0;}}
+.card.active .a-swapin{animation:a-swapin .5s ease-in-out both; animation-delay:var(--d,0s);}
+@keyframes a-swapin{from{opacity:0;}}
+/* 셀 포인터가 움직인다 (--fx/--fy = 출발 위치와의 차이) */
+.card.active .a-move{animation:a-move .9s ease-in-out both; animation-delay:var(--d,0s);}
+@keyframes a-move{from{transform:translate(var(--fx,0px),var(--fy,0px));}}
+
+@media (prefers-reduced-motion: reduce){
+  .card.active .keyseq kbd,.card.active .keyseq .res,.card.active .draw,
+  .card.active [class*="a-"]{animation:none;}
+  .card.active .draw{stroke-dashoffset:0;}
+}
+
+/* 실제 Windows 엑셀 캡처 — 파일이 없으면 onerror로 자리째 사라진다 */
+.fig.shot{display:none;}  /* 사진이 실제로 뜬 뒤에만 보인다 — 없으면 학생 화면에 빈 자리가 생기지 않는다 */
+.shot .svg-wrap{overflow-x:auto;}
+.shot a{display:block;}
+.shot img{display:block; width:100%; height:auto; border-radius:8px; border:1px solid var(--line);}
+
+.quiz-item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 14px 8px;margin:0 0 14px;}
+.quiz-item .q{display:flex;gap:9px;align-items:flex-start;}
+.qt{flex:1 1 auto;min-width:0;}
+.qn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:var(--blue);color:#fff;font-size:13px;font-weight:800;margin-top:-1px;}
+#wrongList{margin:12px 0 0;}
+#wrongList .msg{font-size:14px;font-weight:700;color:var(--ink);margin:0 0 8px;}
+#wrongList .chips-w{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;}
+#wrongList button{font-family:inherit;font-size:14px;font-weight:800;border:1.5px solid var(--red);background:var(--red-l);color:var(--red);border-radius:999px;padding:7px 15px;cursor:pointer;}
+@media (min-width:700px){
+  h1{font-size:36px;} h2{font-size:26px;}
+  .card{padding:34px 24px;}
+}
+
+/* ── 마지막 장: 영상 + 음성 복습 ── */
+.video-review{margin:0 0 14px;background:#111827;border-radius:16px;overflow:hidden;box-shadow:0 12px 30px rgba(17,24,39,.18)}
+.review-video{display:block;width:100%;aspect-ratio:16/9;background:#111827}
+.video-copy{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 13px;color:#E5E7EB;font-size:12px;font-weight:750}
+.video-copy b{color:#FCD34D}.audio-review{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 10px 30px rgba(37,99,235,.08)}
+.player-controls{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center}.player-controls button{min-height:42px;border:1px solid #CBD5E1;border-radius:10px;background:#fff;color:var(--ink);padding:8px 11px;font:750 13px inherit;cursor:pointer}.player-controls .main-play{background:var(--blue);border-color:var(--blue);color:#fff}.speed-wrap{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:40px;border:1px solid #CBD5E1;border-radius:10px;font-size:13px;font-weight:750}.speed-wrap select{border:0;background:transparent;color:var(--blue-d);font:inherit;outline:none}.timeline{position:relative;margin-top:15px;padding-top:8px}.seek-bar{display:block;width:100%;margin:0;accent-color:var(--blue);cursor:pointer}.chapter-marks{position:absolute;left:7px;right:7px;top:13px;height:8px;pointer-events:none}.chapter-marks i{position:absolute;width:3px;height:11px;border-radius:3px;background:#F59E0B;transform:translateX(-1px)}.time-row{display:flex;justify-content:space-between;margin-top:3px;color:var(--mute);font-size:12px;font-variant-numeric:tabular-nums}.chapter-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:14px}.chapter-btn{display:flex;align-items:center;gap:8px;border:1px solid #CBD5E1;border-radius:9px;background:#fff;color:var(--ink);padding:9px 10px;text-align:left;font:750 12px/1.25 inherit;cursor:pointer}.chapter-btn time{flex:0 0 auto;color:var(--blue-d);font-family:'JetBrains Mono',monospace}.chapter-btn.active{border-color:#93C5FD;background:#EFF6FF;color:var(--blue-d)}.audio-note{margin:12px 0 0;color:var(--mute);font-size:12px;text-align:center}@media(max-width:560px){.chapter-grid{grid-template-columns:1fr}}
+
+.fig.shot{display:block;padding:12px;text-align:center}.shot img{display:block;max-width:100%;max-height:360px;width:auto;height:auto;margin:auto;object-fit:contain}.shot a{display:block}.shot a:focus-visible{outline:3px solid #2563eb;outline-offset:3px}.fig svg{max-width:100%;height:auto}.card.active .draw{stroke-dasharray:var(--len,240);stroke-dashoffset:var(--len,240);animation:drawline .9s ease-out forwards;animation-delay:var(--d,0s)}
+@media(prefers-reduced-motion:reduce){.card.active .draw{animation:none;stroke-dashoffset:0}.card.active [class*="a-"]{animation:none}.card.active .a-swapout{display:none}.card.active .a-swapin{opacity:1}}
+
+.summary-list{margin:0 0 16px;border-top:2px solid #315ea8;background:#fff}.summary-row{display:grid;grid-template-columns:minmax(100px,29%) 1fr;gap:12px;padding:12px 10px;border-bottom:1px solid #e2e8f0;line-height:1.5;font-size:15px}.summary-row strong{color:#164287}.summary-row span{min-width:0;color:#1f2937}.concept svg{display:block;width:100%;height:auto}.card.active .concept .step{animation:step-in .45s ease-out both;animation-delay:var(--d)}@keyframes step-in{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}@media(max-width:400px){.summary-row{grid-template-columns:95px 1fr;gap:8px;font-size:14px}}@media(prefers-reduced-motion:reduce){.card.active .concept .step{animation:none}}
+
+/* 학습 카드 주변 장식: 본문과 조작 영역을 가리지 않도록 배치 */
+.ambient-stickers{position:fixed;inset:48px 0 58px;z-index:0;pointer-events:none;overflow:hidden;}
+.ambient-stickers i,.card-inner::before,.card-inner::after{background-image:url('assets/review-stickers.png');background-repeat:no-repeat;background-size:200% 200%;pointer-events:none;}
+.ambient-stickers i{position:absolute;width:clamp(82px,10vw,135px);aspect-ratio:1;filter:drop-shadow(0 10px 12px rgba(78,82,110,.10));}
+.ambient-stickers .laptop{left:2%;top:8%;background-position:0 0;}
+.ambient-stickers .book{right:2%;top:12%;background-position:100% 0;}
+.ambient-stickers .list{left:3%;bottom:9%;background-position:0 100%;}
+.ambient-stickers .star{right:3%;bottom:8%;background-position:100% 100%;}
+.deck{position:relative;z-index:1;}
+@media(max-width:900px){
+  .ambient-stickers{display:none;}
+  .card-inner{position:relative;padding-top:72px;}
+  .card-inner::before,.card-inner::after{content:"";position:absolute;top:0;width:68px;height:68px;}
+  .card-inner::before{right:73px;background-position:0 0;}
+  .card-inner::after{right:0;background-position:100% 0;}
+  .card:nth-of-type(4n+2) .card-inner::before,.card:nth-of-type(4n+3) .card-inner::before{background-position:0 100%;}
+  .card:nth-of-type(4n+2) .card-inner::after,.card:nth-of-type(4n+3) .card-inner::after{background-position:100% 100%;}
+}
+
+/* 세로 스크롤 */
+html,body{height:auto;overflow:visible;}
+body{display:block;}
+.topbar{position:sticky;top:0;z-index:30;}
+.progress{position:fixed;top:0;left:0;right:0;z-index:40;height:3px;}
+.deck{display:block;overflow:visible;scroll-snap-type:none;scroll-behavior:auto;}
+.card{width:auto;overflow:visible;scroll-snap-align:none;scroll-snap-stop:normal;padding:36px 18px 40px 18px;}
+.card + .card{border-top:10px solid #E9EDF4;}
+.nav{display:none !important;}
+/* 학습 카드 주변 장식: 본문과 조작 영역을 가리지 않도록 배치 */
+.ambient-stickers{position:fixed;inset:48px 0 0;z-index:0;pointer-events:none;overflow:hidden;}
+.ambient-stickers i,.card-inner::before,.card-inner::after{background-image:url('assets/review-stickers.png');background-repeat:no-repeat;background-size:200% 200%;pointer-events:none;}
+.ambient-stickers i{position:absolute;width:clamp(82px,10vw,135px);aspect-ratio:1;filter:drop-shadow(0 10px 12px rgba(78,82,110,.10));}
+.ambient-stickers .laptop{left:2%;top:8%;background-position:0 0;}
+.ambient-stickers .book{right:2%;top:12%;background-position:100% 0;}
+.ambient-stickers .list{left:3%;bottom:9%;background-position:0 100%;}
+.ambient-stickers .star{right:3%;bottom:8%;background-position:100% 100%;}
+.deck{position:relative;z-index:1;}
+@media(max-width:900px){
+  .ambient-stickers{display:none;}
+  .card-inner{position:relative;padding-top:72px;}
+  .card-inner::before,.card-inner::after{content:"";position:absolute;top:0;width:68px;height:68px;}
+  .card-inner::before{right:73px;background-position:0 0;}
+  .card-inner::after{right:0;background-position:100% 0;}
+  .card:nth-of-type(4n+2) .card-inner::before,.card:nth-of-type(4n+3) .card-inner::before{background-position:0 100%;}
+  .card:nth-of-type(4n+2) .card-inner::after,.card:nth-of-type(4n+3) .card-inner::after{background-position:100% 100%;}
+}
+body{background:
+    radial-gradient(ellipse at 12% 58%, #d7f4e7 0%, transparent 60%),
+    radial-gradient(ellipse at 88% 12%, #e5d8f7 0%, transparent 62%),
+    linear-gradient(150deg, #f8faf9 0%, #edf7f5 70%, #f5f7fb 100%);
+  background-attachment:fixed;}
+.card + .card{border-top:1px solid rgba(37,99,235,.14);}
+</style>
+<style>code{overflow-wrap:anywhere;word-break:break-all;white-space:normal}.row .b{min-width:0;overflow-wrap:anywhere}.card-inner td,.card-inner th{overflow-wrap:anywhere}.fx{white-space:pre-wrap;overflow-wrap:anywhere;background:#eff6ff;color:#17365a;padding:14px;border-radius:10px;font:600 14px/1.55 monospace;margin:0 0 14px}</style><style>.wi1{opacity:0}@media (prefers-reduced-motion:no-preference){.wi1{animation:wi1 18s linear infinite}}@keyframes wi1{0%,7%{opacity:1}8%,100%{opacity:0}}.wi2{opacity:0}@media (prefers-reduced-motion:no-preference){.wi2{animation:wi2 18s linear infinite}}@keyframes wi2{0%,24%{opacity:0}25%,31%{opacity:1}32%,100%{opacity:0}}.wi3{opacity:0}@media (prefers-reduced-motion:no-preference){.wi3{animation:wi3 18s linear infinite}}@keyframes wi3{0%,48%{opacity:0}49%,55%{opacity:1}56%,100%{opacity:0}}.wi4{opacity:0}@media (prefers-reduced-motion:no-preference){.wi4{animation:wi4 18s linear infinite}}@keyframes wi4{0%,72%{opacity:0}73%,79%{opacity:1}80%,100%{opacity:0}}.wi5{opacity:0}@media (prefers-reduced-motion:no-preference){.wi5{animation:wi5 18s linear infinite}}@keyframes wi5{0%,8%{opacity:0}9%,15%{opacity:1}16%,100%{opacity:0}}.wi6{opacity:0}@media (prefers-reduced-motion:no-preference){.wi6{animation:wi6 18s linear infinite}}@keyframes wi6{0%,32%{opacity:0}33%,39%{opacity:1}40%,100%{opacity:0}}.wi7{opacity:0}@media (prefers-reduced-motion:no-preference){.wi7{animation:wi7 18s linear infinite}}@keyframes wi7{0%,56%{opacity:0}57%,63%{opacity:1}64%,100%{opacity:0}}.wi8{opacity:0}@media (prefers-reduced-motion:no-preference){.wi8{animation:wi8 18s linear infinite}}@keyframes wi8{0%,80%{opacity:0}81%,87%{opacity:1}88%,100%{opacity:0}}.wi9{opacity:0}@media (prefers-reduced-motion:no-preference){.wi9{animation:wi9 18s linear infinite}}@keyframes wi9{0%,16%{opacity:0}17%,23%{opacity:1}24%,100%{opacity:0}}.wi10{opacity:0}@media (prefers-reduced-motion:no-preference){.wi10{animation:wi10 18s linear infinite}}@keyframes wi10{0%,40%{opacity:0}41%,47%{opacity:1}48%,100%{opacity:0}}.wi11{opacity:0}@media (prefers-reduced-motion:no-preference){.wi11{animation:wi11 18s linear infinite}}@keyframes wi11{0%,64%{opacity:0}65%,71%{opacity:1}72%,100%{opacity:0}}.wi12{opacity:0}@media (prefers-reduced-motion:no-preference){.wi12{animation:wi12 18s linear infinite}}@keyframes wi12{0%,88%{opacity:0}89%,99%{opacity:1}100%,100%{opacity:0}}.wi13{opacity:0}@media (prefers-reduced-motion:no-preference){.wi13{animation:wi13 18s linear infinite}}@keyframes wi13{0%,4%{opacity:0}5%,36%{opacity:1}37%,100%{opacity:0}}@media (prefers-reduced-motion:no-preference){.wi14{animation:wi14 18s linear infinite}}@keyframes wi14{0%,36%{opacity:0}37%,100%{opacity:1}}@media (prefers-reduced-motion:no-preference){.wi15{animation:wi15 18s linear infinite}}@keyframes wi15{0%,44%{opacity:0}45%,100%{opacity:1}}@media (prefers-reduced-motion:no-preference){.wi16{animation:wi16 18s linear infinite}}@keyframes wi16{0%,4%{opacity:0}5%,100%{opacity:1}}@media (prefers-reduced-motion:no-preference){.wi17{animation:wi17 18s linear infinite}}@keyframes wi17{0%,18%{opacity:0}19%,100%{opacity:1}}@media (prefers-reduced-motion:no-preference){.wi18{animation:wi18 18s linear infinite}}@keyframes wi18{0%,49%{opacity:0}50%,100%{opacity:1}}@media (prefers-reduced-motion:no-preference){.wi19{animation:wi19 18s linear infinite}}@keyframes wi19{0%,32%{opacity:0}33%,100%{opacity:1}}@media (prefers-reduced-motion:no-preference){.wi20{animation:wi20 18s linear infinite}}@keyframes wi20{0%,46%{opacity:0}47%,100%{opacity:1}}@media (prefers-reduced-motion:no-preference){.wi21{animation:wi21 18s linear infinite}}@keyframes wi21{0%,54%{opacity:0}55%,100%{opacity:1}}@media (prefers-reduced-motion:no-preference){.wi22{animation:wi22 18s linear infinite}}@keyframes wi22{0%,60%{opacity:0}61%,100%{opacity:1}}@media (prefers-reduced-motion:no-preference){.wi23{animation:wi23 18s linear infinite}}@keyframes wi23{0%,74%{opacity:0}75%,100%{opacity:1}}@keyframes toR{0%{transform:translateX(0);opacity:1}92%{transform:translateX(190px);opacity:1}93%,100%{transform:translateX(190px);opacity:0}}@keyframes toL{0%{transform:translateX(0);opacity:1}92%{transform:translateX(-190px);opacity:1}93%,100%{transform:translateX(-190px);opacity:0}}@keyframes hR{0%{transform:translateX(0);opacity:1}45%{transform:translateX(190px);opacity:1}46%,100%{transform:translateX(190px);opacity:0}}@keyframes hL{0%,49%{transform:translateX(0);opacity:0}50%{transform:translateX(0);opacity:1}95%{transform:translateX(-190px);opacity:1}96%,100%{transform:translateX(-190px);opacity:0}}@media (prefers-reduced-motion:no-preference){.t-r{animation:toR 3s linear infinite}.t-l{animation:toL 3s linear infinite}.t-hr{animation:hR 6s linear infinite}.t-hl{animation:hL 6s linear infinite}}@keyframes mail{0%,6%{transform:translate(0,0)}34%,56%{transform:translate(118px,0)}86%,100%{transform:translate(236px,0)}}@media (prefers-reduced-motion:no-preference){.mv-mail{animation:mail 18s linear infinite}}.mv-mail{transform:translate(236px,0)}.wi24{opacity:0}@media (prefers-reduced-motion:no-preference){.wi24{animation:wi24 18s linear infinite}}@keyframes wi24{0%,6%{opacity:0}7%,40%{opacity:1}41%,100%{opacity:0}}@media (prefers-reduced-motion:no-preference){.wi25{animation:wi25 18s linear infinite}}@keyframes wi25{0%,56%{opacity:0}57%,100%{opacity:1}}.wi26{opacity:0}@media (prefers-reduced-motion:no-preference){.wi26{animation:wi26 18s linear infinite}}@keyframes wi26{0%,34%{opacity:1}35%,100%{opacity:0}}.wi27{opacity:0}@media (prefers-reduced-motion:no-preference){.wi27{animation:wi27 18s linear infinite}}@keyframes wi27{0%,34%{opacity:0}35%,56%{opacity:1}57%,100%{opacity:0}}@media (prefers-reduced-motion:no-preference){.wi28{animation:wi28 18s linear infinite}}@keyframes wi28{0%,56%{opacity:0}57%,100%{opacity:1}}.wi29{opacity:0}@media (prefers-reduced-motion:no-preference){.wi29{animation:wi29 18s linear infinite}}@keyframes wi29{0%,20%{opacity:1}21%,100%{opacity:0}}.wi30{opacity:0}@media (prefers-reduced-motion:no-preference){.wi30{animation:wi30 18s linear infinite}}@keyframes wi30{0%,20%{opacity:0}21%,40%{opacity:1}41%,100%{opacity:0}}.wi31{opacity:0}@media (prefers-reduced-motion:no-preference){.wi31{animation:wi31 18s linear infinite}}@keyframes wi31{0%,40%{opacity:0}41%,60%{opacity:1}61%,100%{opacity:0}}.wi32{opacity:0}@media (prefers-reduced-motion:no-preference){.wi32{animation:wi32 18s linear infinite}}@keyframes wi32{0%,60%{opacity:0}61%,80%{opacity:1}81%,100%{opacity:0}}@media (prefers-reduced-motion:no-preference){.wi33{animation:wi33 18s linear infinite}}@keyframes wi33{0%,80%{opacity:0}81%,100%{opacity:1}}</style><style>.audio-review{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 10px 30px rgba(37,99,235,.08)}
+.player-controls{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center}.player-controls button{min-height:42px;border:1px solid #CBD5E1;border-radius:10px;background:#fff;color:var(--ink);padding:8px 11px;font:750 13px inherit;cursor:pointer}.player-controls .main-play{background:var(--blue);border-color:var(--blue);color:#fff}.speed-wrap{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:40px;border:1px solid #CBD5E1;border-radius:10px;font-size:13px;font-weight:750}.speed-wrap select{border:0;background:transparent;color:var(--blue-d);font:inherit;outline:none}.timeline{position:relative;margin-top:15px;padding-top:8px}.seek-bar{display:block;width:100%;margin:0;accent-color:var(--blue);cursor:pointer}.chapter-marks{position:absolute;left:7px;right:7px;top:13px;height:8px;pointer-events:none}.chapter-marks i{position:absolute;width:3px;height:11px;border-radius:3px;background:#F59E0B;transform:translateX(-1px)}.time-row{display:flex;justify-content:space-between;margin-top:3px;color:var(--mute);font-size:12px;font-variant-numeric:tabular-nums}.chapter-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:14px}.chapter-btn{display:flex;align-items:center;gap:8px;border:1px solid #CBD5E1;border-radius:9px;background:#fff;color:var(--ink);padding:9px 10px;text-align:left;font:750 12px/1.25 inherit;cursor:pointer}.chapter-btn time{flex:0 0 auto;color:var(--blue-d);font-family:'JetBrains Mono',monospace}.chapter-btn.active{border-color:#93C5FD;background:#EFF6FF;color:var(--blue-d)}.audio-note{margin:12px 0 0;color:var(--mute);font-size:12px;text-align:center}@media(max-width:560px){.chapter-grid{grid-template-columns:1fr}}
+
+.fig.shot{display:block;padding:12px;text-align:center}.shot img{display:block;max-width:100%;max-height:360px;width:auto;height:auto;margin:auto;object-fit:contain}.shot a{display:block}.shot a:focus-visible{outline:3px solid #2563eb;outline-offset:3px}.fig svg{max-width:100%;height:auto}.card.active .draw{stroke-dasharray:var(--len,240);stroke-dashoffset:var(--len,240);animation:drawline .9s ease-out forwards;animation-delay:var(--d,0s)}
+@media(prefers-reduced-motion:reduce){.card.active .draw{animation:none;stroke-dashoffset:0}.card.active [class*="a-"]{animation:none}.card.active .a-swapout{display:none}.card.active .a-swapin{opacity:1}}
+
+.summary-list{margin:0 0 16px;border-top:2px solid #315ea8;background:#fff}.summary-row{display:grid;grid-template-columns:minmax(100px,29%) 1fr;gap:12px;padding:12px 10px;border-bottom:1px solid #e2e8f0;line-height:1.5;font-size:15px}.summary-row strong{color:#164287}.summary-row span{min-width:0;color:#1f2937}.concept svg{display:block;width:100%;height:auto}.card.active .concept .step{animation:step-in .45s ease-out both;animation-delay:var(--d)}@keyframes step-in{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}@media(max-width:400px){.summary-row{grid-template-columns:95px 1fr;gap:8px;font-size:14px}}@media(prefers-reduced-motion:reduce){.card.active .concept .step{animation:none}}
+
+/* 학습 카드 주변 장식: 본문과 조작 영역을 가리지 않도록 배치 */
+.ambient-stickers{position:fixed;inset:48px 0 58px;z-index:0;pointer-events:none;overflow:hidden;}
+.ambient-stickers i,.card-inner::before,.card-inner::after{background-image:url('assets/review-stickers.png');background-repeat:no-repeat;background-size:200% 200%;pointer-events:none;}
+.ambient-stickers i{position:absolute;width:clamp(82px,10vw,135px);aspect-ratio:1;filter:drop-shadow(0 10px 12px rgba(78,82,110,.10));}
+.ambient-stickers .laptop{left:2%;top:8%;background-position:0 0;}
+.ambient-stickers .book{right:2%;top:12%;background-position:100% 0;}
+.ambient-stickers .list{left:3%;bottom:9%;background-position:0 100%;}
+.ambient-stickers .star{right:3%;bottom:8%;background-position:100% 100%;}
+.deck{position:relative;z-index:1;}
+@media(max-width:900px){
+  .ambient-stickers{display:none;}
+  .card-inner{position:relative;padding-top:72px;}
+  .card-inner::before,.card-inner::after{content:"";position:absolute;top:0;width:68px;height:68px;}
+  .card-inner::before{right:73px;background-position:0 0;}
+  .card-inner::after{right:0;background-position:100% 0;}
+  .card:nth-of-type(4n+2) .card-inner::before,.card:nth-of-type(4n+3) .card-inner::before{background-position:0 100%;}
+  .card:nth-of-type(4n+2) .card-inner::after,.card:nth-of-type(4n+3) .card-inner::after{background-position:100% 100%;}
+}
+
+/* 세로 스크롤 */
+html,body{height:auto;overflow:visible;}
+body{display:block;}
+.topbar{position:sticky;top:0;z-index:30;}
+.progress{position:fixed;top:0;left:0;right:0;z-index:40;height:3px;}
+.deck{display:block;overflow:visible;scroll-snap-type:none;scroll-behavior:auto;}
+.card{width:auto;overflow:visible;scroll-snap-align:none;scroll-snap-stop:normal;padding:36px 18px 40px 18px;}
+.card + .card{border-top:10px solid #E9EDF4;}
+.nav{display:none !important;}
+/* 학습 카드 주변 장식: 본문과 조작 영역을 가리지 않도록 배치 */
+.ambient-stickers{position:fixed;inset:48px 0 0;z-index:0;pointer-events:none;overflow:hidden;}
+.ambient-stickers i,.card-inner::before,.card-inner::after{background-image:url('assets/review-stickers.png');background-repeat:no-repeat;background-size:200% 200%;pointer-events:none;}
+.ambient-stickers i{position:absolute;width:clamp(82px,10vw,135px);aspect-ratio:1;filter:drop-shadow(0 10px 12px rgba(78,82,110,.10));}
+.ambient-stickers .laptop{left:2%;top:8%;background-position:0 0;}
+.ambient-stickers .book{right:2%;top:12%;background-position:100% 0;}
+.ambient-stickers .list{left:3%;bottom:9%;background-position:0 100%;}
+.ambient-stickers .star{right:3%;bottom:8%;background-position:100% 100%;}
+.deck{position:relative;z-index:1;}
+@media(max-width:900px){
+  .ambient-stickers{display:none;}
+  .card-inner{position:relative;padding-top:72px;}
+  .card-inner::before,.card-inner::after{content:"";position:absolute;top:0;width:68px;height:68px;}
+  .card-inner::before{right:73px;background-position:0 0;}
+  .card-inner::after{right:0;background-position:100% 0;}
+  .card:nth-of-type(4n+2) .card-inner::before,.card:nth-of-type(4n+3) .card-inner::before{background-position:0 100%;}
+  .card:nth-of-type(4n+2) .card-inner::after,.card:nth-of-type(4n+3) .card-inner::after{background-position:100% 100%;}
+}
+body{background:
+    radial-gradient(ellipse at 12% 58%, #d7f4e7 0%, transparent 60%),
+    radial-gradient(ellipse at 88% 12%, #e5d8f7 0%, transparent 62%),
+    linear-gradient(150deg, #f8faf9 0%, #edf7f5 70%, #f5f7fb 100%);
+  background-attachment:fixed;}
+.card + .card{border-top:1px solid rgba(37,99,235,.14);}
+@media(max-width:400px){.audio-review{padding:10px}.player-controls button{padding:6px 4px;font-size:12px}}</style></head>
+<body>
+
+<div class="topbar">
+  <span class="t">컴활2급 엑셀 · 14차시</span>
+  <span class="d">2026.12.30 (수)</span>
+</div>
+<div class="progress"><i id="bar"></i></div>
+
+<div class="ambient-stickers" aria-hidden="true"><i class="laptop"></i><i class="book"></i><i class="list"></i><i class="star"></i></div>
+
+<div class="deck" id="deck">
+
+<section class="card"><div class="card-inner">
+  <span class="kicker">14차시 복습자료</span>
+  <h1>운영체제 · 언어,<br>통신과 인터넷,<br>차트 완성</h1>
+  <p class="lead">필기는 5장 소프트웨어를 끝내고 6장 인터넷까지, 실기는 차트 문제 풀이로 교재를 마쳤습니다.</p>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>5장 소프트웨어</b> — 운영체제 · 운영 방식 · 프로그래밍 언어</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>6장 통신</b> — 전송 방식 · 통신망 · <b>네트워크 장비</b></span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>6장 인터넷</b> — <b>IPv6</b> · URL · OSI 7계층 · 전자우편</span></div>
+    <div class="row"><span class="n">4</span><span class="b"><b>실기 차트</b> — 데이터 넣고 빼기 · 축 · <b>겹치기와 간격</b> · 원형</span></div>
+  </div>
+  <p class="mute">위에서 아래로 내려가며 보세요. 맨 아래에 미니 퀴즈 10문제가 있습니다.</p>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">지난 시간 다시 짚기</span>
+  <h2>13차시 퀴즈에서 많이 틀린 4문제</h2>
+  <table class="wrapfirst">
+    <tr><th>문제</th><th>답</th></tr>
+    <tr><td>피벗에서 <b>오른쪽 끝 열</b>(각 행의 합)만 없애기</td><td><b>행 총합계</b>를 끔 (맨 아래 줄은 열 총합계)</td></tr>
+    <tr><td><b>가상 메모리</b>의 틀린 설명</td><td>«수행 속도가 빨라진다». 보조 기억 장치의 일부를 <b>주기억 장치처럼</b> 써서 큰 프로그램을 실행하는 기능</td></tr>
+    <tr><td>기능 · 기간을 제한해 <b>써 본 뒤 구입</b></td><td><b>셰어웨어</b> (프리웨어는 무료로 계속 사용)</td></tr>
+    <tr><td>차트에서 <b>가로 축 항목</b> 하나 빼기</td><td><b>행/열 전환</b> › Delete › 행/열 전환</td></tr>
+  </table>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker pilgi">필기 ① 4장 마무리</span>
+  <h2>하드웨어에서 더 기억할 것</h2>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>접근 속도</b> — 레지스터 › 캐시(SRAM) › 주기억(DRAM) › SSD › HDD</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>메모리 업그레이드</b> — 보통 RAM부터 늘림</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>값이 작을수록 좋은 것</b> — RAM의 접근 속도(ns)</span></div>
+    <div class="row"><span class="n">4</span><span class="b"><b>스크롤러</b> — 마우스의 휠처럼 화면을 움직이는 <b>입력</b> 장치</span></div>
+    <div class="row"><span class="n">5</span><span class="b"><b>파티션</b> — 물리적인 디스크 하나를 논리적으로 나눔. 나눈 뒤 포맷</span></div>
+    <div class="row"><span class="n">6</span><span class="b"><b>부팅 경고음</b> — 길게 1번 + 짧게 3번은 그래픽 카드 이상 (기출 기준, 제조사마다 다름)</span></div>
+  </div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker pilgi">필기 ② 운영체제</span>
+  <h2>목적과 주요 기능</h2>
+  <p class="lead">사용자와 컴퓨터 사이의 <b>중개자</b>. 대표적인 시스템 소프트웨어</p>
+  <table class="wrapfirst">
+    <tr><th>목적</th><th>좋은 방향</th></tr>
+    <tr><td><b>응답 시간</b></td><td><b>단축</b></td></tr>
+    <tr><td>처리 능력</td><td>증대</td></tr>
+    <tr><td>신뢰도</td><td>향상</td></tr>
+    <tr><td>사용 가능도</td><td>증대</td></tr>
+  </table>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>주요 기능</b> — 자원 관리 · 스케줄링 · 사용자 인터페이스 · 데이터 관리 · 자원 공유</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>종류</b> — Windows · UNIX · Linux · macOS · MS-DOS · Android · iOS</span></div>
+  </div>
+  <div class="callout note"><b>시험</b>교재의 주요 기능 목록에는 <b>보안</b>이 없습니다. 보기에 섞여 나옵니다.</div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker pilgi">필기 ③ 운영체제</span>
+  <h2>제어 프로그램과 처리 프로그램</h2>
+  <table class="wrapfirst">
+    <tr><th>구분</th><th>구성</th><th>외우기</th></tr>
+    <tr><td><b>제어</b></td><td>감시 · 작업 제어 · 데이터 관리</td><td><b>감작데</b></td></tr>
+    <tr><td><b>처리</b></td><td>언어 번역 · 서비스 · 문제</td><td><b>언서문</b></td></tr>
+  </table>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>순서</b> — ㅈ(제어) 다음 ㅊ(처리)</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>유틸리티</b> — 메모장 · 그림판 · 계산기처럼 편리하게 쓰는 프로그램</span></div>
+  </div>
+  <div class="callout note"><b>함정</b>«유틸리티는 컴퓨터 동작에 필수적이다» → 틀림. 없어도 컴퓨터는 동작합니다.</div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker pilgi">필기 ④ 운영 방식</span>
+  <h2>언제 · 어디서 처리하나</h2>
+  <table class="wrapfirst">
+    <tr><th>방식</th><th>핵심</th><th>예</th></tr>
+    <tr><td><b>일괄 처리</b></td><td>모아서 한꺼번에</td><td>급여 · 공공요금</td></tr>
+    <tr><td><b>실시간 처리</b></td><td>바로바로</td><td>은행 · 항공 · 열차 예약</td></tr>
+    <tr><td><b>시분할</b></td><td>시간을 쪼개 여러 사용자가 한 컴퓨터를 사용</td><td>혼자 쓰는 것처럼 느낌</td></tr>
+    <tr><td><b>분산 처리</b></td><td>떨어진 컴퓨터를 연결해 나눠 처리</td><td>대량의 데이터</td></tr>
+  </table>
+  <div class="callout note"><b>함정</b>일괄 처리는 <b>온라인 · 오프라인 모두</b> 가능합니다. 가장 먼저 나온 방식입니다.</div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker pilgi">필기 ⑤ 운영 방식</span>
+  <h2>CPU 개수 · 컴퓨터 대수로 구분</h2>
+  <table class="wrapfirst">
+    <tr><th>이름</th><th>구분</th></tr>
+    <tr><td><b>다중 프로그래밍</b></td><td>CPU <b>1개</b> · 프로그램 여러 개</td></tr>
+    <tr><td><b>다중 처리</b></td><td>CPU <b>여러 개</b></td></tr>
+    <tr><td><b>듀얼 시스템</b></td><td>컴퓨터 두 대가 같은 업무를 <b>동시에</b></td></tr>
+    <tr><td><b>듀플렉스 시스템</b></td><td>한 대만 가동, <b>고장 나면</b> 다른 한 대가 가동</td></tr>
+  </table>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">움직이는 그림</span>
+  <h2>CPU 하나로 번갈아, 여러 개로 동시에</h2>
+  <figure class="fig"><svg viewBox="0 0 340 318" role="img" aria-label="CPU 한 개가 세 프로그램을 번갈아 처리하는 모습과 CPU 세 개가 동시에 처리하는 모습" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;display:block;margin:0 auto"><text class="" x="4" y="16" text-anchor="start" font-size="13" font-weight="700" fill="#0F172A">다중 프로그래밍 — CPU 1개</text><rect class="" x="125" y="28" width="90" height="40" rx="6" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1"/><text class="" x="170" y="53" text-anchor="middle" font-size="14" font-weight="700" fill="#17365a">CPU</text><rect class="" x="18" y="100" width="84" height="34" rx="6" fill="#fff" stroke="#94A3B8" stroke-width="1"/><text class="" x="60" y="122" text-anchor="middle" font-size="14" font-weight="700" fill="#2563EB">엑셀</text><g class="wi1"><rect x="18" y="100" width="84" height="34" rx="6" fill="#2563EB"/><text x="60" y="122" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">엑셀</text><line x1="60" y1="100" x2="170" y2="68" stroke="#2563EB" stroke-width="3"/></g><g class="wi2"><rect x="18" y="100" width="84" height="34" rx="6" fill="#2563EB"/><text x="60" y="122" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">엑셀</text><line x1="60" y1="100" x2="170" y2="68" stroke="#2563EB" stroke-width="3"/></g><g class="wi3"><rect x="18" y="100" width="84" height="34" rx="6" fill="#2563EB"/><text x="60" y="122" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">엑셀</text><line x1="60" y1="100" x2="170" y2="68" stroke="#2563EB" stroke-width="3"/></g><g class="wi4"><rect x="18" y="100" width="84" height="34" rx="6" fill="#2563EB"/><text x="60" y="122" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">엑셀</text><line x1="60" y1="100" x2="170" y2="68" stroke="#2563EB" stroke-width="3"/></g><rect class="" x="128" y="100" width="84" height="34" rx="6" fill="#fff" stroke="#94A3B8" stroke-width="1"/><text class="" x="170" y="122" text-anchor="middle" font-size="14" font-weight="700" fill="#0D9488">크롬</text><g class="wi5"><rect x="128" y="100" width="84" height="34" rx="6" fill="#0D9488"/><text x="170" y="122" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">크롬</text><line x1="170" y1="100" x2="170" y2="68" stroke="#0D9488" stroke-width="3"/></g><g class="wi6"><rect x="128" y="100" width="84" height="34" rx="6" fill="#0D9488"/><text x="170" y="122" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">크롬</text><line x1="170" y1="100" x2="170" y2="68" stroke="#0D9488" stroke-width="3"/></g><g class="wi7"><rect x="128" y="100" width="84" height="34" rx="6" fill="#0D9488"/><text x="170" y="122" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">크롬</text><line x1="170" y1="100" x2="170" y2="68" stroke="#0D9488" stroke-width="3"/></g><g class="wi8"><rect x="128" y="100" width="84" height="34" rx="6" fill="#0D9488"/><text x="170" y="122" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">크롬</text><line x1="170" y1="100" x2="170" y2="68" stroke="#0D9488" stroke-width="3"/></g><rect class="" x="238" y="100" width="84" height="34" rx="6" fill="#fff" stroke="#94A3B8" stroke-width="1"/><text class="" x="280" y="122" text-anchor="middle" font-size="14" font-weight="700" fill="#7C3AED">음악</text><g class="wi9"><rect x="238" y="100" width="84" height="34" rx="6" fill="#7C3AED"/><text x="280" y="122" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">음악</text><line x1="280" y1="100" x2="170" y2="68" stroke="#7C3AED" stroke-width="3"/></g><g class="wi10"><rect x="238" y="100" width="84" height="34" rx="6" fill="#7C3AED"/><text x="280" y="122" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">음악</text><line x1="280" y1="100" x2="170" y2="68" stroke="#7C3AED" stroke-width="3"/></g><g class="wi11"><rect x="238" y="100" width="84" height="34" rx="6" fill="#7C3AED"/><text x="280" y="122" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">음악</text><line x1="280" y1="100" x2="170" y2="68" stroke="#7C3AED" stroke-width="3"/></g><g class="wi12"><rect x="238" y="100" width="84" height="34" rx="6" fill="#7C3AED"/><text x="280" y="122" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">음악</text><line x1="280" y1="100" x2="170" y2="68" stroke="#7C3AED" stroke-width="3"/></g><text class="" x="170" y="154" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">한 프로그램이 기다리는 동안 다른 프로그램을 처리</text><text class="" x="4" y="186" text-anchor="start" font-size="13" font-weight="700" fill="#0F172A">다중 처리 — CPU 여러 개</text><rect class="" x="18" y="198" width="84" height="34" rx="6" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1"/><text class="" x="60" y="220" text-anchor="middle" font-size="13" font-weight="700" fill="#17365a">CPU 1</text><line class="" x1="60" y1="232" x2="60" y2="256" stroke="#2563EB" stroke-width="3" /><rect class="" x="18" y="256" width="84" height="34" rx="6" fill="#2563EB" stroke="#2563EB" stroke-width="1"/><text class="" x="60" y="278" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">엑셀</text><rect class="" x="128" y="198" width="84" height="34" rx="6" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1"/><text class="" x="170" y="220" text-anchor="middle" font-size="13" font-weight="700" fill="#17365a">CPU 2</text><line class="" x1="170" y1="232" x2="170" y2="256" stroke="#0D9488" stroke-width="3" /><rect class="" x="128" y="256" width="84" height="34" rx="6" fill="#0D9488" stroke="#0D9488" stroke-width="1"/><text class="" x="170" y="278" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">크롬</text><rect class="" x="238" y="198" width="84" height="34" rx="6" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1"/><text class="" x="280" y="220" text-anchor="middle" font-size="13" font-weight="700" fill="#17365a">CPU 3</text><line class="" x1="280" y1="232" x2="280" y2="256" stroke="#7C3AED" stroke-width="3" /><rect class="" x="238" y="256" width="84" height="34" rx="6" fill="#7C3AED" stroke="#7C3AED" stroke-width="1"/><text class="" x="280" y="278" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">음악</text><text class="" x="170" y="310" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">각 CPU가 동시에 처리</text></svg><figcaption>프로그램 이름은 예시입니다. <b>CPU 개수</b>로 구분합니다.</figcaption></figure>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker pilgi">필기 ⑥ 운영 방식</span>
+  <h2>임베디드 시스템</h2>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>뜻</b> — 전자 제품 안에 내장되어 특정 기능을 수행</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>예</b> — 전기밥솥 · 냉장고 · 세탁기 · 에어컨</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>운영체제</b> — 작게 만든 것을 사용. 교재의 예는 <b>Windows CE</b></span></div>
+    <div class="row"><span class="n">4</span><span class="b"><b>외우기</b> — C를 콤팩트로</span></div>
+  </div>
+  <div class="callout note"><b>시험</b>«임베디드 시스템에 쓰는 운영체제»를 고르는 문제가 나왔습니다.</div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker pilgi">필기 ⑦ 프로그래밍 언어</span>
+  <h2>저급 언어와 고급 언어</h2>
+  <table class="wrapfirst">
+    <tr><th>구분</th><th>내용</th></tr>
+    <tr><td><b>기계어</b></td><td>0과 1. 컴퓨터가 직접 이해</td></tr>
+    <tr><td><b>어셈블리어</b></td><td>기계어와 1:1로 대응하는 기호. <b>어셈블러</b>가 번역</td></tr>
+    <tr><td><b>고급 언어</b></td><td>사람의 말에 가까움. 번역이 필요</td></tr>
+    <tr><td>절차 중심</td><td>C · COBOL · FORTRAN · PASCAL · ALGOL</td></tr>
+    <tr><td>문제 중심</td><td>LISP · GPSS · SPSS · SAS</td></tr>
+    <tr><td>객체 지향</td><td>C++ · JAVA</td></tr>
+  </table>
+  <div class="callout note"><b>시험</b>«프로그래밍 언어가 아닌 것» → <b>UNIX</b> · Linux. 운영체제입니다.</div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker pilgi">필기 ⑧ 프로그래밍 언어</span>
+  <h2>객체 지향의 특징</h2>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>추상화</b> — 공통된 특징만 뽑음</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>캡슐화</b> — 데이터와 기능을 하나로 묶음</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>상속성</b> — 위 클래스의 성질을 물려받음</span></div>
+    <div class="row"><span class="n">4</span><span class="b"><b>다형성</b> — 같은 명령에 객체마다 다르게 동작</span></div>
+  </div>
+  <div class="callout note"><b>시험</b>네 단어가 보이면 <b>객체 지향 프로그래밍</b>입니다.</div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker pilgi">필기 ⑨ 언어 번역</span>
+  <h2>컴파일러와 인터프리터</h2>
+  <table class="wrapfirst">
+    <tr><th>항목</th><th>컴파일러</th><th>인터프리터</th></tr>
+    <tr><td>번역 단위</td><td>프로그램 <b>전체</b></td><td><b>한 줄씩</b></td></tr>
+    <tr><td>목적 프로그램</td><td><b>만듦</b></td><td>만들지 않음</td></tr>
+    <tr><td>번역 속도</td><td>느림</td><td>빠름</td></tr>
+    <tr><td>실행 속도</td><td><b>빠름</b></td><td>느림</td></tr>
+  </table>
+  <div class="callout note"><b>외우기</b>컴파일러 = 통번역 / 인터프리터 = 동시통역</div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">움직이는 그림</span>
+  <h2>번역하고 실행하는 순서</h2>
+  <figure class="fig"><svg viewBox="0 0 340 284" role="img" aria-label="컴파일러는 전체를 번역해 목적 프로그램을 만든 뒤 실행하고 인터프리터는 한 줄씩 번역하고 실행한다" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;display:block;margin:0 auto"><text class="" x="4" y="16" text-anchor="start" font-size="14" font-weight="700" fill="#1D4ED8">컴파일러</text><text class="" x="4" y="154" text-anchor="start" font-size="14" font-weight="700" fill="#0F766E">인터프리터</text><rect class="" x="4" y="26" width="78" height="27" rx="6" fill="#fff" stroke="#94A3B8" stroke-width="1"/><text class="" x="43" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="#17365a">1번째 줄</text><rect class="" x="4" y="58" width="78" height="27" rx="6" fill="#fff" stroke="#94A3B8" stroke-width="1"/><text class="" x="43" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="#17365a">2번째 줄</text><rect class="" x="4" y="90" width="78" height="27" rx="6" fill="#fff" stroke="#94A3B8" stroke-width="1"/><text class="" x="43" y="108" text-anchor="middle" font-size="12" font-weight="700" fill="#17365a">3번째 줄</text><rect class="" x="4" y="164" width="78" height="27" rx="6" fill="#fff" stroke="#94A3B8" stroke-width="1"/><text class="" x="43" y="182" text-anchor="middle" font-size="12" font-weight="700" fill="#17365a">1번째 줄</text><rect class="" x="4" y="196" width="78" height="27" rx="6" fill="#fff" stroke="#94A3B8" stroke-width="1"/><text class="" x="43" y="214" text-anchor="middle" font-size="12" font-weight="700" fill="#17365a">2번째 줄</text><rect class="" x="4" y="228" width="78" height="27" rx="6" fill="#fff" stroke="#94A3B8" stroke-width="1"/><text class="" x="43" y="246" text-anchor="middle" font-size="12" font-weight="700" fill="#17365a">3번째 줄</text><g class="wi13"><rect class="" x="4" y="26" width="78" height="91" rx="6" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/><text class="" x="43" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="#1D4ED8">전체 번역 중</text></g><line class="" x1="86" y1="71" x2="108" y2="71" stroke="#94A3B8" stroke-width="2" /><line class="" x1="212" y1="71" x2="234" y2="71" stroke="#94A3B8" stroke-width="2" /><rect class="" x="112" y="26" width="98" height="91" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/><g class="wi14"><rect class="" x="112" y="26" width="98" height="91" rx="6" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/><text class="" x="161" y="67" text-anchor="middle" font-size="13" font-weight="700" fill="#1D4ED8">목적</text><text class="" x="161" y="85" text-anchor="middle" font-size="13" font-weight="700" fill="#1D4ED8">프로그램</text></g><rect class="" x="238" y="26" width="98" height="27" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/><g class="wi15"><rect class="" x="238" y="26" width="98" height="27" rx="6" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="1"/><text class="" x="287" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">실행</text></g><line class="" x1="86" y1="178" x2="108" y2="178" stroke="#94A3B8" stroke-width="2" /><line class="" x1="212" y1="178" x2="234" y2="178" stroke="#94A3B8" stroke-width="2" /><rect class="" x="112" y="164" width="98" height="27" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/><rect class="" x="238" y="164" width="98" height="27" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/><g class="wi16"><rect class="" x="112" y="164" width="98" height="27" rx="6" fill="#CCFBF1" stroke="#0F766E" stroke-width="1"/><text class="" x="161" y="182" text-anchor="middle" font-size="13" font-weight="700" fill="#0F766E">번역</text></g><g class="wi17"><rect class="" x="238" y="164" width="98" height="27" rx="6" fill="#0F766E" stroke="#0F766E" stroke-width="1"/><text class="" x="287" y="182" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">실행</text></g><rect class="" x="238" y="58" width="98" height="27" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/><g class="wi18"><rect class="" x="238" y="58" width="98" height="27" rx="6" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="1"/><text class="" x="287" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">실행</text></g><line class="" x1="86" y1="210" x2="108" y2="210" stroke="#94A3B8" stroke-width="2" /><line class="" x1="212" y1="210" x2="234" y2="210" stroke="#94A3B8" stroke-width="2" /><rect class="" x="112" y="196" width="98" height="27" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/><rect class="" x="238" y="196" width="98" height="27" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/><g class="wi19"><rect class="" x="112" y="196" width="98" height="27" rx="6" fill="#CCFBF1" stroke="#0F766E" stroke-width="1"/><text class="" x="161" y="214" text-anchor="middle" font-size="13" font-weight="700" fill="#0F766E">번역</text></g><g class="wi20"><rect class="" x="238" y="196" width="98" height="27" rx="6" fill="#0F766E" stroke="#0F766E" stroke-width="1"/><text class="" x="287" y="214" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">실행</text></g><rect class="" x="238" y="90" width="98" height="27" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/><g class="wi21"><rect class="" x="238" y="90" width="98" height="27" rx="6" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="1"/><text class="" x="287" y="108" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">실행</text></g><line class="" x1="86" y1="242" x2="108" y2="242" stroke="#94A3B8" stroke-width="2" /><line class="" x1="212" y1="242" x2="234" y2="242" stroke="#94A3B8" stroke-width="2" /><rect class="" x="112" y="228" width="98" height="27" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/><rect class="" x="238" y="228" width="98" height="27" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/><g class="wi22"><rect class="" x="112" y="228" width="98" height="27" rx="6" fill="#CCFBF1" stroke="#0F766E" stroke-width="1"/><text class="" x="161" y="246" text-anchor="middle" font-size="13" font-weight="700" fill="#0F766E">번역</text></g><g class="wi23"><rect class="" x="238" y="228" width="98" height="27" rx="6" fill="#0F766E" stroke="#0F766E" stroke-width="1"/><text class="" x="287" y="246" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">실행</text></g><text class="" x="170" y="136" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">전체를 번역한 뒤 한 번에 실행</text><text class="" x="170" y="276" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">한 줄 번역 › 한 줄 실행을 반복</text></svg><figcaption>순서를 나타낸 그림입니다. 막대의 시간은 실제 속도가 아닙니다.</figcaption></figure>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker pilgi">필기 ⑩ 교재에 없는 내용</span>
+  <h2>컴파일한 뒤 실행까지</h2>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>원시 프로그램</b> — 사람이 작성</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>컴파일러</b>가 번역 → <b>목적 프로그램</b></span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>링커</b>가 연결 → <b>로드 모듈</b></span></div>
+    <div class="row"><span class="n">4</span><span class="b"><b>로더</b>가 주기억 장치에 올림(적재)</span></div>
+    <div class="row"><span class="n">5</span><span class="b"><b>실행</b></span></div>
+  </div>
+  <div class="callout note"><b>외우기</b>번역(컴파일러) → 연결(링커) → 적재(로더) → 실행</div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker pilgi">필기 ⑪ 웹 언어</span>
+  <h2>설명 속 키워드로 고르기</h2>
+  <table class="wrapfirst">
+    <tr><th>언어</th><th>키워드</th></tr>
+    <tr><td><b>HTML</b></td><td>하이퍼텍스트 문서 · <b>정해진 태그</b></td></tr>
+    <tr><td><b>DHTML</b></td><td><b>동적인</b> 웹 페이지 · 애니메이션</td></tr>
+    <tr><td><b>HTML5</b></td><td><b>ActiveX 없이</b> 멀티미디어 재생</td></tr>
+    <tr><td><b>SGML</b></td><td><b>전자 문서</b> 처리</td></tr>
+    <tr><td><b>XML</b></td><td><b>태그를 직접 정의</b> · 구조화된 문서</td></tr>
+    <tr><td><b>VRML</b></td><td><b>가상 현실</b> 모델링</td></tr>
+    <tr><td><b>ASP</b></td><td><b>Windows</b> 계열 서버</td></tr>
+    <tr><td><b>JSP · PHP</b></td><td>Windows · UNIX · Linux 등 여러 운영체제</td></tr>
+  </table>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>끝 글자 L</b> — Language, 언어</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>끝 글자 P</b> — HTTP · FTP에서는 Protocol, 통신 규약</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>파이썬</b> — 빅데이터 처리 · 업무 자동화에 많이 쓰는 언어</span></div>
+  </div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker pilgi">필기 ⑫ 정보 통신</span>
+  <h2>전송 방식과 운영 방식</h2>
+  <table class="wrapfirst">
+    <tr><th>방식</th><th>핵심</th><th>예</th></tr>
+    <tr><td><b>단방향</b></td><td>한쪽으로만</td><td>라디오 · TV</td></tr>
+    <tr><td><b>반이중</b></td><td>번갈아 송수신</td><td>무전기</td></tr>
+    <tr><td><b>전이중</b></td><td><b>동시에</b> 송수신</td><td>전화 · 인터넷 · LAN</td></tr>
+  </table>
+  <table class="wrapfirst">
+    <tr><th>운영 방식</th><th>핵심</th></tr>
+    <tr><td><b>클라이언트/서버</b></td><td>서버가 제공, 클라이언트가 요청</td></tr>
+    <tr><td><b>동배간 처리(P2P)</b></td><td>서로가 서버도 되고 클라이언트도 됨</td></tr>
+  </table>
+  <div class="callout note"><b>함정</b>«인터넷 · LAN은 반이중 방식이다» → 틀림. 교재와 시험에서는 <b>전이중</b>의 예로 나옵니다.</div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">움직이는 그림</span>
+  <h2>단방향 · 반이중 · 전이중</h2>
+  <figure class="fig"><svg viewBox="0 0 340 252" role="img" aria-label="단방향은 한쪽으로만 반이중은 번갈아 전이중은 동시에 신호가 오가는 모습" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;display:block;margin:0 auto"><text class="" x="4" y="16" text-anchor="start" font-size="13" font-weight="700" fill="#0F172A">단방향</text><text class="" x="336" y="16" text-anchor="end" font-size="12" font-weight="700" fill="#475569">라디오 · TV</text><rect class="" x="4" y="26" width="58" height="44" rx="6" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1"/><text class="" x="33" y="53" text-anchor="middle" font-size="12" font-weight="700" fill="#17365a">방송국</text><rect class="" x="278" y="26" width="58" height="44" rx="6" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1"/><text class="" x="307" y="53" text-anchor="middle" font-size="12" font-weight="700" fill="#17365a">라디오</text><line class="" x1="66" y1="48" x2="274" y2="48" stroke="#CBD5E1" stroke-width="2" /><g class="t-r"><circle cx="75" cy="48" r="9" fill="#2563EB"/></g><text class="" x="4" y="104" text-anchor="start" font-size="13" font-weight="700" fill="#0F172A">반이중 — 번갈아</text><text class="" x="336" y="104" text-anchor="end" font-size="12" font-weight="700" fill="#475569">무전기</text><rect class="" x="4" y="114" width="58" height="44" rx="6" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1"/><text class="" x="33" y="141" text-anchor="middle" font-size="12" font-weight="700" fill="#17365a">무전기</text><rect class="" x="278" y="114" width="58" height="44" rx="6" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1"/><text class="" x="307" y="141" text-anchor="middle" font-size="12" font-weight="700" fill="#17365a">무전기</text><line class="" x1="66" y1="136" x2="274" y2="136" stroke="#CBD5E1" stroke-width="2" /><g class="t-hr"><circle cx="75" cy="136" r="9" fill="#2563EB"/></g><g class="t-hl"><circle cx="265" cy="136" r="9" fill="#D97706"/></g><text class="" x="4" y="192" text-anchor="start" font-size="13" font-weight="700" fill="#0F172A">전이중 — 동시에</text><text class="" x="336" y="192" text-anchor="end" font-size="12" font-weight="700" fill="#475569">전화 · 인터넷</text><rect class="" x="4" y="202" width="58" height="44" rx="6" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1"/><text class="" x="33" y="229" text-anchor="middle" font-size="12" font-weight="700" fill="#17365a">전화</text><rect class="" x="278" y="202" width="58" height="44" rx="6" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1"/><text class="" x="307" y="229" text-anchor="middle" font-size="12" font-weight="700" fill="#17365a">전화</text><line class="" x1="66" y1="214" x2="274" y2="214" stroke="#CBD5E1" stroke-width="2" /><line class="" x1="66" y1="234" x2="274" y2="234" stroke="#CBD5E1" stroke-width="2" /><g class="t-r"><circle cx="75" cy="214" r="9" fill="#2563EB"/></g><g class="t-l"><circle cx="265" cy="234" r="9" fill="#D97706"/></g></svg><figcaption>파란 점과 주황 점은 서로 반대 방향의 신호입니다.</figcaption></figure>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker pilgi">필기 ⑬ 교재에 없는 내용</span>
+  <h2>네트워크 연결 형태</h2>
+  <table class="wrapfirst">
+    <tr><th>형태</th><th>핵심</th></tr>
+    <tr><td><b>성형</b> (스타)</td><td>중앙 컴퓨터에 1:1 연결. <b>중앙이 고장 나면</b> 전체 정지</td></tr>
+    <tr><td><b>버스형</b></td><td>통신 회선 <b>하나</b>에 여러 대. 추가 · 제거가 쉬움</td></tr>
+    <tr><td><b>링형</b> (고리)</td><td>이웃끼리 원형으로 연결</td></tr>
+    <tr><td><b>계층형</b> (트리)</td><td>나뭇가지처럼 연결. <b>분산 처리</b>에 적합</td></tr>
+    <tr><td><b>망형</b> (메시)</td><td>모두 서로 연결. 한 회선이 고장 나도 <b>다른 길</b>로 전송</td></tr>
+  </table>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker pilgi">그림으로 구분</span>
+  <h2>연결 모양 5가지</h2>
+  <figure class="fig"><svg viewBox="0 0 340 240" role="img" aria-label="성형 버스형 링형 계층형 망형의 연결 모양" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;display:block;margin:0 auto"><line class="" x1="58" y1="48" x2="58" y2="12" stroke="#64748B" stroke-width="2" /><line class="" x1="58" y1="48" x2="92" y2="37" stroke="#64748B" stroke-width="2" /><line class="" x1="58" y1="48" x2="79" y2="78" stroke="#64748B" stroke-width="2" /><line class="" x1="58" y1="48" x2="37" y2="78" stroke="#64748B" stroke-width="2" /><line class="" x1="58" y1="48" x2="24" y2="37" stroke="#64748B" stroke-width="2" /><circle cx="58" cy="12" r="7" fill="#60A5FA"/><circle cx="92" cy="37" r="7" fill="#60A5FA"/><circle cx="79" cy="78" r="7" fill="#60A5FA"/><circle cx="37" cy="78" r="7" fill="#60A5FA"/><circle cx="24" cy="37" r="7" fill="#60A5FA"/><circle cx="58" cy="48" r="10" fill="#1D4ED8"/><text class="" x="58" y="108" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">성형</text><line class="" x1="122" y1="48" x2="218" y2="48" stroke="#64748B" stroke-width="2" /><line class="" x1="134" y1="48" x2="134" y2="26" stroke="#64748B" stroke-width="2" /><line class="" x1="158" y1="48" x2="158" y2="70" stroke="#64748B" stroke-width="2" /><line class="" x1="182" y1="48" x2="182" y2="26" stroke="#64748B" stroke-width="2" /><line class="" x1="206" y1="48" x2="206" y2="70" stroke="#64748B" stroke-width="2" /><circle cx="134" cy="26" r="7" fill="#60A5FA"/><circle cx="158" cy="70" r="7" fill="#60A5FA"/><circle cx="182" cy="26" r="7" fill="#60A5FA"/><circle cx="206" cy="70" r="7" fill="#60A5FA"/><text class="" x="170" y="108" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">버스형</text><line class="" x1="282" y1="12" x2="316" y2="37" stroke="#64748B" stroke-width="2" /><line class="" x1="316" y1="37" x2="303" y2="78" stroke="#64748B" stroke-width="2" /><line class="" x1="303" y1="78" x2="261" y2="78" stroke="#64748B" stroke-width="2" /><line class="" x1="261" y1="78" x2="248" y2="37" stroke="#64748B" stroke-width="2" /><line class="" x1="248" y1="37" x2="282" y2="12" stroke="#64748B" stroke-width="2" /><circle cx="282" cy="12" r="7" fill="#60A5FA"/><circle cx="316" cy="37" r="7" fill="#60A5FA"/><circle cx="303" cy="78" r="7" fill="#60A5FA"/><circle cx="261" cy="78" r="7" fill="#60A5FA"/><circle cx="248" cy="37" r="7" fill="#60A5FA"/><text class="" x="282" y="108" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">링형</text><line class="" x1="112" y1="138" x2="88" y2="170" stroke="#64748B" stroke-width="2" /><line class="" x1="112" y1="138" x2="136" y2="170" stroke="#64748B" stroke-width="2" /><line class="" x1="88" y1="170" x2="74" y2="204" stroke="#64748B" stroke-width="2" /><line class="" x1="88" y1="170" x2="100" y2="204" stroke="#64748B" stroke-width="2" /><line class="" x1="136" y1="170" x2="124" y2="204" stroke="#64748B" stroke-width="2" /><line class="" x1="136" y1="170" x2="150" y2="204" stroke="#64748B" stroke-width="2" /><circle cx="88" cy="170" r="7" fill="#60A5FA"/><circle cx="136" cy="170" r="7" fill="#60A5FA"/><circle cx="74" cy="204" r="7" fill="#60A5FA"/><circle cx="100" cy="204" r="7" fill="#60A5FA"/><circle cx="124" cy="204" r="7" fill="#60A5FA"/><circle cx="150" cy="204" r="7" fill="#60A5FA"/><circle cx="112" cy="138" r="10" fill="#1D4ED8"/><text class="" x="112" y="232" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">계층형</text><line class="" x1="228" y1="136" x2="262" y2="161" stroke="#64748B" stroke-width="2" /><line class="" x1="228" y1="136" x2="249" y2="202" stroke="#64748B" stroke-width="2" /><line class="" x1="228" y1="136" x2="207" y2="202" stroke="#64748B" stroke-width="2" /><line class="" x1="228" y1="136" x2="194" y2="161" stroke="#64748B" stroke-width="2" /><line class="" x1="262" y1="161" x2="249" y2="202" stroke="#64748B" stroke-width="2" /><line class="" x1="262" y1="161" x2="207" y2="202" stroke="#64748B" stroke-width="2" /><line class="" x1="262" y1="161" x2="194" y2="161" stroke="#64748B" stroke-width="2" /><line class="" x1="249" y1="202" x2="207" y2="202" stroke="#64748B" stroke-width="2" /><line class="" x1="249" y1="202" x2="194" y2="161" stroke="#64748B" stroke-width="2" /><line class="" x1="207" y1="202" x2="194" y2="161" stroke="#64748B" stroke-width="2" /><circle cx="228" cy="136" r="7" fill="#60A5FA"/><circle cx="262" cy="161" r="7" fill="#60A5FA"/><circle cx="249" cy="202" r="7" fill="#60A5FA"/><circle cx="207" cy="202" r="7" fill="#60A5FA"/><circle cx="194" cy="161" r="7" fill="#60A5FA"/><text class="" x="228" y="232" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">망형</text></svg><figcaption>진한 점은 중앙(상위) 컴퓨터입니다.</figcaption></figure>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker pilgi">필기 ⑭ 통신망</span>
+  <h2>범위 순서와 무선 LAN</h2>
+  <p class="lead">좁은 것부터 <b>LAN › MAN › WAN</b></p>
+  <table class="wrapfirst">
+    <tr><th>통신망</th><th>핵심</th></tr>
+    <tr><td><b>LAN</b></td><td>건물 · 학교 · 회사</td></tr>
+    <tr><td><b>MAN</b></td><td>도시 · 신도시 · 대단지</td></tr>
+    <tr><td><b>WAN</b></td><td>국가 · 대륙</td></tr>
+    <tr><td><b>WLAN</b></td><td>무선 근거리 통신망</td></tr>
+    <tr><td><b>VAN</b></td><td>정보에 <b>부가 가치</b>를 더해 제공. 카드 결제 조회</td></tr>
+  </table>
+  <div class="callout note"><b>시험</b>무선 LAN의 기본 구성 요소 = <b>무선 랜 카드 · AP(무선 접속 장치) · 안테나</b>. 보기에 리피터가 섞여 나옵니다.</div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker pilgi">필기 ⑮ 별표</span>
+  <h2>네트워크 장비</h2>
+  <table class="wrapfirst">
+    <tr><th>장비</th><th>키워드</th></tr>
+    <tr><td><b>NIC</b> (랜 카드)</td><td>컴퓨터를 네트워크에 연결</td></tr>
+    <tr><td><b>허브</b></td><td>여러 회선을 <b>통합 관리</b></td></tr>
+    <tr><td><b>리피터</b></td><td>약해진 신호를 <b>증폭</b></td></tr>
+    <tr><td><b>브리지</b></td><td>두 LAN을 연결하는 <b>다리</b></td></tr>
+    <tr><td><b>라우터</b></td><td><b>최적의 경로</b> 설정</td></tr>
+    <tr><td><b>게이트웨이</b></td><td>다른 네트워크로 나가는 <b>출입구</b></td></tr>
+  </table>
+  <div class="callout note"><b>외우는 법</b>오른쪽 키워드만 보고 장비 이름을 말해 봅니다.</div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker pilgi">필기 ⑯ 인터넷</span>
+  <h2>인터넷 기본 용어</h2>
+  <table class="wrapfirst">
+    <tr><th>용어</th><th>핵심</th></tr>
+    <tr><td><b>인터넷</b></td><td><b>TCP/IP</b>로 연결된 전 세계 네트워크. 중앙 통제 기구 없음</td></tr>
+    <tr><td><b>ICANN</b></td><td>국제 인터넷 주소 관리</td></tr>
+    <tr><td><b>KISA</b></td><td>한국의 인터넷 주소 관리(한국인터넷진흥원)</td></tr>
+    <tr><td><b>VoIP</b></td><td>인터넷 전화</td></tr>
+    <tr><td><b>IPTV</b></td><td>인터넷으로 보는 TV</td></tr>
+    <tr><td><b>모뎀</b></td><td>디지털 ↔ 아날로그 신호 변환</td></tr>
+  </table>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker pilgi">필기 ⑰ 최근 출제</span>
+  <h2>IPv4와 IPv6</h2>
+  <table class="wrapfirst">
+    <tr><th>항목</th><th>IPv4</th><th>IPv6</th></tr>
+    <tr><td>구성</td><td>8비트 × 4개</td><td><b>16비트 × 8개</b></td></tr>
+    <tr><td>전체</td><td>32비트</td><td><b>128비트</b></td></tr>
+    <tr><td>표기</td><td>10진수</td><td><b>16진수</b></td></tr>
+    <tr><td>구분 기호</td><td>점 <code>.</code></td><td>콜론 <code>:</code></td></tr>
+    <tr><td>주소 구분</td><td>A~E 클래스</td><td>유니 · 멀티 · 애니캐스트</td></tr>
+  </table>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>유니캐스트</b> — 1:1</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>애니캐스트</b> — 1:1, 가장 가까운 곳</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>멀티캐스트</b> — 다중 수신자</span></div>
+    <div class="row"><span class="n">4</span><span class="b"><b>0의 생략</b> — 값이 0인 <b>부분</b>이 이어지면 <code>::</code>로 줄임. 한 주소에서 한 번만</span></div>
+    <div class="row"><span class="n">5</span><span class="b"><b>교재의 평가</b> — 호환성 · 보안 · 확장성 모두 우수</span></div>
+  </div>
+  <div class="callout note"><b>함정</b>«콜론으로 구분해 8비트씩 16개 부분» → 틀림. <b>16비트씩 8개 부분</b>입니다. A~E 클래스는 IPv4입니다.</div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker pilgi">필기 ⑱ 인터넷 주소</span>
+  <h2>도메인 네임 · DNS · URL</h2>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>도메인 네임</b> — 숫자 IP 주소를 문자로 나타낸 것. 등록해서 사용</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>순서</b> — 호스트 · 기관 이름 · 기관 종류 · 국가 (www.example.co.kr)</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>기관 종류</b> — co 회사 · go 정부 · ac 대학</span></div>
+    <div class="row"><span class="n">4</span><span class="b"><b>DNS</b> — 도메인 네임 → <b>IP 주소</b>로 변환</span></div>
+  </div>
+  <p class="lead">URL 형식</p>
+  <pre class="fx">프로토콜://호스트 주소[:포트 번호][/파일 경로]</pre>
+  <div class="callout note"><b>시험</b>순서는 <b>프로토콜 → 호스트 → 포트 번호 → 파일 경로</b>. 대괄호는 생략 가능. HTTP의 기본 포트는 80입니다.</div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker pilgi">필기 ⑲ 프로토콜</span>
+  <h2>OSI 7계층</h2>
+  <table class="wrapfirst">
+    <tr><th>계층</th><th>해당하는 것</th></tr>
+    <tr><td>7 <b>응</b>용</td><td>HTTP · FTP · SMTP</td></tr>
+    <tr><td>6 <b>표</b>현</td><td>데이터 형식 변환 · 암호화</td></tr>
+    <tr><td>5 <b>세</b>션</td><td>대화 연결 관리</td></tr>
+    <tr><td>4 <b>전</b>송</td><td><b>TCP</b></td></tr>
+    <tr><td>3 <b>네</b>트워크</td><td><b>IP</b> · <b>라우터</b></td></tr>
+    <tr><td>2 <b>데</b>이터 링크</td><td><b>브리지</b> · 스위치 허브 · 랜 카드</td></tr>
+    <tr><td>1 <b>물</b>리</td><td><b>리피터</b> · 허브 · 케이블</td></tr>
+  </table>
+  <div class="callout note"><b>외우기</b>아래부터 <b>물 · 데 · 네 · 전 · 세 · 표 · 응</b>. 이름은 ISO가 아니라 <b>OSI</b>입니다. 프로토콜은 통신 규약입니다.</div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker pilgi">필기 ⑳ 매우 중요</span>
+  <h2>전자우편 프로토콜</h2>
+  <table class="wrapfirst">
+    <tr><th>이름</th><th>역할</th></tr>
+    <tr><td><b>SMTP</b></td><td>메일을 <b>보냄</b>(송신) — S = Send로 외우기</td></tr>
+    <tr><td><b>POP3</b></td><td>메일을 <b>받음</b>(수신) — 내 컴퓨터로 가져옴</td></tr>
+    <tr><td><b>IMAP</b></td><td>메일을 <b>받음</b> — 메일을 서버에 둔 채로 봄</td></tr>
+    <tr><td><b>MIME</b></td><td><b>멀티미디어</b> 파일을 메일로 주고받음</td></tr>
+  </table>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>주소 형식</b> — 아이디@메일 서버 주소</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>스팸</b> — 원하지 않는데 일방적으로 보내는 광고</span></div>
+  </div>
+  <div class="callout note"><b>함정</b>SMTP와 POP3를 <b>바꿔 쓴 보기</b>가 나옵니다.</div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">움직이는 그림</span>
+  <h2>메일이 가는 길</h2>
+  <figure class="fig"><svg viewBox="0 0 340 152" role="img" aria-label="메일이 SMTP로 서버에 가고 POP3로 받는 사람에게 오는 과정" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;display:block;margin:0 auto"><rect class="" x="4" y="34" width="96" height="76" rx="6" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1"/><text class="" x="52" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#17365a">보내는 사람</text><rect class="" x="122" y="34" width="96" height="76" rx="6" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1"/><text class="" x="170" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#17365a">메일 서버</text><rect class="" x="240" y="34" width="96" height="76" rx="6" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1"/><text class="" x="288" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#17365a">받는 사람</text><line class="" x1="100" y1="82" x2="122" y2="82" stroke="#94A3B8" stroke-width="2" /><line class="" x1="218" y1="82" x2="240" y2="82" stroke="#94A3B8" stroke-width="2" /><text class="wi24" x="111" y="20" text-anchor="middle" font-size="15" font-weight="700" fill="#1D4ED8">SMTP</text><text class="wi25" x="229" y="20" text-anchor="middle" font-size="15" font-weight="700" fill="#B45309">POP3</text><g class="mv-mail"><rect x="36" y="70" width="32" height="24" rx="3" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/><path d="M36 72 L52 84 L68 72" fill="none" stroke="#B45309" stroke-width="2"/></g><text class="wi26" x="170" y="140" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">① 보내기 — SMTP (S = Send)</text><text class="wi27" x="170" y="140" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">② 메일이 서버에 도착해 보관됨</text><text class="wi28" x="170" y="140" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">③ 받기 — POP3로 내 컴퓨터에 가져옴</text></svg><figcaption><b>IMAP</b>도 받을 때 쓰지만 메일을 서버에 둔 채로 봅니다.</figcaption></figure>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker pilgi">필기 ㉑ 인터넷 서비스</span>
+  <h2>WWW · HTTP · FTP</h2>
+  <table class="wrapfirst">
+    <tr><th>용어</th><th>핵심</th></tr>
+    <tr><td><b>WWW</b></td><td>하이퍼텍스트 기반 · 멀티미디어 정보 제공</td></tr>
+    <tr><td><b>HTTP</b></td><td>하이퍼텍스트 문서를 전송하는 <b>프로토콜</b></td></tr>
+    <tr><td><b>HTML</b></td><td>웹 페이지를 만드는 <b>언어</b></td></tr>
+    <tr><td><b>FTP</b></td><td><b>파일</b> 전송 프로토콜. 텍스트는 ASCII 모드</td></tr>
+    <tr><td><b>하이퍼텍스트</b></td><td>글자를 눌러 다른 <b>문서</b>로 이동</td></tr>
+    <tr><td><b>하이퍼미디어</b></td><td>하이퍼텍스트 + 그림 · 소리 · <b>영상</b></td></tr>
+  </table>
+  <div class="callout note"><b>함정</b>«HTML은 하이퍼텍스트를 전송하는 프로토콜» → 틀림. HTTP의 설명입니다.</div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker pilgi">필기 ㉒ 웹 브라우저</span>
+  <h2>브라우저 용어와 검색 엔진</h2>
+  <table class="wrapfirst">
+    <tr><th>용어</th><th>핵심</th></tr>
+    <tr><td><b>웹 브라우저</b></td><td>엣지 · 크롬 · 웨일 · 파이어폭스</td></tr>
+    <tr><td><b>플러그인</b></td><td>브라우저에 기능을 더하는 프로그램</td></tr>
+    <tr><td><b>히스토리</b></td><td>방문한 사이트 기록</td></tr>
+    <tr><td><b>북마크</b></td><td>즐겨찾기</td></tr>
+    <tr><td><b>쿠키</b></td><td>사이트 <b>접속 정보</b>를 담은 작은 파일</td></tr>
+    <tr><td><b>캐싱</b></td><td>자주 가는 사이트 자료를 저장해 <b>빨리</b> 보여 줌</td></tr>
+    <tr><td><b>포털 사이트</b></td><td>인터넷의 관문 (네이버)</td></tr>
+    <tr><td><b>미러 사이트</b></td><td>똑같은 내용을 복사해 둔 사이트</td></tr>
+    <tr><td><b>메타 검색 엔진</b></td><td><b>여러 검색 엔진</b>의 결과를 모아 보여 줌</td></tr>
+  </table>
+  <div class="callout note"><b>함정</b>«브라우저 설정에서 멀티미디어 <b>편집기</b>를 선택할 수 있다» → 틀림.</div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">실기 ① 차트 데이터</span>
+  <h2>빼기와 넣기</h2>
+  <table class="wrapfirst">
+    <tr><th>할 일</th><th>방법</th></tr>
+    <tr><td>이어진 범위 조절</td><td>차트 선택 › 원본의 테두리 드래그</td></tr>
+    <tr><td><b>계열</b> 빼기 (범례에 있음)</td><td>계열 선택 › <b>Delete</b></td></tr>
+    <tr><td><b>항목</b> 빼기 (가로 축)</td><td><b>행/열 전환</b> › 계열 선택 › Delete › <b>행/열 전환</b></td></tr>
+    <tr><td><b>계열 넣기</b></td><td>원본 범위를 Ctrl로 선택 › <b>Ctrl+C</b> › 차트 선택 › <b>Ctrl+V</b></td></tr>
+  </table>
+  <div class="callout note"><b>넣을 때</b><b>계열 이름(출석)</b>까지 같이 선택하고, 차트에 이미 있는 사람과 같은 순서로 고릅니다. 이름을 빼면 범례에 «계열3»처럼 나옵니다.</div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">실기 ② 차트 제목</span>
+  <h2>입력 · 연결 · 글꼴</h2>
+  <table class="wrapfirst">
+    <tr><th>할 일</th><th>방법</th></tr>
+    <tr><td>제목 넣기</td><td>차트 오른쪽 <b>+</b> › 차트 제목 › 차트 위</td></tr>
+    <tr><td>셀과 연결</td><td>제목 테두리 선택 › <b>수식 입력줄</b>에 <code>=</code> › 셀 클릭 › Enter</td></tr>
+    <tr><td>글꼴 바꾸기</td><td>제목 <b>테두리를 눌러 실선</b>으로 만든 뒤 변경</td></tr>
+    <tr><td>글꼴 찾기</td><td>목록을 내리지 말고 <b>이름을 입력</b> › Enter</td></tr>
+    <tr><td>축 제목</td><td>+ › 축 제목 › 기본 가로 · 기본 세로 · 보조 세로</td></tr>
+  </table>
+  <div class="callout note"><b>주의</b><b>굴림</b>과 <b>굴림체</b>는 다른 글꼴입니다. 끝 글자까지 확인합니다.</div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">실기 ③ 축 서식</span>
+  <h2>값 축을 더블 클릭</h2>
+  <table class="wrapfirst">
+    <tr><th>문제의 말</th><th>설정</th></tr>
+    <tr><td>최솟값 · 최댓값</td><td>축 옵션 › 경계</td></tr>
+    <tr><td>기본 단위</td><td>축 옵션 › 단위</td></tr>
+    <tr><td><b>표시 단위</b> 천</td><td>80,000 → 80, 옆에 «천» 표시</td></tr>
+    <tr><td>표시 단위 글자를 <b>세로</b>로</td><td>글자 선택 › <b>크기 및 속성</b> › 텍스트 방향</td></tr>
+  </table>
+  <p class="lead">작업 창의 네 아이콘</p>
+  <table class="wrapfirst">
+    <tr><th>아이콘</th><th>들어 있는 것</th></tr>
+    <tr><td><b>채우기 및 선</b></td><td>색 · 테두리 · 완만한 선 · <b>둥근 모서리</b></td></tr>
+    <tr><td><b>효과</b></td><td><b>그림자</b> · 네온</td></tr>
+    <tr><td><b>크기 및 속성</b></td><td>텍스트 방향</td></tr>
+    <tr><td><b>옵션</b></td><td>축 · 계열 · 레이블 · 범례 설정</td></tr>
+  </table>
+  <div class="callout note"><b>필기에도</b>«둥근 모서리는 어느 메뉴에 있나» → <b>채우기 및 선</b></div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">실기 ④ 혼합 차트</span>
+  <h2>계열을 먼저 선택하고 변경</h2>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>계열을 아무거나 하나 선택</b></span></div>
+    <div class="row"><span class="n">2</span><span class="b">차트 디자인 › <b>차트 종류 변경</b> › 혼합</span></div>
+    <div class="row"><span class="n">3</span><span class="b">바꿀 계열만 <b>표식이 있는 꺾은선형</b></span></div>
+    <div class="row"><span class="n">4</span><span class="b"><b>보조 축</b> 체크</span></div>
+    <div class="row"><span class="n">5</span><span class="b">다른 계열의 종류가 <b>그대로인지 확인</b> › 확인</span></div>
+  </div>
+  <div class="callout note"><b>주의</b>혼합 창을 열면 엑셀이 계열마다 종류를 미리 정해 놓을 때가 있습니다. 바꾸라고 하지 않은 계열이 바뀌었으면 원래 종류로 되돌립니다.</div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">실기 ⑤ 차트 요소</span>
+  <h2>레이블 · 범례 · 추세선</h2>
+  <table class="wrapfirst">
+    <tr><th>요소</th><th>방법</th></tr>
+    <tr><td><b>한 계열</b>에만 레이블</td><td>그 계열 선택 › 오른쪽 단추 › 데이터 레이블 추가</td></tr>
+    <tr><td><b>막대 하나</b>에만 레이블</td><td>막대를 <b>한 번 더</b> 눌러 하나만 선택 › 추가</td></tr>
+    <tr><td><b>항목 이름</b> 표시</td><td>레이블 서식 › 항목 이름 체크 · <b>값 해제</b></td></tr>
+    <tr><td>레이블 위치</td><td>레이블 서식 › 안쪽 끝에 · 바깥쪽 끝에</td></tr>
+    <tr><td>범례 위치</td><td>범례 선택 › 범례 옵션 › 위쪽 · 오른쪽</td></tr>
+    <tr><td>추세선</td><td>계열 선택 › + › 추세선 › 선형 · <b>지수</b></td></tr>
+    <tr><td>데이터 표</td><td>+ › 데이터 표 › <b>범례 표지 포함</b></td></tr>
+    <tr><td>눈금선 지우기</td><td>눈금선 선택 › Delete</td></tr>
+  </table>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">실기 ⑥ 별표</span>
+  <h2>계열 겹치기와 간격 너비</h2>
+  <table class="wrapfirst">
+    <tr><th>설정</th><th>범위</th><th>결과</th></tr>
+    <tr><td><b>계열 겹치기</b></td><td>−100~100%</td><td><b>양수</b> = 겹침 / 0 = 붙음 / <b>음수</b> = 떨어짐</td></tr>
+    <tr><td><b>간격 너비</b></td><td>0~500%</td><td><b>줄이면</b> 막대가 <b>넓어짐</b> / 늘리면 좁아짐</td></tr>
+  </table>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>계열 겹치기</b> — 같은 항목 안의 막대끼리</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>간격 너비</b> — 항목과 항목 사이</span></div>
+  </div>
+  <div class="callout note"><b>시험</b>필기에서 차트 그림을 보고 «겹치기가 음수인지 양수인지»를 묻습니다.</div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">움직이는 그림</span>
+  <h2>숫자를 바꾸면 막대가 이렇게 바뀝니다</h2>
+  <figure class="fig"><svg viewBox="0 0 340 228" role="img" aria-label="계열 겹치기와 간격 너비 값에 따라 막대가 붙고 떨어지고 겹치고 넓어지는 모습" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;display:block;margin:0 auto"><line class="" x1="20" y1="150" x2="320" y2="150" stroke="#64748B" stroke-width="2" /><g class="wi29"><rect x="45.0" y="50" width="50.0" height="100" fill="#60A5FA" stroke="#fff" stroke-width="1"/><rect x="95.0" y="80" width="50.0" height="70" fill="#F59E0B" stroke="#fff" stroke-width="1"/><rect x="195.0" y="70" width="50.0" height="80" fill="#60A5FA" stroke="#fff" stroke-width="1"/><rect x="245.0" y="40" width="50.0" height="110" fill="#F59E0B" stroke="#fff" stroke-width="1"/><text class="" x="170" y="196" text-anchor="middle" font-size="14" font-weight="700" fill="#1D4ED8">겹치기 0% · 간격 100%</text><text class="" x="170" y="218" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">막대끼리 붙음</text></g><g class="wi30"><rect x="41.4" y="50" width="42.9" height="100" fill="#60A5FA" stroke="#fff" stroke-width="1"/><rect x="105.7" y="80" width="42.9" height="70" fill="#F59E0B" stroke="#fff" stroke-width="1"/><rect x="191.4" y="70" width="42.9" height="80" fill="#60A5FA" stroke="#fff" stroke-width="1"/><rect x="255.7" y="40" width="42.9" height="110" fill="#F59E0B" stroke="#fff" stroke-width="1"/><text class="" x="170" y="196" text-anchor="middle" font-size="14" font-weight="700" fill="#1D4ED8">겹치기 −50% · 간격 100%</text><text class="" x="170" y="218" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">음수 → 막대가 떨어짐</text></g><g class="wi31"><rect x="50.0" y="50" width="60.0" height="100" fill="#60A5FA" stroke="#fff" stroke-width="1"/><rect x="80.0" y="80" width="60.0" height="70" fill="#F59E0B" stroke="#fff" stroke-width="1"/><rect x="200.0" y="70" width="60.0" height="80" fill="#60A5FA" stroke="#fff" stroke-width="1"/><rect x="230.0" y="40" width="60.0" height="110" fill="#F59E0B" stroke="#fff" stroke-width="1"/><text class="" x="170" y="196" text-anchor="middle" font-size="14" font-weight="700" fill="#1D4ED8">겹치기 50% · 간격 100%</text><text class="" x="170" y="218" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">양수 → 막대가 겹침</text></g><g class="wi32"><rect x="65.0" y="50" width="30.0" height="100" fill="#60A5FA" stroke="#fff" stroke-width="1"/><rect x="95.0" y="80" width="30.0" height="70" fill="#F59E0B" stroke="#fff" stroke-width="1"/><rect x="215.0" y="70" width="30.0" height="80" fill="#60A5FA" stroke="#fff" stroke-width="1"/><rect x="245.0" y="40" width="30.0" height="110" fill="#F59E0B" stroke="#fff" stroke-width="1"/><text class="" x="170" y="196" text-anchor="middle" font-size="14" font-weight="700" fill="#1D4ED8">겹치기 0% · 간격 300%</text><text class="" x="170" y="218" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">간격을 늘림 → 막대가 좁아짐</text></g><g class="wi33"><rect x="20.0" y="50" width="75.0" height="100" fill="#60A5FA" stroke="#fff" stroke-width="1"/><rect x="95.0" y="80" width="75.0" height="70" fill="#F59E0B" stroke="#fff" stroke-width="1"/><rect x="170.0" y="70" width="75.0" height="80" fill="#60A5FA" stroke="#fff" stroke-width="1"/><rect x="245.0" y="40" width="75.0" height="110" fill="#F59E0B" stroke="#fff" stroke-width="1"/><text class="" x="170" y="196" text-anchor="middle" font-size="14" font-weight="700" fill="#1D4ED8">겹치기 0% · 간격 0%</text><text class="" x="170" y="218" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">간격을 없앰 → 막대가 넓어짐</text></g><text class="" x="95" y="168" text-anchor="middle" font-size="12" font-weight="700" fill="#17365a">1월</text><text class="" x="245" y="168" text-anchor="middle" font-size="12" font-weight="700" fill="#17365a">2월</text></svg><figcaption>예시 막대입니다. <b>겹치기</b>는 파랑과 주황 사이, <b>간격 너비</b>는 1월과 2월 사이입니다.</figcaption></figure>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">실기 ⑦ 서식</span>
+  <h2>채우기 · 선 · 효과</h2>
+  <table class="wrapfirst">
+    <tr><th>문제의 말</th><th>위치</th></tr>
+    <tr><td>미세 효과 – 황금색, 강조 4</td><td>서식 탭 › <b>도형 스타일</b></td></tr>
+    <tr><td>단색 · <b>그라데이션</b> · <b>패턴</b> 채우기</td><td>채우기 및 선 › 채우기</td></tr>
+    <tr><td>그라데이션</td><td>미리 설정 · 종류 · 방향</td></tr>
+    <tr><td>패턴</td><td>무늬 · 전경색 · 배경색</td></tr>
+    <tr><td>선 너비 4pt · <b>완만한 선</b></td><td>꺾은선 선택 › 채우기 및 선</td></tr>
+    <tr><td><b>둥근 모서리</b></td><td>차트 영역 › 채우기 및 선 › 테두리</td></tr>
+    <tr><td><b>그림자</b> 오프셋: 오른쪽 아래</td><td><b>효과</b> › 그림자 › 미리 설정 › 바깥쪽</td></tr>
+    <tr><td>차트 스타일 5 · 색 변경</td><td>차트 디자인 탭</td></tr>
+  </table>
+  <div class="callout note"><b>도형 스타일 찾기</b>세로로 내려가면 효과가, 가로로 가면 강조 번호가 바뀝니다. 차트 영역(전체)인지 그림 영역(안쪽)인지 먼저 확인합니다.</div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">실기 ⑧ 최근 출제</span>
+  <h2>원형 차트</h2>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>데이터 계열</b> — <b>하나만</b> 표시. 여러 계열은 도넛형</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>조각 분리</b> — 강조할 조각을 끌어서 떼어 냄</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>첫째 조각의 각</b> — 0~360도 회전</span></div>
+    <div class="row"><span class="n">4</span><span class="b"><b>원형 대 원형 · 원형 대 가로 막대형</b> — 일부 항목을 따로 떼어 보여 줌</span></div>
+    <div class="row"><span class="n">5</span><span class="b"><b>계열 분할</b> — 위치 · 값 · 백분율 값 · 사용자 지정</span></div>
+  </div>
+  <div class="callout note"><b>주의</b>원형 대 가로 막대형은 혼합 차트가 아니라 <b>원형 차트의 한 종류</b>입니다.</div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker silgi">연습 · 준비물</span>
+  <h2>다음 시간 전까지</h2>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><b>차트 연습</b> — 실기 교재 193 · 205 · 206쪽 다시 풀기</span></div>
+    <div class="row"><span class="n">2</span><span class="b"><b>필기 암기</b> — 감작데 · 언서문, 네트워크 장비, IPv6, SMTP · POP3</span></div>
+    <div class="row"><span class="n">3</span><span class="b"><b>가져올 책</b> — 필기 교재 + 실기 교재에 꽂힌 <b>작은 책자</b></span></div>
+    <div class="row"><span class="n">4</span><span class="b"><b>두고 와도 되는 책</b> — 큰 실기 교재</span></div>
+  </div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker">오늘의 함정</span>
+  <h2>자주 틀리는 부분</h2>
+  <div class="panel">
+    <div class="row"><span class="n">1</span><span class="b"><span class="trap-x">✕ 일괄 처리는 오프라인에서만 가능</span><span class="trap-o">○ 온라인 · 오프라인 모두 가능</span></span></div>
+    <div class="row"><span class="n">2</span><span class="b"><span class="trap-x">✕ 다중 프로그래밍 = CPU 여러 개</span><span class="trap-o">○ CPU 1개 = 다중 프로그래밍 / 여러 개 = 다중 처리</span></span></div>
+    <div class="row"><span class="n">3</span><span class="b"><span class="trap-x">✕ 컴파일러가 번역 속도도 빠름</span><span class="trap-o">○ 컴파일러 = 번역 느림, <b>실행 빠름</b></span></span></div>
+    <div class="row"><span class="n">4</span><span class="b"><span class="trap-x">✕ UNIX를 프로그래밍 언어로 고름</span><span class="trap-o">○ UNIX = 운영체제</span></span></div>
+    <div class="row"><span class="n">5</span><span class="b"><span class="trap-x">✕ 무전기를 전이중으로 고름</span><span class="trap-o">○ 무전기 = 반이중 / 전화 · 인터넷 = <b>전이중</b></span></span></div>
+    <div class="row"><span class="n">6</span><span class="b"><span class="trap-x">✕ IPv6는 8비트씩 16개 부분</span><span class="trap-o">○ <b>16비트씩 8개</b> 부분</span></span></div>
+    <div class="row"><span class="n">7</span><span class="b"><span class="trap-x">✕ SMTP로 메일을 받음</span><span class="trap-o">○ SMTP = 보내기 / POP3 = 받기</span></span></div>
+    <div class="row"><span class="n">8</span><span class="b"><span class="trap-x">✕ 혼합 차트에서 바꿀 계열만 보고 확인을 누름</span><span class="trap-o">○ 나머지 계열의 종류가 <b>그대로인지</b> 보고 확인</span></span></div>
+    <div class="row"><span class="n">9</span><span class="b"><span class="trap-x">✕ 막대 하나에 넣을 레이블이 계열 전체에 들어감</span><span class="trap-o">○ 막대를 한 번 더 눌러 하나만 선택</span></span></div>
+    <div class="row"><span class="n">10</span><span class="b"><span class="trap-x">✕ 간격 너비를 줄이면 막대가 가늘어짐</span><span class="trap-o">○ 줄이면 막대가 <b>넓어짐</b></span></span></div>
+  </div>
+</div></section>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker">미니 퀴즈</span>
+  <h2>14차시 복습 퀴즈</h2><figure class="fig concept"><svg viewBox="0 0 560 112" role="img" aria-label="퀴즈 진행" xmlns="http://www.w3.org/2000/svg"><text x="12" y="20" font-size="13" font-weight="700" fill="#1D4ED8">퀴즈 진행</text><g class="step" style="--d:0.0s"><rect x="12.0" y="34" width="170.7" height="60" rx="9" fill="#DBEAFE" stroke="#94A3B8"/><text x="97.3" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#1E3A5F">이름 입력</text><text x="97.3" y="79" text-anchor="middle" font-size="11" fill="#334155">본인 이름</text></g><g class="step" style="--d:0.2s"><rect x="194.7" y="34" width="170.7" height="60" rx="9" fill="#ECFDF5" stroke="#94A3B8"/><text x="280.0" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#1E3A5F">문제 풀이</text><text x="280.0" y="79" text-anchor="middle" font-size="11" fill="#334155">10문제</text></g><g class="step" style="--d:0.4s"><rect x="377.3" y="34" width="170.7" height="60" rx="9" fill="#DBEAFE" stroke="#94A3B8"/><text x="462.7" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#1E3A5F">채점</text><text x="462.7" y="79" text-anchor="middle" font-size="11" fill="#334155">결과 확인</text></g></svg><figcaption>이름 입력 후 문제를 풀고 채점합니다.</figcaption></figure>
+  <p class="lead">10문제가 한 화면에 나옵니다. 위에서부터 고르고 맨 아래에서 채점하세요.</p>
+  <div class="gate" id="nameGate">
+    <p style="margin:0;font-size:15px;">이름을 입력하면 시작합니다.</p>
+    <input type="text" id="studentName" placeholder="이름 (띄어쓰기 없이)" autocomplete="off">
+    <br><button class="btn" onclick="startQuiz()">퀴즈 시작하기</button>
+    <p class="mute" style="margin:14px 0 0;">채점 결과는 선생님께 전달되어 복습 확인에 쓰입니다.</p>
+  </div>
+</div></section>
+
+<div id="quizBody" style="display:none">
+<section class="card"><div class="card-inner" id="quiz">
+  <span class="kicker">미니 퀴즈 · 10문제</span>
+  <h2>복습 퀴즈 10문제</h2><figure class="fig concept"><svg viewBox="0 0 560 112" role="img" aria-label="풀이 순서" xmlns="http://www.w3.org/2000/svg"><text x="12" y="20" font-size="13" font-weight="700" fill="#1D4ED8">풀이 순서</text><g class="step" style="--d:0.0s"><rect x="12.0" y="34" width="170.7" height="60" rx="9" fill="#DBEAFE" stroke="#94A3B8"/><text x="97.3" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#1E3A5F">선택</text><text x="97.3" y="79" text-anchor="middle" font-size="11" fill="#334155">각 문제의 답</text></g><g class="step" style="--d:0.2s"><rect x="194.7" y="34" width="170.7" height="60" rx="9" fill="#ECFDF5" stroke="#94A3B8"/><text x="280.0" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#1E3A5F">채점</text><text x="280.0" y="79" text-anchor="middle" font-size="11" fill="#334155">맨 아래 버튼</text></g><g class="step" style="--d:0.4s"><rect x="377.3" y="34" width="170.7" height="60" rx="9" fill="#DBEAFE" stroke="#94A3B8"/><text x="462.7" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#1E3A5F">복습</text><text x="462.7" y="79" text-anchor="middle" font-size="11" fill="#334155">틀린 문제 확인</text></g></svg><figcaption>답을 고른 뒤 맨 아래의 채점 버튼을 누르세요.</figcaption></figure>
+        <div class="quiz-item">
+    <p class="q"><span class="qn">1</span><span class="qt"><b>가상 메모리</b>에 대한 설명으로 옳은 것은?</span></p>
+      <button class="quiz-opt">CPU와 주기억 장치의 속도 차이를 줄인다</button>
+      <button class="quiz-opt" data-correct="true">보조 기억 장치의 일부를 주기억 장치처럼 사용한다</button>
+      <button class="quiz-opt">주소 대신 내용의 일부로 데이터를 찾는다</button>
+      <div class="quiz-feedback"></div>
+  </div>
+  <div class="quiz-item">
+    <p class="q"><span class="qn">2</span><span class="qt">일정 기간 무료로 써 보고, <b>계속 쓰려면 구입</b>해야 하는 소프트웨어는?</span></p>
+      <button class="quiz-opt" data-correct="true">셰어웨어</button>
+      <button class="quiz-opt">프리웨어</button>
+      <button class="quiz-opt">공개 소프트웨어</button>
+      <div class="quiz-feedback"></div>
+  </div>
+  <div class="quiz-item">
+    <p class="q"><span class="qn">3</span><span class="qt">운영체제의 <b>제어 프로그램</b>에 해당하지 <b>않는</b> 것은?</span></p>
+      <button class="quiz-opt">감시 프로그램</button>
+      <button class="quiz-opt">작업 제어 프로그램</button>
+      <button class="quiz-opt" data-correct="true">언어 번역 프로그램</button>
+      <div class="quiz-feedback"></div>
+  </div>
+  <div class="quiz-item">
+    <p class="q"><span class="qn">4</span><span class="qt">컴퓨터 두 대 중 <b>한 대만 가동</b>하고, 고장이 나면 다른 한 대가 가동되는 것은?</span></p>
+      <button class="quiz-opt">듀얼 시스템</button>
+      <button class="quiz-opt" data-correct="true">듀플렉스 시스템</button>
+      <button class="quiz-opt">시분할 시스템</button>
+      <div class="quiz-feedback"></div>
+  </div>
+  <div class="quiz-item">
+    <p class="q"><span class="qn">5</span><span class="qt"><b>인터프리터</b>에 대한 설명으로 옳은 것은?</span></p>
+      <button class="quiz-opt">목적 프로그램을 만든다</button>
+      <button class="quiz-opt">프로그램 전체를 한꺼번에 번역한다</button>
+      <button class="quiz-opt" data-correct="true">한 줄씩 번역하면서 실행한다</button>
+      <div class="quiz-feedback"></div>
+  </div>
+  <div class="quiz-item">
+    <p class="q"><span class="qn">6</span><span class="qt"><b>ActiveX를 설치하지 않고</b> 웹 브라우저에서 멀티미디어를 볼 수 있게 한 언어는?</span></p>
+      <button class="quiz-opt" data-correct="true">HTML5</button>
+      <button class="quiz-opt">SGML</button>
+      <button class="quiz-opt">VRML</button>
+      <div class="quiz-feedback"></div>
+  </div>
+  <div class="quiz-item">
+    <p class="q"><span class="qn">7</span><span class="qt">데이터를 보낼 <b>최적의 경로</b>를 설정하는 네트워크 장비는?</span></p>
+      <button class="quiz-opt">리피터</button>
+      <button class="quiz-opt" data-correct="true">라우터</button>
+      <button class="quiz-opt">허브</button>
+      <div class="quiz-feedback"></div>
+  </div>
+  <div class="quiz-item">
+    <p class="q"><span class="qn">8</span><span class="qt"><b>IPv6</b> 주소를 콜론(:)으로 구분해 쓸 때, 한 부분의 비트 수와 부분의 개수로 옳은 것은?</span></p>
+      <button class="quiz-opt" data-correct="true">16비트씩 8개 부분, 총 128비트</button>
+      <button class="quiz-opt">8비트씩 16개 부분, 총 128비트</button>
+      <button class="quiz-opt">8비트씩 4개 부분, 총 32비트</button>
+      <div class="quiz-feedback"></div>
+  </div>
+  <div class="quiz-item">
+    <p class="q"><span class="qn">9</span><span class="qt">메일 서버에 도착한 메일을 <b>내 컴퓨터로 가져올 때</b> 쓰는 프로토콜은?</span></p>
+      <button class="quiz-opt">SMTP</button>
+      <button class="quiz-opt">MIME</button>
+      <button class="quiz-opt" data-correct="true">POP3</button>
+      <div class="quiz-feedback"></div>
+  </div>
+  <div class="quiz-item">
+    <p class="q"><span class="qn">10</span><span class="qt">세로 막대형 차트에서 <b>간격 너비를 0%</b>로 줄이면?</span></p>
+      <button class="quiz-opt">같은 항목의 막대끼리 겹친다</button>
+      <button class="quiz-opt" data-correct="true">막대의 폭이 넓어진다</button>
+      <button class="quiz-opt">막대의 폭이 좁아진다</button>
+      <div class="quiz-feedback"></div>
+  </div>
+  <div class="quiz-submit-box" style="text-align:center;margin:20px 0;">
+    <button class="btn" id="gradeBtn" onclick="gradeQuiz()">채점하기</button>
+    <p id="submitStatus"></p>
+    <div id="wrongList"></div>
+    <button class="btn ghost" id="retryAllBtn" onclick="retryQuiz()" style="display:none;margin-top:10px;">전체 다시 풀기</button>
+  </div>
+</div></section>
+</div>
+
+<section class="card"><div class="card-inner">
+  <span class="kicker">복습 체크리스트</span>
+  <h2>복습<br>체크리스트</h2>
+  <div class="panel">
+    <div class="row"><span class="n">&#10003;</span><span class="b">운영체제의 목적 4가지와 감작데 · 언서문을 말한다</span></div>
+    <div class="row"><span class="n">&#10003;</span><span class="b">다중 프로그래밍 · 다중 처리 · 듀얼 · 듀플렉스를 구분한다</span></div>
+    <div class="row"><span class="n">&#10003;</span><span class="b">컴파일러와 인터프리터를 비교한다</span></div>
+    <div class="row"><span class="n">&#10003;</span><span class="b">컴파일러 → 링커 → 로더 순서를 안다</span></div>
+    <div class="row"><span class="n">&#10003;</span><span class="b">웹 언어를 키워드로 고른다</span></div>
+    <div class="row"><span class="n">&#10003;</span><span class="b">단방향 · 반이중 · 전이중의 예를 든다</span></div>
+    <div class="row"><span class="n">&#10003;</span><span class="b">네트워크 연결 형태 5가지를 그림으로 구분한다</span></div>
+    <div class="row"><span class="n">&#10003;</span><span class="b">리피터 · 브리지 · 라우터 · 게이트웨이를 구분한다</span></div>
+    <div class="row"><span class="n">&#10003;</span><span class="b">IPv6를 «16비트 · 8개 · 128비트 · 16진수»로 쓴다</span></div>
+    <div class="row"><span class="n">&#10003;</span><span class="b">URL 형식의 순서를 쓴다</span></div>
+    <div class="row"><span class="n">&#10003;</span><span class="b">물데네전세표응을 순서대로 쓴다</span></div>
+    <div class="row"><span class="n">&#10003;</span><span class="b">SMTP와 POP3를 구분한다</span></div>
+    <div class="row"><span class="n">&#10003;</span><span class="b">차트에 계열을 넣고 항목을 뺀다</span></div>
+    <div class="row"><span class="n">&#10003;</span><span class="b">계열 겹치기와 간격 너비를 구분한다</span></div>
+    <div class="row"><span class="n">&#10003;</span><span class="b">오늘 미니 퀴즈 10문제 다시 풀어보기</span></div>
+  </div>
+</div></section>
+</div>
+
+<section class="card" id="audioReviewCard"><div class="card-inner">
+<span class="kicker pilgi">음성 복습</span><h2>14차시 음성 복습</h2><p class="lead">강사 음성 합성으로 만든 복습 음성입니다. 전체를 듣거나 원하는 주제를 눌러 들을 수 있습니다.</p>
+<div class="audio-review"><audio id="reviewAudio" preload="metadata" src="audio/2026-12-30-14cha-qwen.mp3"></audio>
+<div class="player-controls"><button type="button" class="main-play" id="audioToggle">▶ 전체 듣기</button><button type="button" id="audioBack">−10초</button><button type="button" id="audioForward">+10초</button><label class="speed-wrap">재생 속도 <select id="audioRate" aria-label="재생 속도"><option value="0.8">0.8×</option><option value="1">1.0×</option><option value="1.2" selected>1.2×</option><option value="1.5">1.5×</option><option value="2">2.0×</option></select></label></div>
+<div class="timeline"><input class="seek-bar" id="audioSeek" type="range" min="0" max="1" step="0.1" value="0" aria-label="재생 위치"><div class="chapter-marks" id="chapterMarks" aria-hidden="true"></div><div class="time-row"><span id="audioNow">0:00</span><span id="audioDuration">0:00</span></div></div><div class="chapter-grid" id="chapterGrid"></div><p class="audio-note">강사 음성 합성으로 제작한 복습 음성입니다.</p></div><p class="foot">우리컴퓨터학원 / &#128222; 052)258-3388 &#183; 컴퓨터활용능력2급 &#183; 김태희 강사</p></div></section>
+
+<script>window.REVIEW_AUDIO={"titles": ["13차시 다시 짚기", "운영체제", "운영 방식", "언어와 번역", "웹 언어", "통신 방식과 통신망", "네트워크 장비", "인터넷 주소", "프로토콜과 전자우편", "차트 데이터와 서식", "겹치기와 간격, 원형 차트"], "starts": [0.0, 22.529999999999998, 44.18, 67.91000000000001, 88.52000000000001, 109.93000000000002, 130.3, 145.71, 166.32, 188.92999999999998, 209.13999999999996], "duration": 226.58};</script>
+<script>(function(){
+  const config = window.REVIEW_AUDIO;
+  if(!config) return;
+
+  const audio = document.getElementById('reviewAudio');
+  const toggle = document.getElementById('audioToggle');
+  const seek = document.getElementById('audioSeek');
+  const now = document.getElementById('audioNow');
+  const duration = document.getElementById('audioDuration');
+  const grid = document.getElementById('chapterGrid');
+  const marks = document.getElementById('chapterMarks');
+  const rate = document.getElementById('audioRate');
+  const video = document.getElementById('reviewVideo');
+  let current = audio;
+  function formatTime(seconds){
+    if(!Number.isFinite(seconds)) return '0:00';
+    return Math.floor(seconds / 60) + ':' + Math.floor(seconds % 60).toString().padStart(2, '0');
+  }
+  function activeChapterIndex(){
+    let active = 0;
+    config.starts.forEach(function(start, index){ if(current.currentTime >= start) active = index; });
+    return active;
+  }
+  function syncChapter(){
+    const active = activeChapterIndex();
+    Array.from(grid.children).forEach(function(button, index){ button.classList.toggle('active', index === active); });
+  }
+  function renderChapters(){
+    seek.max = config.duration;
+    duration.textContent = formatTime(config.duration);
+    grid.innerHTML = '';
+    marks.innerHTML = '';
+    config.titles.forEach(function(title, index){
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'chapter-btn' + (index === 0 ? ' active' : '');
+      const time = document.createElement('time');
+      time.textContent = formatTime(config.starts[index]);
+      button.append(time, document.createTextNode(' ' + title));
+      button.addEventListener('click', function(){
+        const playChapter = function(){ current.currentTime = config.starts[index]; current.play(); };
+        if(current.readyState >= 1) playChapter();
+        else current.addEventListener('loadedmetadata', playChapter, {once:true});
+      });
+      grid.appendChild(button);
+      const mark = document.createElement('i');
+      mark.style.left = (config.starts[index] / config.duration * 100) + '%';
+      marks.appendChild(mark);
+    });
+  }
+  toggle.addEventListener('click', function(){ if(audio.paused){ if(current===video) audio.currentTime=video.currentTime; audio.play(); } else audio.pause(); });
+  document.getElementById('audioBack').addEventListener('click', function(){ current.currentTime = Math.max(0, current.currentTime - 10); });
+  document.getElementById('audioForward').addEventListener('click', function(){ current.currentTime = Math.min(current.duration || config.duration, current.currentTime + 10); });
+  audio.playbackRate = Number(rate.value);
+  if(video) video.playbackRate = Number(rate.value);
+  rate.addEventListener('change', function(event){
+    audio.playbackRate = Number(event.target.value);
+    if(video) video.playbackRate = Number(event.target.value);
+  });
+  seek.addEventListener('input', function(){ current.currentTime = Number(seek.value); });
+  audio.addEventListener('loadedmetadata', function(){ seek.max = audio.duration; duration.textContent = formatTime(audio.duration); });
+  audio.addEventListener('play', function(){ current = audio; if(video && !video.paused) video.pause(); toggle.textContent = '⏸ 일시정지'; });
+  audio.addEventListener('pause', function(){ if(!audio.ended) toggle.textContent = current.currentTime > 0 ? '▶ 이어 듣기' : '▶ 전체 듣기'; });
+  audio.addEventListener('ended', function(){ toggle.textContent = '▶ 처음부터 듣기'; });
+  for(const media of [audio,video].filter(Boolean)) media.addEventListener('timeupdate', function(){ if(media!==current) return; seek.value = current.currentTime; now.textContent = formatTime(current.currentTime); syncChapter(); });
+  audio.addEventListener('error', function(){ toggle.textContent = '음원을 불러올 수 없습니다'; toggle.disabled = true; });
+  if(video) video.addEventListener('play', function(){ current = video; if(!audio.paused) audio.pause(); });
+  renderChapters();
+})();
+</script>
+<script>
+/* ── 세로 스크롤: 진행 막대 + 보이는 카드 모션 ── */
+const deck = document.getElementById('deck');
+let cards = [];
+function visibleCards(){
+  return Array.prototype.filter.call(deck.querySelectorAll('.card'), function(c){ return c.offsetParent !== null; });
+}
+const io = ('IntersectionObserver' in window) ? new IntersectionObserver(function(es){
+  es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('active'); io.unobserve(e.target); } });
+}, { threshold: 0.12 }) : null;
+function refresh(){
+  cards = visibleCards();
+  cards.forEach(function(c){ if(io){ if(!c.classList.contains('active')) io.observe(c); } else { c.classList.add('active'); } });
+  sync();
+}
+function sync(){
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  document.getElementById('bar').style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 100) + '%';
+}
+window.addEventListener('scroll', sync, { passive: true });
+window.addEventListener('resize', sync);
+refresh();
+
+/* ── 퀴즈 ── */
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyHddiC823pPgZohkcL-oC2f6LLJUX8MhSIJGjjE9jhRuX7TE_lmPvBUGPWNwxjH8rj/exec';
+const SHEET_NAME = '2026-12 14차시';
+let studentName = '';
+
+// 수강생 확인용. 실명 대신 이름의 해시값만 둔다(공개 저장소이므로 명단 미게시).
+const NAME_HASHES = [
+  '43f6219126a38785',
+  '19b088b915d1a51a',
+  '8b0c502284228ff2',
+  'f4e48112eb0e3b09',
+  '1b983ef4143d5753',
+  '13dea98299d468f5',
+  '9e3ec3ec0be472cc',
+  '014a3819796e96ac',
+  '5987aab9919ba1f7',
+  '96f61215769e2847',
+  '70fa0164222d62ac',
+  'a25dbdf40b20b56a',
+  '64e7c94683d98bfe',
+  'e87e3049b21ed704'
+];
+
+function normName(s){ return s.replace(/\s/g, ''); }
+
+async function hashName(s){
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('').slice(0,16);
+}
+
+async function startQuiz(){
+  const val = normName(document.getElementById('studentName').value.trim());
+  if(!val){ alert('이름을 입력해주세요.'); return; }
+  let ok = false;
+  try {
+    ok = NAME_HASHES.includes(await hashName(val));
+  } catch(e) {
+    ok = true;   // 구형 브라우저 등으로 확인이 불가하면 막지 않는다
+  }
+  if(!ok){
+    alert('수강생 명단에서 이름을 찾지 못했어요.\n\n· 띄어쓰기 없이 본인 이름을 정확히 입력해주세요.\n· 그래도 안 되면 선생님께 알려주세요.');
+    return;
+  }
+  studentName = val;
+  document.getElementById('nameGate').style.display = 'none';
+  document.getElementById('quizBody').style.display = 'contents';
+  refresh();
+  setTimeout(function(){ const q = document.getElementById('quizBody'); const f = q && q.querySelector('.card'); if(f) f.scrollIntoView({behavior:'smooth', block:'start'}); }, 80);
+}
+
+const quizItems = document.querySelectorAll('.quiz-item');
+let attemptCount = 0;
+
+// 답 선택만 (채점 전에는 정답 공개 안 함, 자유롭게 다시 고를 수 있음)
+quizItems.forEach(item => {
+  const opts = item.querySelectorAll('.quiz-opt');
+  opts.forEach(opt => {
+    opt.addEventListener('click', () => {
+      if(item.dataset.graded === 'true') return;
+      opts.forEach(o => o.classList.remove('selected'));
+      opt.classList.add('selected');
+    });
+  });
+});
+
+// 채점하기: 정답 공개 + 점수 계산 + 구글시트에 기록 (누를 때마다 새 기록 추가)
+function gradeQuiz(){
+  if(!studentName){ alert('이름을 먼저 입력하고 퀴즈를 시작해주세요.'); return; }
+
+  let answered = 0;
+  quizItems.forEach(item => { if(item.querySelector('.quiz-opt.selected')) answered++; });
+  if(answered < quizItems.length){
+    if(!confirm('아직 안 고른 문제가 ' + (quizItems.length - answered) + '개 있어요. 그래도 채점할까요?')) return;
+  }
+
+  let score = 0;
+  const answers = [];
+  const wrongNos = [];
+  quizItems.forEach((item, idx) => {
+    const opts = item.querySelectorAll('.quiz-opt');
+    const selected = item.querySelector('.quiz-opt.selected');
+    const feedback = item.querySelector('.quiz-feedback');
+    let correctText = '';
+    opts.forEach(o => {
+      o.disabled = true;
+      o.classList.remove('selected');
+      if(o.dataset.correct === 'true'){ o.classList.add('correct'); correctText = o.textContent; }
+    });
+    if(selected){
+      const isCorrect = selected.dataset.correct === 'true';
+      if(!isCorrect){ selected.classList.add('wrong'); wrongNos.push(idx + 1); }
+      feedback.textContent = isCorrect ? '정답입니다! 🎉' : "오답입니다. 정답은 '" + correctText + "' 입니다.";
+      feedback.classList.add('show', isCorrect ? 'ok' : 'no');
+      answers.push(isCorrect ? 1 : 0);
+      if(isCorrect) score++;
+    } else {
+      feedback.textContent = "미응답입니다. 정답은 '" + correctText + "' 입니다.";
+      feedback.classList.add('show', 'no');
+      answers.push('');
+      wrongNos.push(idx + 1);
+    }
+    item.dataset.graded = 'true';
+  });
+
+  attemptCount++;
+  const payload = { sheetName: SHEET_NAME, name: studentName, score: score, answers: answers };
+  /* 스무날 동행 앱 연동 — 앱(iframe) 안에서 열렸을 때만 점수를 전달한다.
+     단독으로 열면(window.parent === window) 아무 동작도 하지 않는다. */
+  if (window.parent !== window) {
+    ['https://seumunal.vercel.app', 'http://localhost:5180'].forEach(function (o) {
+      try { window.parent.postMessage({ type: 'QUIZ_RESULT', score: score, total: quizItems.length }, o); } catch (e) {}
+    });
+  }
+  fetch(APPS_SCRIPT_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(payload)
+  }).catch(() => {});
+
+  document.getElementById('submitStatus').textContent =
+    studentName + '님, ' + attemptCount + '회차 채점 완료! 10문제 중 ' + score + '문제 정답 🎉';
+  document.getElementById('retryAllBtn').style.display = 'inline-block';
+  // 틀린 문제 번호를 누르면 그 문제로 바로 이동한다(한 화면에 10문제가 있으므로 카드를 되돌릴 필요가 없다)
+  const wl = document.getElementById('wrongList');
+  if(wrongNos.length){
+    wl.innerHTML = '<p class="msg">틀린 문제 — 눌러서 이동</p><div class="chips-w">' +
+      wrongNos.map(n => '<button type="button" onclick="jumpQ(' + n + ')">' + n + '번</button>').join('') + '</div>';
+  } else {
+    wl.innerHTML = '<p class="msg">전부 맞혔습니다 🎉</p>';
+  }
+}
+
+function jumpQ(n){
+  quizItems[n - 1].scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+// 다시 풀기: 화면만 초기화 (이전에 기록한 점수는 시트에 그대로 남음)
+function retryQuiz(){
+  quizItems.forEach(item => {
+    item.dataset.graded = '';
+    const opts = item.querySelectorAll('.quiz-opt');
+    opts.forEach(o => { o.disabled = false; o.classList.remove('selected', 'correct', 'wrong'); });
+    const feedback = item.querySelector('.quiz-feedback');
+    feedback.classList.remove('show', 'ok', 'no');
+    feedback.textContent = '';
+  });
+  document.getElementById('submitStatus').textContent = '';
+  document.getElementById('retryAllBtn').style.display = 'none';
+  document.getElementById('wrongList').innerHTML = '';
+  quizItems[0].closest('.card').scrollIntoView({ behavior: 'auto', block: 'start' });
+  sync();
+}
+</script>
+
+</body>
+</html>
